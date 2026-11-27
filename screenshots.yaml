@@ -1,0 +1,42 @@
+# Screenshots for the Frontier documentation space. Captured from the seeded stack by
+# scripts/docs/capture_docs_screenshots.py (each entry also produces the -dark.png twin).
+- file: frontier-overview-page.png
+  route: /console/frontier
+  wait_for: "text=Enforcement posture"
+  alt: "Frontier Overview with enforcement counters, Node health for the gateway and engine roles, and recent security events"
+  caption: "The Overview with a Node running the gateway and engine roles."
+- file: frontier-inspection.png
+  route: /console/frontier/security/inspection
+  wait_for: "text=Ongoing conversations"
+  alt: "Inspection view on the Conversations tab with live conversations from the gateway Node"
+  caption: "The Conversations tab lists live conversations across gateway Nodes and refreshes automatically."
+- file: frontier-security-policies.png
+  route: /console/frontier/security/policies
+  wait_for: "text=Active policy bundle"
+  alt: "Security Policies list with the built-in default policies, their category, type, version, hits in the last 24 hours and status"
+  caption: "Security Policies with the policies Frontier seeds in every realm."
+- file: frontier-policy-bundles.png
+  route: /console/frontier/security/policy-bundles
+  wait_for: "text=Bundle"
+  alt: "Policy Bundles list showing the Default bundle with its policies and Node Policies"
+  caption: "Policy Bundles with the realm's Default bundle."
+- file: frontier-approvals.png
+  route: /console/frontier/security/approvals
+  wait_for: "role=heading[name='Approvals']"
+  alt: "Approvals queue showing pending requests with risk score, reason, requester and decision buttons"
+  caption: "The Approvals queue. An empty queue shows Approval queue clear."
+- file: frontier-connected-apps.png
+  route: /console/frontier/apps
+  wait_for: "text=Register app"
+  alt: "Connected Apps list with name, slug and status of the registered applications"
+  caption: "Connected Apps registered in the realm."
+- file: frontier-runtime-configuration.png
+  route: /console/frontier/infrastructure/nodes
+  wait_for: "text=Runtime Policies"
+  alt: "Runtime Configuration on the Runtime Policies tab listing the Node Policy that runs the gateway and engine roles"
+  caption: "Runtime Policies for the Frontier roles."
+- file: frontier-detection-models.png
+  route: /console/frontier/infrastructure/semantic-models
+  wait_for: "text=Publish a model bundle"
+  alt: "Detection Models page with the Publish a model bundle form and the list of published models"
+  caption: "Detection Models with the publish form and the published releases."

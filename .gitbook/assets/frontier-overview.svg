@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t">
+  <title id="t">Frontier traffic path and control flow</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#161616"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f62fe"/></marker>
+  </defs>
+  <rect width="960" height="520" fill="#ffffff"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#161616">
+    <text x="24" y="34" font-size="18" font-weight="600">Inline traffic (data plane on the Node)</text>
+    <rect x="24" y="56" width="190" height="84" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="40" y="88">AI client</text>
+    <text x="40" y="112" font-size="14">Connected App, header</text>
+    <text x="40" y="130" font-size="14">x-polarstrike-app</text>
+    <rect x="300" y="56" width="250" height="84" rx="6" fill="none" stroke="#0f62fe" stroke-width="2"/>
+    <text x="316" y="88" font-weight="600">gateway role</text>
+    <text x="316" y="112" font-size="14">listens on 0.0.0.0:11435</text>
+    <text x="316" y="130" font-size="14">enforces the decision</text>
+    <rect x="636" y="56" width="300" height="84" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="652" y="88">LLM upstream</text>
+    <text x="652" y="112" font-size="14">OpenAI or Ollama compatible</text>
+    <text x="652" y="130" font-size="14">default http://127.0.0.1:11434</text>
+    <line x1="214" y1="98" x2="296" y2="98" stroke="#161616" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="550" y1="98" x2="632" y2="98" stroke="#161616" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="300" y="180" width="250" height="84" rx="6" fill="none" stroke="#0f62fe" stroke-width="2"/>
+    <text x="316" y="212" font-weight="600">engine role</text>
+    <text x="316" y="236" font-size="14">detect, DLP, score</text>
+    <text x="316" y="254" font-size="14">runs Detection Models</text>
+    <line x1="410" y1="140" x2="410" y2="176" stroke="#161616" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+    <text x="24" y="318" font-size="18" font-weight="600">Control Plane (Frontier in the Console)</text>
+    <rect x="24" y="340" width="180" height="64" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="40" y="378">Security Policies</text>
+    <rect x="240" y="340" width="160" height="64" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="256" y="378">Policy Bundles</text>
+    <rect x="436" y="340" width="190" height="64" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="452" y="368">Node Policy</text>
+    <text x="452" y="390" font-size="14">Runtime Configuration</text>
+    <line x1="204" y1="372" x2="236" y2="372" stroke="#161616" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="400" y1="372" x2="432" y2="372" stroke="#161616" stroke-width="1.5" marker-end="url(#a)"/>
+    <path d="M531 340 L531 300 L470 300 L470 268" fill="none" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#b)"/>
+    <text x="540" y="292" font-size="14" fill="#0f62fe">bundle refresh, about 30 s</text>
+    <rect x="680" y="300" width="256" height="64" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="696" y="328">Inspection and Overview</text>
+    <text x="696" y="350" font-size="14">sessions, decisions, AI IoCs</text>
+    <rect x="680" y="400" width="256" height="64" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="696" y="428">Approvals</text>
+    <text x="696" y="450" font-size="14">Challenge holds a request</text>
+    <path d="M550 222 L808 222 L808 296" fill="none" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#b)"/>
+    <text x="600" y="214" font-size="14" fill="#0f62fe">Telemetry to the Indexer</text>
+    <path d="M550 120 L600 120 L600 432 L676 432" fill="none" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#b)"/>
+    <text x="24" y="494" font-size="14">Most restrictive action wins: allow, log_only, throttle, redact, rewrite, sandbox, deceive, respond, challenge, quarantine, block.</text>
+  </g>
+</svg>

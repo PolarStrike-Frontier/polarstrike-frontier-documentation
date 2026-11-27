@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="t">
+  <title id="t">How a Security Policy reaches a gateway Node (dark)</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#78a9ff"/></marker>
+  </defs>
+  <rect width="960" height="300" fill="#161616"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#f4f4f4">
+    <rect x="24" y="60" width="200" height="110" rx="6" fill="none" stroke="#f4f4f4" stroke-width="1.5"/>
+    <text x="40" y="92" font-weight="600">Security Policy</text>
+    <text x="40" y="116" font-size="14">Rego, parser profile or</text>
+    <text x="40" y="134" font-size="14">semantic prototypes</text>
+    <text x="40" y="156" font-size="14">Activate or Deactivate</text>
+    <rect x="270" y="60" width="200" height="110" rx="6" fill="none" stroke="#f4f4f4" stroke-width="1.5"/>
+    <text x="286" y="92" font-weight="600">Policy Bundle</text>
+    <text x="286" y="116" font-size="14">Default bundle or a</text>
+    <text x="286" y="134" font-size="14">custom bundle with a</text>
+    <text x="286" y="156" font-size="14">revision number</text>
+    <rect x="516" y="60" width="200" height="110" rx="6" fill="none" stroke="#f4f4f4" stroke-width="1.5"/>
+    <text x="532" y="92" font-weight="600">Node Policy</text>
+    <text x="532" y="116" font-size="14">Frontier tab:</text>
+    <text x="532" y="134" font-size="14">Security Policy Bundle</text>
+    <text x="532" y="156" font-size="14">Assign bundle</text>
+    <rect x="762" y="60" width="174" height="110" rx="6" fill="none" stroke="#78a9ff" stroke-width="2"/>
+    <text x="778" y="92" font-weight="600">Node</text>
+    <text x="778" y="116" font-size="14">gateway role loads</text>
+    <text x="778" y="134" font-size="14">the bundle, reports</text>
+    <text x="778" y="156" font-size="14">the applied revision</text>
+    <line x1="224" y1="115" x2="266" y2="115" stroke="#78a9ff" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="470" y1="115" x2="512" y2="115" stroke="#78a9ff" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="716" y1="115" x2="758" y2="115" stroke="#78a9ff" stroke-width="2" marker-end="url(#a)"/>
+    <text x="24" y="222" font-size="14">No bundle assigned: Nodes on the Node Policy use the default bundle of the realm.</text>
+    <text x="24" y="248" font-size="14">Gateways refresh their bundle about every 30 seconds and report the applied revision on heartbeat (Rollout tab).</text>
+  </g>
+</svg>
