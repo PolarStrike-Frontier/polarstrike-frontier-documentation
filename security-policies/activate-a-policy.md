@@ -36,7 +36,7 @@ After deactivation, gateways stop enforcing the policy on their next refresh. An
 ## Revert to an earlier version
 
 1. Open the **Versions** tab. Each row shows **Version**, **SHA-256**, **Size** and **Created**.
-2. Select **Diff** to compare, then **Revert** on the version to restore and confirm.
+2. Select the version to open it. **Compare with the current content** is under **More actions**. Select **Revert to this version** and confirm.
 
 The revert writes the old content as the current version. Enforcement is unchanged until the policy is re-activated.
 

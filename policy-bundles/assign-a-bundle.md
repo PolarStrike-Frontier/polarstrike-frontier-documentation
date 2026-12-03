@@ -21,7 +21,7 @@ Use a custom bundle when a group of gateway Nodes needs a different set of polic
 2. In **New policy bundle**, enter a **Name**, for example `pci-strict`, and a **Description**, for example the scope it enforces.
 3. Select **Create bundle**.
 
-To start from an existing bundle, select **Clone** on its row instead, enter a **New bundle name**, and turn on **Deep-copy the policies (independent editable copies)** if you want to edit the copies without changing the originals.
+To start from an existing bundle, open it and select **Clone** instead, enter a **New bundle name**, and turn on **Deep-copy the policies (independent editable copies)** if you want to edit the copies without changing the originals.
 
 ## Add policies
 

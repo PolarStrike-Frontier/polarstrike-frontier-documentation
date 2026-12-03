@@ -19,7 +19,7 @@ In the Frontier navigation, select **AI Firewall** > **Policy Bundles** (`/conso
 | --- | --- |
 | Columns | **Bundle**, **Source**, **Policies**, **Node Policies**, **Actions** |
 | Toolbar | **New bundle**, **Search bundles** |
-| Row actions | **Clone**, **Delete** |
+| On a bundle's page | **Clone**, **Delete**, **Assign to Node Policy**, **Add policy** |
 | Detail tabs (`/console/frontier/security/policy-bundles/<bundle id>`) | **Bundle policies**, **Assignments**, **Rollout**, **History** |
 
 The **Rollout** tab lists each Node that resolves to a Node Policy carrying the bundle, with **Last heartbeat**, **Node-Policy revision** and **Policy application**. Gateways refresh their bundle about every 30 seconds and report the applied revision on heartbeat.

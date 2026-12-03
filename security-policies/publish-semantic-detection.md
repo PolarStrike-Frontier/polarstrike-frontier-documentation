@@ -32,7 +32,7 @@ Semantic detection catches paraphrases of known attacks. You describe attack fam
 
 ## Publish
 
-Select **Publish semantic policy**. The policy is created with status `draft`; activate it to enforce it.
+Select **Publish policy**. The policy is created with status `draft`; activate it to enforce it.
 
 {% hint style="success" %}
 The policy appears in **Security Policies** with type `detection_semantic`. After activation, prompts that paraphrase your examples raise findings with your reason code in Inspection.

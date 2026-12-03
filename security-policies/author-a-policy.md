@@ -21,19 +21,18 @@ In the Frontier navigation, select **AI Firewall** > **Security Policies**, then
 
 {% tabs %}
 {% tab title="Guided rule builder" %}
-1. Under **Enforcement (Rego)**, select **Guided rule builder**. The page **Author a Security Policy** opens with **Policy type** set to **Enforcement: Rego** and **Authoring mode** set to **Guided builder**.
-2. Enter a **Policy name**, for example `block-jailbreak-ingress`.
-3. Under **Start from a proven rule**, choose a preset or build the rule yourself:
+1. Under **Enforcement (Rego)**, select **Guided rule builder**. The page **Author a Security Policy** opens on **Guided builder**, with the policy type **Enforcement**.
+2. Under **Start from a proven rule**, choose a preset or build the rule yourself:
    - **Block jailbreak (ingress)**: blocks a request whose jailbreak similarity is at least 0.85 on ingress and replies with `block.default`.
    - **Catch jailbreak success (egress)**: blocks when a request with risk 60 or more was not refused by the model.
    - **Withhold toxic output**, **Redact PII in responses**, **Block strong visual attack**, **Quarantine secret exfiltration**, **Quarantine high-risk untrusted**.
-4. Enter a **Rule name**, choose **Then: action** and, optionally, a **Reply template (optional)**.
-5. Under **When ALL of these hold (AND)**, select **Add condition (AND)** for each condition. Condition types are **Semantic reading**, **Deterministic finding**, **Fused risk score**, **Confidence tier**, **Request direction**, **Caller trust level**, **Multimodal signal**, **Egress signal (yes/no)** and **Egress list contains**.
-6. To express OR, select **Add alternative (OR) rule**: a second rule with the same action. The most restrictive action wins when both match.
-7. Check **Static analysis** and the **Compiled Rego (live)** panel.
+3. Enter a **Rule name**, for example `block-jailbreak-ingress`, choose an **Action** and, optionally, a **Reply template (optional)**.
+4. Under **When all of these hold**, select **Add condition** for each condition. Condition types are **Semantic reading**, **Deterministic finding**, **Fused risk score**, **Confidence tier**, **Request direction**, **Caller trust level**, **Multimodal signal**, **Egress signal (yes/no)** and **Egress list contains**.
+5. To express OR, select **Add alternative**: a second rule with the same action. The most restrictive action wins when both match.
+6. Read **Checks** and **Compiled Rego** beside the rules.
 {% endtab %}
 {% tab title="Rego editor" %}
-1. Under **Enforcement (Rego)**, select **Rego editor**. **Authoring mode** is **Manual editor**.
+1. Under **Enforcement (Rego)**, select **Rego editor**. The page opens on **Source**.
 2. Enter a **Policy name** and write the Rego source. The Control Plane compiler validates it live with the same loader the Node uses.
 3. Fix every error the editor reports with its line and column.
 {% endtab %}
@@ -47,7 +46,7 @@ In the Frontier navigation, select **AI Firewall** > **Security Policies**, then
 ## Dry-run the policy
 
 1. Open the **Dry run** panel and pick a **Scenario**.
-2. Read which rules fire and the **Combined decision:** line. Select **View the scenario's fact contract (JSON)** to see the input the Node evaluates.
+2. Read the **Decision** and which rules fire.
 
 ## Publish
 
