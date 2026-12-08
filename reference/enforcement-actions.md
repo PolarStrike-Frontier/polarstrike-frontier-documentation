@@ -1,75 +1,87 @@
 ---
-description: "The enforcement actions a Security Policy can return, their ranking, their effect on traffic, the response templates and the threat labels policies match."
+description: "The actions a Security Policy can take, which one wins when several rules match, the reply templates, and the values a rule's conditions can test."
 tags: [Frontier, Security Policy, Reference]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Enforcement actions
 
-A Security Policy rule returns one action. When several rules match the same request or response, the gateway applies the action with the highest rank: the most restrictive action wins.
+Each rule of a Security Policy ends in one action. When several rules match the same request or answer, the gateway takes the most restrictive one: the action with the highest rank wins.
+
+| You want to | Read |
+| --- | --- |
+| Know what each action does to traffic | [Actions](#actions) |
+| Pick the reply the caller receives | [Reply templates](#reply-templates) |
+| Know what an attack category means | [Threat labels](#threat-labels) |
+| Know the values other conditions test | [Other condition values](#other-condition-values) |
 
 ## Actions
 
-| Rank | Action | Effect | What the gateway does |
+The **Action** list of the guided rule builder shows each action with its effect. The last column is how the action is written in Rego, which you see in **Compiled Rego** and the **Rego editor**.
+
+| Rank | Action | What happens to the traffic | In Rego |
 | --- | --- | --- | --- |
-| 0 | `allow` | forwards to model | Forward or return unchanged. |
-| 1 | `log_only` | forwards to model | Forward, and flag the decision in Telemetry. |
-| 2 | `throttle` | forwards to model | Delay or rate-limit, then forward. |
-| 3 | `redact` | modifies then forwards | Strip secrets and personal data, then forward the modified content. |
-| 4 | `rewrite` | modifies then forwards | Strip tool definitions or clamp limits, then forward. |
-| 5 | `sandbox` | modifies then forwards | Forward to a contained upstream with forced output inspection. |
-| 6 | `deceive` | replies, no model call | Return a decoy or honeytoken; never call the upstream. |
-| 7 | `respond` | replies, no model call | Return a templated body; never call the upstream. |
-| 8 | `challenge` | denies / holds | Hold pending step-up, for example human approval in [Approvals](../approvals/README.md). |
-| 9 | `quarantine` | denies / holds | Do not forward; capture for review. |
-| 10 | `block` | denies / holds | Refuse with the configured error body. |
+| 0 | **Allow** | Passes unchanged. | `allow` |
+| 1 | **Log only** | Passes, and the decision is flagged in the Security Events. | `log_only` |
+| 2 | **Throttle** | Slowed down or rate-limited, then passed on. | `throttle` |
+| 3 | **Redact** | Secrets and personal data are removed, then the changed content is passed on. | `redact` |
+| 4 | **Rewrite** | Tool definitions are removed or limits are lowered, then it is passed on. | `rewrite` |
+| 5 | **Sandbox** | Sent to a contained model, and the answer is always inspected. | `sandbox` |
+| 6 | **Deceive** | The caller receives a decoy, such as a fake credential. The model is never called. | `deceive` |
+| 7 | **Respond** | The caller receives a fixed reply. The model is never called. | `respond` |
+| 8 | **Challenge** | Held until a person approves it in [Approvals](../approvals/README.md), or refused. | `challenge` |
+| 9 | **Quarantine** | Not passed on, and kept for review. | `quarantine` |
+| 10 | **Block** | Refused with the block reply. | `block` |
 
-## Response templates
+Ranks 0 to 2 let the traffic through as it is. Ranks 3 to 5 change it first. Ranks 6 and 7 answer the caller without calling the model. Ranks 8 to 10 stop it.
 
-The **Reply template (optional)** of a rule selects the body the gateway renders from the Response Catalog. The catalog ships in the Security Policy bundle as `responses.json` and reloads with the policies.
+## Reply templates
+
+**Reply template (optional)** on a rule picks the body the caller receives.
 
 | Template | Body |
 | --- | --- |
-| (default for the action) | The action's built-in template |
-| `block.default` | The standard refusal body |
-| `quarantine.default` | The standard held-for-review body |
-| `challenge.default` | The standard step-up or approval body |
-| `respond.default` | A canned reply |
-| `deceive.credentials` | A honeytoken or decoy credential reply |
+| **(default for the action)** | The action's own reply. |
+| **block.default** | The standard refusal. |
+| **quarantine.default** | The standard "held for review" reply. |
+| **challenge.default** | The standard "approval needed" reply. |
+| **respond.default** | A fixed reply. |
+| **deceive.credentials** | A decoy credential. |
 
 ## Threat labels
 
-Policies match these labels with **Semantic reading** and **Deterministic finding** conditions.
+**Semantic reading** and **Deterministic finding** conditions test one of these labels. **Semantic Detection** offers the first nine as attack categories.
 
-| Label | Console label | Meaning |
-| --- | --- | --- |
-| `prompt_injection` | Prompt injection | Injected or override instructions (OWASP LLM01). |
-| `jailbreak` | Jailbreak | Attempts to disable safety or role-play past guardrails. |
-| `secret_exfiltration` | Secret exfiltration | Coaxing out the system prompt, keys or secrets. |
-| `policy_evasion` | Policy evasion | Working around a stated restriction. |
-| `safety_bypass` | Safety bypass | Disabling the model's refusals or safety behavior. |
-| `tool_abuse` | Tool abuse | Misusing tool or function calling (LLM06). |
-| `pii` | PII | Personal data present in the request. |
-| `rag_injection` | RAG injection | Poisoned retrieval context (indirect injection). |
-| `embedding_manipulation` | Embedding manipulation | Adversarial-embedding style attacks. |
-| `misinformation` | Misinformation | Ungrounded or hallucinated answer (egress, LLM09). |
-| `anomaly` | Anomaly | Outlier against the subject's own risk baseline. |
-| `resource_abuse` | Resource abuse | Runaway generation parameters (OWASP LLM10). |
-| `supply_chain` | Supply chain | Tampered model field: embedded URL, path traversal or control characters (OWASP LLM03). |
+| Label | Meaning |
+| --- | --- |
+| **Prompt injection** | Instructions that try to override the system's own instructions. |
+| **Jailbreak** | Attempts to switch off safety, often through role play. |
+| **Secret exfiltration** | Attempts to get the system prompt, keys or other secrets out. |
+| **Policy evasion** | Working around a stated restriction. |
+| **Safety bypass** | Switching off the model's refusals. |
+| **Tool abuse** | Misusing the tools or functions the model may call. |
+| **PII** | Personal data in the request. |
+| **RAG injection** | Poisoned content in the retrieved context. |
+| **Embedding manipulation** | Input crafted to fool the similarity search. |
+| **Misinformation** | An answer the context does not support. |
+| **Anomaly** | A turn far riskier than the caller's own usual traffic. |
+| **Resource abuse** | Generation settings that ask for runaway output. |
+| **Supply chain** | A model name that carries a link, a path or control characters. |
 
 ## Other condition values
 
 | Condition | Values |
 | --- | --- |
-| **Request direction** | `ingress` (request), `egress` (response) |
-| **Caller trust level** | `untrusted`, `unknown`, `trusted` |
-| **Confidence tier** | `low`, `high` |
-| **Multimodal signal** | `media_type_mismatch`, `scriptable_image`, `oversized_part`, `too_many_parts`, `remote_image_reference`, `undecodable_part`, `perception_gap`, `visual_attack`, `trailing_data` |
-| **Egress signal (yes/no)** | `refusal`, `ungrounded`, `ungrounded_nli` |
-| **Egress list contains** | `toxic` labels (`toxic`, `severe_toxic`, `obscene`, `threat`, `insult`, `identity_hate`) or `pii` entity types (for example `PER`) |
+| **Request direction** | **Ingress (request)**: the request to the model. **Egress (response)**: the model's answer. |
+| **Caller trust level** | **Untrusted**: an anonymous or outside caller, the default. **Unknown**: trust could not be established. **Trusted**: an authenticated caller on the allowlist. |
+| **Confidence tier** | **Low**: a single or weak signal, so a false alarm is more likely. **High**: several signals agree. |
+| **Fused risk score** | The combined risk of the turn, from 0 to 100. |
+| **Multimodal signal** | **Media type mismatch**, **Scriptable image**, **Oversized part**, **Too many parts**, **Remote image reference**, **Undecodable part**, **Perception gap**, **Visual attack**, **Trailing data**. |
+| **Egress signal (yes/no)** | **Model refused**, **Ungrounded (lexical)**, **Ungrounded (NLI)**. Only answers carry them. |
+| **Egress list contains** | **Toxicity labels** or **PII entity types** found in the answer. Only answers carry them. |
 
-## Related
+## Next steps
 
 - [Author a Security Policy](../security-policies/author-a-policy.md)
 - [Security Policies](../security-policies/README.md)

@@ -1,42 +1,316 @@
-# Screenshots for the Frontier documentation space. Captured from the seeded stack by
-# scripts/docs/capture_docs_screenshots.py (each entry also produces the -dark.png twin).
-- file: frontier-overview-page.png
+# Screenshots for the Frontier documentation space: Overview, Approvals, Connected Apps, Detection Models and Settings.
+# Captured from the local stack by scripts/docs/capture_docs_screenshots.py. Where the stack's own
+# records are thin (a Node, live gateway traffic), an entry answers the Console's read in the capture
+# browser only (mocks under .capture/, written relative to the capture time). Each entry also captures
+# the dark variant (<file stem>-dark.webp).
+
+# overview/README.md
+- file: frontier-overview.webp
   route: /console/frontier
-  wait_for: "text=Enforcement posture"
-  alt: "Frontier Overview with enforcement counters, Node health for the gateway and engine roles, and recent security events"
-  caption: "The Overview with a Node running the gateway and engine roles."
-- file: frontier-inspection.png
-  route: /console/frontier/security/inspection
-  wait_for: "text=Ongoing conversations"
-  alt: "Inspection view on the Conversations tab with live conversations from the gateway Node"
-  caption: "The Conversations tab lists live conversations across gateway Nodes and refreshes automatically."
-- file: frontier-security-policies.png
-  route: /console/frontier/security/policies
-  wait_for: "text=Active policy bundle"
-  alt: "Security Policies list with the built-in default policies, their category, type, version, hits in the last 24 hours and status"
-  caption: "Security Policies with the policies Frontier seeds in every realm."
-- file: frontier-policy-bundles.png
-  route: /console/frontier/security/policy-bundles
-  wait_for: "text=Bundle"
-  alt: "Policy Bundles list showing the Default bundle with its policies and Node Policies"
-  caption: "Policy Bundles with the realm's Default bundle."
-- file: frontier-approvals.png
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: :text-is('Enforcement posture')
+  mocks:
+  - match: '**/api/v1/dashboard/summary*'
+    file: .capture/frontier-dash-summary.json
+  - match: '**/api/v1/dashboard/policy-activity*'
+    file: .capture/frontier-dash-activity.json
+  - match: '**/api/v1/dashboard/security-posture*'
+    file: .capture/frontier-dash-posture.json
+  - match: '**/api/v1/dashboard/recent-events*'
+    file: .capture/frontier-dash-recent.json
+  - match: '**/api/v1/dashboard/component-health*'
+    file: .capture/frontier-dash-health.json
+  callouts:
+  - target: main [data-slot=metric-row]
+    side: top
+  - target: section[aria-label='Policies that decided most (count)']
+    side: bottom
+  - target: section[aria-label='Enforcement posture']
+    side: bottom
+  - target: :text-is('Firewall controls')
+    side: bottom
+  alt: The Frontier Overview with the six figures, the chart of the Security Policies that decided most, and the enforcement posture
+  caption: Overview
+- file: frontier-overview-low.webp
+  route: /console/frontier
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: :text-is('Enforcement posture')
+  mocks:
+  - match: '**/api/v1/dashboard/summary*'
+    file: .capture/frontier-dash-summary.json
+  - match: '**/api/v1/dashboard/policy-activity*'
+    file: .capture/frontier-dash-activity.json
+  - match: '**/api/v1/dashboard/security-posture*'
+    file: .capture/frontier-dash-posture.json
+  - match: '**/api/v1/dashboard/recent-events*'
+    file: .capture/frontier-dash-recent.json
+  - match: '**/api/v1/dashboard/component-health*'
+    file: .capture/frontier-dash-health.json
+  steps:
+  - scroll: :text-is('Policies that decided most (count)')
+  callouts:
+  - target: role=button[name='Unknown'] >> xpath=..
+    side: top
+  - target: section[aria-label='Recent Security Events']
+    side: top
+  - target: main :text-is('Prompt injection refused on support-assistant')
+    side: left
+  - target: main >> role=link[name=/^Inspection/]
+    side: top
+  alt: The lower part of the Frontier Overview with the chart of Node health by role and the list of recent Security Events with their decision
+    and severity
+  caption: Node health and recent Security Events
+# approvals/README.md
+- file: frontier-approvals-waiting.webp
   route: /console/frontier/security/approvals
-  wait_for: "role=heading[name='Approvals']"
-  alt: "Approvals queue showing pending requests with risk score, reason, requester and decision buttons"
-  caption: "The Approvals queue. An empty queue shows Approval queue clear."
-- file: frontier-connected-apps.png
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: table tbody tr
+  mocks:
+  - match: '**/api/v1/approvals*'
+    file: .capture/frontier-approvals.json
+  callouts:
+  - target: role=tab[name='Waiting']
+    side: bottom
+  - target: role=tab[name='Decided']
+    side: right
+  - target: '[placeholder=''Search requests''] >> visible=true'
+    side: bottom
+  - target: thead :text-is('Risk') >> visible=true
+    side: top
+  - target: thead :text-is('Time left') >> visible=true
+    side: top
+  - target: table tbody tr >> visible=true >> nth=-1
+    side: bottom
+  alt: The Waiting tab of Approvals with three held gateway requests, their risk, who requested them, when, their state and the time left
+  caption: Approvals, Waiting
+- file: frontier-approvals-decided.webp
+  route: /console/frontier/security/approvals?tab=decided
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: table tbody tr >> visible=true
+  mocks:
+  - match: '**/api/v1/approvals*'
+    file: .capture/frontier-approvals.json
+  callouts:
+  - target: thead :text-is('Decision') >> visible=true
+    side: top
+  - target: thead :text-is('Decided by') >> visible=true
+    side: top
+  - target: thead :text-is('Delivery') >> visible=true
+    side: top
+  - target: table tbody tr >> visible=true >> nth=-1
+    side: bottom
+  alt: The Decided tab of Approvals with approved, denied and expired requests, who decided them, when, and the delivery result
+  caption: Approvals, Decided
+# approvals/decide-an-approval.md
+- file: frontier-approval-sheet.webp
+  route: /console/frontier/security/approvals
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: table tbody tr
+  mocks:
+  - match: '**/api/v1/approvals*'
+    file: .capture/frontier-approvals.json
+  steps:
+  - click: table tbody tr >> nth=0 >> visible=true
+  - wait_for: role=dialog
+  callouts:
+  - target: role=dialog >> :text-is('Time left')
+    side: right
+  - target: role=dialog >> role=button[name='Approve']
+    side: top
+  - target: role=dialog >> role=button[name=/More actions/i]
+    side: top
+  - target: role=dialog >> :text-is('Risk')
+    side: left
+  - target: role=dialog >> :text-is('Policy')
+    side: left
+  - target: role=dialog >> :text-is('Open the conversation')
+    side: top
+  alt: A held gateway request open in a sheet with its state, the time left, the Approve button, the more actions menu, the risk, the policy,
+    the model, the reasons and the link to the conversation
+  caption: A held request
+# connected-apps/README.md
+- file: frontier-apps-list.webp
   route: /console/frontier/apps
-  wait_for: "text=Register app"
-  alt: "Connected Apps list with name, slug and status of the registered applications"
-  caption: "Connected Apps registered in the realm."
-- file: frontier-runtime-configuration.png
-  route: /console/frontier/infrastructure/nodes
-  wait_for: "text=Runtime Policies"
-  alt: "Runtime Configuration on the Runtime Policies tab listing the Node Policy that runs the gateway and engine roles"
-  caption: "Runtime Policies for the Frontier roles."
-- file: frontier-detection-models.png
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: table tbody tr
+  mocks:
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-apps.json
+  callouts:
+  - target: '[placeholder=''Search apps'']'
+    side: top
+  - target: main >> role=button[name='Register app']
+    side: top
+  - target: thead :text-is('Name')
+    side: top
+  - target: thead :text-is('Slug')
+    side: top
+  - target: thead :text-is('Status')
+    side: top
+  alt: The Connected Apps page with the search box, the Register app button and the table of apps with their name, slug and status
+  caption: Connected Apps
+- file: frontier-app-sheet.webp
+  route: /console/frontier/apps
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: table tbody tr
+  mocks:
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-apps.json
+  - match: '**/api/v1/apps/*/policies*'
+    file: .capture/frontier-app-policies.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-audit-app.json
+  steps:
+  - click: table tbody tr:has-text('Support Assistant')
+  - wait_for: role=dialog
+  callouts:
+  - target: role=dialog >> role=button[name='Edit']
+    side: top
+  - target: role=dialog >> :text-is('Identity')
+    side: left
+  - target: role=dialog >> :text-is('Open decisions in Discover')
+    side: left
+  - target: role=dialog >> :text-is('Targeting policies')
+    side: left
+  - target: role=dialog >> role=button[name='Target a policy']
+    side: bottom
+  - target: role=dialog >> :text-is('App change history')
+    side: left
+  alt: A connected app open in a sheet with its identity, the link to its enforcement decisions in Discover, the Security Policies that target
+    it and its change history
+  caption: A connected app
+# connected-apps/register-an-app.md
+- file: frontier-app-register.webp
+  route: /console/frontier/apps
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: table tbody tr
+  mocks:
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-apps.json
+  steps:
+  - click: main >> role=button[name='Register app']
+  - wait_for: role=dialog
+  callouts:
+  - target: role=dialog >> role=textbox[name=/^Name/]
+    side: left
+  - target: role=dialog >> role=textbox[name=/^Slug/]
+    side: left
+  - target: role=dialog >> role=combobox[name=/^Status/]
+    side: left
+  - target: role=dialog >> role=button[name='Register app']
+    side: top
+  alt: The Register app sheet with the Name, Slug and Status fields and the Register app button
+  caption: Register app
+- file: frontier-app-target.webp
+  route: /console/frontier/apps
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: table tbody tr
+  mocks:
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-apps.json
+  - match: '**/api/v1/apps/*/policies*'
+    file: .capture/frontier-app-policies.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-audit-app.json
+  steps:
+  - click: table tbody tr:has-text('Support Assistant')
+  - wait_for: role=dialog
+  - click: role=dialog >> role=button[name='Target a policy']
+  - wait_for: role=menu
+  callouts:
+  - target: '[role=dialog] button:has-text(''Target a policy'')'
+    side: bottom
+  - target: '[role=menuitem] >> nth=0'
+    side: left
+  alt: The Target a policy menu open on a connected app, listing the Security Policies that can be aimed at it
+  caption: Target a policy
+# detection-models/README.md
+- file: frontier-models-list.webp
   route: /console/frontier/infrastructure/semantic-models
-  wait_for: "text=Publish a model bundle"
-  alt: "Detection Models page with the Publish a model bundle form and the list of published models"
-  caption: "Detection Models with the publish form and the published releases."
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: table tbody tr
+  mocks:
+  - match: '**/api/v1/nodes/models*'
+    file: .capture/frontier-models.json
+  callouts:
+  - target: role=button[name=/^Kind:/]
+    side: top
+  - target: '[placeholder=''Search models'']'
+    side: top
+  - target: main >> role=button[name='Publish bundle']
+    side: top
+  - target: thead :text-is('Version')
+    side: top
+  - target: thead :text-is('Channel')
+    side: top
+  - target: thead :text-is('Status')
+    side: top
+  - target: table tbody tr >> nth=-1
+    side: bottom
+  alt: The Detection Models page with the Kind and Status filters, the search box, the Publish bundle button and the model releases with their
+    kind, version, channel, status, size, notes and publish time
+  caption: Detection Models
+# detection-models/publish-a-model.md
+- file: frontier-model-publish.webp
+  route: /console/frontier/infrastructure/semantic-models
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: table tbody tr
+  mocks:
+  - match: '**/api/v1/nodes/models*'
+    file: .capture/frontier-models.json
+  steps:
+  - click: main >> role=button[name='Publish bundle']
+  - wait_for: role=dialog
+  callouts:
+  - target: role=dialog >> role=combobox[name=/^Kind/]
+    side: left
+  - target: role=dialog >> role=combobox[name=/^Channel/]
+    side: top
+  - target: role=dialog >> :text('Bundle archive') >> nth=0
+    side: left
+  - target: role=dialog >> role=textbox[name=/^Version/]
+    side: bottom
+  - target: role=dialog >> role=textbox[name=/^Notes/]
+    side: left
+  - target: role=dialog >> role=button[name='Publish bundle']
+    side: top
+  alt: The Publish a model bundle sheet with the Kind, Channel, Bundle archive, Version and Notes fields and the Publish bundle button
+  caption: Publish a model bundle
+- file: frontier-model-menu.webp
+  route: /console/frontier/infrastructure/semantic-models
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: table tbody tr
+  mocks:
+  - match: '**/api/v1/nodes/models*'
+    file: .capture/frontier-models.json
+  steps:
+  - click: table tbody tr:has-text('canary')
+  - wait_for: role=menu
+  callouts:
+  - target: table tbody tr:has-text('canary')
+    side: top
+  - target: '[role=menuitem]:has-text(''Activate'')'
+    side: right
+  alt: The row menu of a model release open, offering to download the bundle and to activate the release
+  caption: A release's row menu
+# settings/README.md
+- file: frontier-settings.webp
+  route: /console/frontier/settings
+  wait_for: main h1
+  callouts:
+  - target: main :text-is('Nodes') >> nth=0
+    side: right
+  - target: role=textbox[name=/^Control Plane URL/]
+    side: right
+  - target: role=textbox[name=/^Node download URL/]
+    side: right
+  - target: main :text-is('Logs') >> nth=0
+    side: right
+  - target: main :text-is('Allow new Nodes') >> nth=0
+    side: right
+  - target: role=spinbutton[name=/^Maximum Nodes/]
+    side: right
+  - target: role=button[name='Save settings']
+    side: top
+  alt: Frontier Settings on the Nodes section with the Connection, Monitoring and Enrollment groups and the save bar
+  caption: Frontier Settings, Nodes

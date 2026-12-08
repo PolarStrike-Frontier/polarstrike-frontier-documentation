@@ -1,82 +1,106 @@
 ---
-description: "Understand Security Policies in Frontier: policy types, statuses, versions, the active bundle and how decisions combine."
-tags: [Frontier, Security Policy]
+description: "See the Security Policies gateways enforce, how many decisions each made, rebuild the active policy bundle, and start a new policy."
+tags: [Frontier, Security Policies]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Security Policies
 
-A Security Policy decides what a gateway Node does with a request or a model response. Frontier evaluates every active policy in the bundle a Node enforces and applies the most restrictive action that any matching rule returns. Use this view to author, test, activate and version policies, and to check which bundle revision the Nodes load.
+A Security Policy decides what a gateway does with a request or an answer: let it through, redact it, slow it down, hold it for a person, or refuse it. Every active policy goes into the active policy bundle that gateways load. When several rules match, the gateway applies the strictest action.
 
-In the Frontier navigation, select **AI Firewall** > **Security Policies** (`/console/frontier/security/policies`).
-
-<figure><picture><source srcset="../.gitbook/assets/frontier-security-policies-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-security-policies.png" alt="Security Policies list with the built-in default policies, their category, type, version, hits in the last 24 hours and status"></picture><figcaption><p>Security Policies with the policies Frontier seeds in every realm.</p></figcaption></figure>
-
-## Policy types
-
-| Type | `policy_type` | Authored with |
-| --- | --- | --- |
-| Enforcement (Rego) | `rego` | **Guided rule builder**, **Rego editor** or **Upload .rego / .zip** |
-| Parser profile | `parser` | **Parser profile** (JSON) |
-| Semantic prototypes | `detection_semantic` | **Semantic prototypes** ([Semantic Detection](publish-semantic-detection.md)) |
-
-Every realm receives the shipped default policies as active policies, grouped in the realm's **Default bundle**. Their names follow the shipped files, for example `input/prompt_injection.rego`, `input/indirect_injection.rego`, `output/data_leakage.rego`, `dlp/pii.rego`, `dlp/secrets.rego`, `rag/rag_poisoning.rego`, `tool_call/external_destination.rego`, `tool_call/high_risk_tools.rego` and `tool_result/tool_result_sanitization.rego`. They show the **Built-in** badge.
-
-## What the view shows
-
-| Element | Content |
+| You want to | Read |
 | --- | --- |
-| Columns | **Name**, **Category**, **Type**, **Version**, **Hits (24h)**, **Last matched**, **Status** |
-| **Active policy bundle** | The bundle revision the Nodes currently load, with **Rebuild bundle** |
-| Toolbar | **Policy bundles**, **New policy**, and for selected rows **Activate**, **Export .zip** and **Delete** |
-| Detail tabs | **Definition**, **Versions**, **Test**, **Usage**, **History** |
+| See the policies and what they decided | [Find a policy](#find-a-policy) |
+| Start a new policy | [Start a new policy](#start-a-new-policy) |
+| Make gateways load the policies again | [Rebuild the bundle](#rebuild-the-bundle) |
+| Act on several policies at once | [Act on several policies](#act-on-several-policies) |
+| See the built-in policy sets | [Check the bundled sources](#check-the-bundled-sources) |
+| Write a rule | [Author a Security Policy](author-a-policy.md) |
+| Catch attack phrases in any wording | [Publish a semantic detection policy](publish-semantic-detection.md) |
+| Turn a policy on or off | [Activate or deactivate a policy](activate-a-policy.md) |
 
-**Hits (24h)** counts decisions in the last 24 hours that cited the policy. Live hit counts exist for Rego policies, matched by their declared package. The **Usage** tab links to **View enforcement decisions for this policy** in Atlas Discover and lists **Node assignments** and **Bundled policy sources**.
+Open **AI Firewall**, then **Security Policies**.
 
-## How decisions combine
+## Find a policy
 
-Each rule returns one action. When several rules match, the gateway applies the most restrictive one, ranked from `allow` (0) to `block` (10). See [Enforcement actions](../reference/enforcement-actions.md) for the ranking and the response templates.
+<figure><picture><source srcset="../.gitbook/assets/frontier-policies-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-policies.webp" alt="The Security Policies page with the active bundle line, the Rebuild bundle button, the filters, the New policy button and the policies with their category, type, source, version, decisions in 24 hours, last decision and status"></picture><figcaption><p>Security Policies</p></figcaption></figure>
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-policy-rollout-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-policy-rollout.svg" alt="A Security Policy is activated, grouped in a Policy Bundle, assigned to a Node Policy on its Frontier tab, and loaded by gateway Nodes that report the applied revision"></picture><figcaption><p>From an active policy to the gateway that enforces it.</p></figcaption></figure>
+1. **Policies** lists every policy. **Bundled sources** lists the built-in policy sets. See [Check the bundled sources](#check-the-bundled-sources).
+2. The line at the top counts the active policies in the bundle gateways load.
+3. **Rebuild bundle** compiles the bundle again. See [Rebuild the bundle](#rebuild-the-bundle).
+4. **Category**, **Type** and **Source** narrow the list. **Search policies** finds a policy by its name.
+5. **New policy** starts a policy. See [Start a new policy](#start-a-new-policy).
+6. **Decisions (24h)** counts the decisions the policy made in the last 24 hours, and **Last decision** says when it last decided.
+7. **Status** is **Active** for a policy gateways enforce, **Draft** for one that is saved but not enforced, and **Inactive** for one that was turned off.
 
-## States and badges
+Select a policy to open it.
 
-| Status | Meaning |
+| Column | Shows |
 | --- | --- |
-| `draft` | Saved but not enforced. Saving a policy writes a new version and returns it to `draft`. |
-| `active` | In the active bundle. Gateways enforce it from their next refresh (about 30 seconds). |
-| `inactive` | Deactivated. Gateways stop enforcing it from their next refresh. |
-| **Built-in** | A default policy shipped with Frontier. Repo-bundled built-ins are read-only. |
+| **Category** | What the policy protects, for example **Content safety**, **Data protection** or **Platform**. |
+| **Type** | **Enforcement** for a rule, **Semantic detection** for attack phrases, **Parser** for a parser profile. |
+| **Source** | **Built-in** for a policy that comes with Frontier, **Custom** for one written in this realm. |
+| **Version** | The policy's version. Every save adds one. |
 
-## Permissions
+**Decisions (24h)** is counted for enforcement policies only. Some built-in policies, such as **Common: helpers**, only help other policies and never decide on their own.
 
-| Action | Permission | Built-in roles that have it |
+## Start a new policy
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-policies-new-menu-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-policies-new-menu.webp" alt="The New policy menu open with the Guided rule builder, Rego editor, Upload .rego / .zip, Parser profile and Semantic prototypes options"></picture><figcaption><p>New policy</p></figcaption></figure>
+
+1. **Guided rule builder** builds an enforcement rule from choices, without writing code. See [Build a rule](author-a-policy.md#build-a-rule).
+2. **Rego editor** writes the rule's source in the Rego policy language. See [Write the source](author-a-policy.md#write-the-source).
+3. **Upload .rego / .zip** imports a policy file, or an archive of many. See [Upload policies](author-a-policy.md#upload-policies).
+4. **Parser profile** tells gateways how to read the requests and answers of a model API they do not know yet. See [Write a parser profile](author-a-policy.md#write-a-parser-profile).
+5. **Semantic prototypes** lists example phrases of an attack, so Nodes catch it in any wording. See [Publish a semantic detection policy](publish-semantic-detection.md).
+
+A new policy is saved as **Draft**. Gateways enforce it only after you activate it.
+
+## Rebuild the bundle
+
+The bundle is rebuilt by itself when you activate or deactivate a policy in the Console. Rebuild it by hand after policies were changed some other way.
+
+1. Select **Rebuild bundle**.
+2. Select **Rebuild** in the **Rebuild the active policy bundle** confirmation.
+
+The bundle is compiled again from every active policy. Every gateway loads it on its next refresh, in about 30 seconds.
+
+## Act on several policies
+
+Tick the policies, then use the buttons that appear above the list:
+
+- **Activate** turns on the ticked policies that are not active yet, after you confirm.
+- **Export .zip** downloads the ticked policies as an archive you can upload elsewhere.
+- **Delete** removes the ticked custom policies and all their versions, after you confirm. Built-in policies are skipped.
+
+## Check the bundled sources
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-policies-bundled-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-policies-bundled.webp" alt="The Bundled sources tab of Security Policies with the Sync bundled button and the built-in policy set this Control Plane carries"></picture><figcaption><p>Security Policies, Bundled sources</p></figcaption></figure>
+
+1. **Bundled sources** lists the built-in policy set this Control Plane carries.
+2. **Sync bundled** imports the built-in policies again, for example after an upgrade brought new ones.
+3. **Last sync** and **Status** say when the set was last imported and whether it worked.
+
+## Who can do what
+
+| Action | Permission |
+| --- | --- |
+| See policies | `policies:read` |
+| Create a policy | `policies:create` |
+| Activate or deactivate policies | `policies:activate` |
+| Delete policies, rebuild the bundle, sync bundled sources | `policies:manage` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
 | --- | --- | --- |
-| View policies and bundles | `policies:read` (**Policies Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
-| Create a policy | `policies:create` (**Policies Create**) | `super_admin`, `realm_owner`, `security_admin` |
-| Edit a policy or revert to a version | `policies:update` (**Policies Update**) | `super_admin`, `realm_owner`, `security_admin` |
-| Activate or deactivate | `policies:activate` (**Policies Activate**) | `super_admin`, `realm_owner`, `security_admin` |
-| Run the syntax test | `policies:test` (**Policies Test**) | `super_admin`, `realm_owner`, `security_admin` |
-| Delete, rebuild the bundle, sync bundled sources | `policies:manage` (**Policies Manage**) | `super_admin`, `realm_owner`, `security_admin` |
+| **The decision counts are unavailable** | The decisions could not be read, for example because no Indexer answers. The policies still show. | Select **Retry**. See [Before you begin](../before-you-begin.md#an-indexer). |
+| **The active policy bundle could not be read** | The Control Plane could not read the active bundle. | Reload the page. If it stays, select **Rebuild bundle**. |
+| **No security policies** | The realm has no policy yet. | Select **Sync bundled** on **Bundled sources** to import the built-in ones, or start a new policy. |
 
-## Tasks
+## Next steps
 
 - [Author a Security Policy](author-a-policy.md)
-- [Publish a semantic detection policy](publish-semantic-detection.md)
-- [Activate or deactivate a policy](activate-a-policy.md)
-
-## Troubleshooting
-
-| Code | HTTP | Meaning | What to do |
-| --- | --- | --- | --- |
-| `POLICY_READONLY` | 409 | The policy is a repo-bundled built-in and cannot be reverted or deleted. | Clone it into a custom bundle and edit the copy. |
-| `POLICY_GROUP_CROSS_PRODUCT` | 422 | A selected Node group contains Nodes that serve roles of other products. | Choose Node groups whose members run only `gateway`, `engine` or `ingestor`. |
-| `VALIDATION_001` | 400 | The content does not compile, or a field is missing. | Run **Test syntax** and fix the reported line. |
-| `NOT_FOUND` | 404 | The policy does not exist in this realm. | Refresh the list. |
-
-## Related
-
 - [Policy Bundles](../policy-bundles/README.md)
 - [Enforcement actions](../reference/enforcement-actions.md)
-- [Inspection](../inspection/README.md)

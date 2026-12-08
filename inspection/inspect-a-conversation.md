@@ -1,75 +1,88 @@
 ---
-description: "Tap a live conversation on a gateway Node, follow its turns, preserve the session, block the thread or mark a prompt as an attack."
-tags: [Frontier, Inspection]
+description: "Watch an AI conversation turn by turn: read each prompt and answer with the gateway's decision, replay it, keep it for later, and teach the Nodes a new attack phrase."
+tags: [Frontier, Inspection, Conversation]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Inspect a live conversation
 
-Inspecting a conversation mirrors every turn of that conversation from the gateway Node to the Control Plane while the gateway keeps serving traffic. You follow the turns in the session view, preserve the session for later review, and block the whole thread when it is malicious.
+Inspecting a conversation shows its full text: every prompt, every answer, and what the gateway did with each. The gateway keeps serving the conversation while you watch, and the page follows new turns as they arrive.
 
-## Before you begin
+| You want to | Read |
+| --- | --- |
+| Start watching a conversation | [Open the conversation](#open-the-conversation) |
+| Read what was said and decided | [Read the turns](#read-the-turns) |
+| Watch new turns or play the conversation again | [Follow or replay it](#follow-or-replay-it) |
+| Keep the conversation after it ends | [Keep the conversation](#keep-the-conversation) |
+| Teach the Nodes a prompt is an attack | [Mark a prompt as an attack](#mark-a-prompt-as-an-attack) |
 
-- A Node running the `gateway` role with a fresh heartbeat: [Runtime Configuration](../runtime-configuration/README.md).
-- `alerts:read` to see conversations and `alerts:manage` to inspect, block, preserve or give feedback: [Permissions](../reference/permissions.md).
-- Traffic through the gateway, for example from the [Quickstart](../quickstart.md).
+## Open the conversation
 
-## Tap the conversation
+1. Open **AI Firewall**, then **Inspection**.
+2. On **Conversations**, select the conversation's row, then **Inspect**.
 
-1. In the Frontier navigation, select **AI Firewall** > **Inspection**. The **Conversations** tab opens.
-2. Use **Filter conversations** to find the conversation by its key.
-3. Select **Inspect** on its row. The Control Plane sends a `conversation.directive` command with mode `inspect` to the owning Node, and the state changes to **Inspecting**.
-4. Open the conversation. The session view shows **Connecting to the conversation…** and then the turns as the client sends them.
+The gateway starts sending the conversation's turns to the Control Plane, the row's state becomes **Inspecting**, and the conversation opens. Until the first turn arrives, the page says **Connecting to the conversation…**.
 
-## Follow and review the turns
+You can also open a conversation from **Preserved sessions**, or with **Open the conversation** on a held request in [Approvals](../approvals/decide-an-approval.md).
 
-- Turn on **Follow live** to keep the newest turn in view.
-- Use **Replay** to play the captured turns at their recorded latency; **Replay speed** sets the pace.
-- Type in **Search prompts, responses, reasons** or turn on **Interventions only** to show only turns where the gateway changed or refused the traffic.
-- Each turn can show **Original model output**, **Gateway response** and **Delivered redacted response**, so you can compare what the model produced with what the client received.
-- Select **Full decision record** to open every gateway decision of this conversation in Atlas Discover. The link runs this StrikeQL query:
+## Read the turns
 
-{% code title="Decisions for one conversation" %}
-```strikeql
-(data_stream:"polarstrike.gateway.decisions" OR data_stream:"polarstrike.gateway.output" OR data_stream:"polarstrike.engine.decisions" OR data_stream:"polarstrike.policy.decisions") AND session:"quickstart-1"
-```
-{% endcode %}
+<figure><picture><source srcset="../.gitbook/assets/frontier-session-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-session.webp" alt="An inspected conversation with the tools on the left and the turns on the right, each prompt and answer with its decision, risk and reasons"></picture><figcaption><p>An inspected conversation</p></figcaption></figure>
 
-## Preserve the session
+1. **Full decision record** opens every gateway decision of this conversation in Atlas Discover. See [Search decisions in Atlas](../working-with-other-products.md#search-decisions-in-atlas).
+2. **Turns**, **Waiting**, **Peak risk** and **Models** sum up the conversation: how many turns it has, how many still wait for an answer, its highest risk and how many models answered.
+3. **Follow live** keeps the newest turn in view. It reads **Following live** while it is on.
+4. **Replay** plays the conversation again at the pace it happened. **Replay speed** sets the pace.
+5. **Preserve** keeps the conversation after it ends. See [Keep the conversation](#keep-the-conversation).
+6. **Search prompts, responses, reasons** shows only the turns that contain the text. **Turns** chooses between **Interventions**, the turns the gateway changed or refused, and **Other turns**.
+7. Each prompt shows what the application sent, with the decision, the risk and the **Reasons** the engine found. Each answer shows what the application received.
+8. **Mark as attack** teaches the Nodes that this prompt is an attack. See [Mark a prompt as an attack](#mark-a-prompt-as-an-attack).
 
-Select **Preserve**. The session moves to the **Preserved sessions** tab and stays in the Control Plane until someone deletes it there with **Delete** (confirmation **Delete preserved session**).
+When the gateway changed an answer, the turn shows both sides: **Original model output** is what the model wrote, and **Gateway response** or **Delivered redacted response** is what the application received instead.
+
+**View** switches between **Full**, with every detail of each turn, and **Compact**. **Session** lists the conversation's status, timing and counts. **Export** copies the conversation's key or the request IDs of its turns, for example to search for them elsewhere.
+
+## Follow or replay it
+
+- Select **Follow live** to keep the newest turn in view while the conversation goes on.
+- Select **Replay** to play the turns again. **Replay progress** shows how far it is. Select **Pause replay** to stop, and **Show all** to show every turn again.
+- Select **Reload** to read the turns again from the Control Plane.
+
+## Keep the conversation
+
+A conversation you inspect is kept only while it is live. Select **Preserve** to keep it. It then appears under **Inspection**, **Preserved sessions**, where you can open and replay it later. Its turns are stored encrypted until someone deletes the session there.
 
 ## Mark a prompt as an attack
 
-1. On the turn, select **Mark as attack**.
-2. Choose the **Attack category**: **Prompt injection**, **Jailbreak**, **Secret exfiltration**, **Policy evasion**, **Safety bypass** or **Tool abuse**.
-3. Confirm. The Control Plane admits the feedback and the owning Node learns the phrase as an adaptive prototype, so paraphrases are caught.
+When a prompt is an attack the Nodes did not catch, teach them. The Node that carried the conversation learns the prompt, so a later prompt that means the same is caught, however it is worded.
 
-The view shows **Feedback admitted by the CP. The node must report whether it applied the feedback.** until the Node reports back.
+<figure><picture><source srcset="../.gitbook/assets/frontier-session-mark-attack-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-session-mark-attack.webp" alt="The Mark as attack box open on a prompt, with the attack categories and the Mark as attack button"></picture><figcaption><p>Mark as attack</p></figcaption></figure>
 
-## Block or release the thread
+1. **Attack category** is the kind of attack the Node learns the prompt as, for example **Prompt injection** or **Secret exfiltration**.
+2. **Mark as attack** sends the prompt to the Node. **Cancel** closes the box.
 
-1. On the **Conversations** tab, select **Block**. The dialog explains: "Hard-block every request in this conversation (a kill-switch on the whole thread). Release to resume."
-2. Confirm with **Block**. The state changes to **Blocked**.
-3. To resume traffic, select **Release block** and confirm.
+The page confirms when the Control Plane accepts it. The Node reports later whether it learned the prompt. It learns only when adaptive learning is on in its Node Policy. See [Engine & Models](../runtime-configuration/configure-gateway-and-engine.md#engine-and-models).
 
-{% hint style="warning" %}
-**Release block** resumes every request in the thread immediately.
-{% endhint %}
+To teach every Node at once, publish the phrase in a semantic detection policy instead. See [Publish a semantic detection policy](../security-policies/publish-semantic-detection.md).
 
-{% hint style="success" %}
-The directive reached the Node when the **State** column shows **Inspecting** or **Blocked**. Select **Stop inspecting** to end the tap.
-{% endhint %}
+## Who can do what
 
-## Troubleshooting
+| Action | Permission |
+| --- | --- |
+| Open a conversation | `alerts:read` |
+| Inspect, preserve, mark a prompt as an attack | `alerts:manage` |
 
-| Code | HTTP | Meaning | What to do |
-| --- | --- | --- | --- |
-| `VALIDATION_001` | 400 | "this node does not serve the required Frontier role": the Node does not run `gateway` (or `engine` for feedback). | Check the Node Policy roles in [Runtime Configuration](../runtime-configuration/README.md). |
-| `VALIDATION_001` | 400 | "invalid inspection command payload; use a bounded directive, release or feedback request". The key or reason is empty, too long (key 2,048 and reason 2,000 characters) or contains control characters. | Refresh the view and retry. |
-| `FORBIDDEN` | 403 | You lack `alerts:manage`. | See [Permissions](../reference/permissions.md). |
-| **Failed to apply the directive.** | n/a | The command could not be queued. | Read the code shown with the message and retry. |
+Without `alerts:manage`, **Mark as attack** is not shown and **Preserve** is greyed out.
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| **Connecting to the conversation…** does not end | The conversation has no new turn yet, or its gateway is offline. | Wait for the next request in the conversation, or check the Node in [Runtime Configuration](../runtime-configuration/README.md). |
+| **Inspection session not found** | The session was deleted, or the link is old. | Open the conversation again from **Inspection**. |
+| **No turns yet** | No turn has been recorded since inspection started. | Wait for the application to send the next request. |
+| **No matching turns** | The search or the **Turns** choice hides every turn. | Clear the search, or tick both **Interventions** and **Other turns**. |
 
 ## Next steps
 

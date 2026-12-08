@@ -1,85 +1,97 @@
 ---
-description: "Every error code the Frontier routes return, with its HTTP status, meaning and the action that resolves it."
+description: "Look up a Frontier error code you copied with Copy error details: what it means in plain words and what to do."
 tags: [Frontier, Error codes, Reference]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Error codes
 
-When the Control Plane refuses a Frontier request, the Console shows the error code and message the Control Plane returned. Use this table to find the cause.
+When Frontier refuses an action, the Console explains what failed and what to do. It never shows a code on screen. **Copy error details** puts the explanation and a short reference on your clipboard, for example `APP_SLUG_TAKEN` followed by the response status and a request id. Look the code up on this page, and quote the whole reference when you ask for help.
 
-## Platform codes
+| You want to | Read |
+| --- | --- |
+| Understand a code every page can return | [Codes any page can return](#codes-any-page-can-return) |
+| Look up a code from Security Policies or Policy Bundles | [Security Policies and Policy Bundles](#security-policies-and-policy-bundles) |
+| Look up a code from Connected Apps | [Connected Apps](#connected-apps) |
+| Look up a code from Inspection | [Inspection](#inspection) |
+| Look up a code from Approvals | [Approvals](#approvals) |
+| Look up a code from Detection Models | [Detection Models](#detection-models) |
+| Understand what the gateway answers an application | [What the gateway answers an application](#what-the-gateway-answers-an-application) |
 
-These codes can come from any Frontier route.
+## Codes any page can return
 
-| Code | HTTP | Meaning | What to do |
-| --- | --- | --- | --- |
-| `UNAUTHENTICATED` | 401 | The session expired or is missing. | Sign in again. |
-| `FORBIDDEN` | 403 | Your roles lack the permission the route needs. | See [Permissions](permissions.md). |
-| `FEATURE_NOT_LICENSED` | 403 | No license covers Frontier, or the feature `ai-inline-detection` for Detection Models. | See [Licensing](/docs/platform). |
-| `PRODUCT_HARD_LOCKED` | 423 | The Frontier license is hard-locked. | Renew or correct the license. |
-| `LICENSE_READ_ONLY` | 423 | A soft lock makes Frontier read-only: reads continue, changes are refused. | Correct the license; enforcement on Nodes continues. |
-| `NOT_FOUND` | 404 | The record does not exist in your realm. | Refresh the view. |
-| `CONFLICT` | 409 | The record changed or is in a state that refuses the change. | Refresh and retry. |
-| `VALIDATION_001` | 400 | A field is missing, too long or invalid. The message names the field. | Correct the field. |
-| `RATE_LIMITED` | 429 | Too many requests. | Wait and retry. |
-| `DATABASE_001`, `SERVER_001` | 500 | An internal failure. | Retry; collect the Control Plane log if it persists. |
+Most refusals use a few shared codes. The sentence that follows the code tells you the cause, so read it in full.
 
-## Security Policies and bundles
+| Code | What it means | What to do |
+| --- | --- | --- |
+| `VALIDATION_001` | A value is missing or outside what Frontier accepts. The message names the value, for example **bundle name is required**. | Correct the value and try again. |
+| `CONFLICT` | The record changed after you opened it, or its state does not allow the action. | Reload the page, check the record, then repeat the action. |
+| `NOT_FOUND` | The record does not exist in this realm, or you may not know that it exists. | Check the realm you are working in, then reload the list. |
+| `FORBIDDEN` | Your roles do not hold the permission. | Ask an administrator for the permission named on the [Permissions](permissions.md) page. |
+| `FEATURE_NOT_LICENSED` | The License does not cover Frontier, or does not cover inline detection models. | See [Import a License](/docs/platform/administration/import-a-license.md). |
+| `LICENSE_READ_ONLY` | The License is in a state that keeps Frontier readable but refuses changes. Nodes keep enforcing. | Correct the License. |
+| `PRODUCT_HARD_LOCKED` | The License locks Frontier completely. | Renew or correct the License. |
 
-| Code | HTTP | Meaning | What to do |
-| --- | --- | --- | --- |
-| `POLICY_READONLY` | 409 | The policy is a repo-bundled built-in; it cannot be reverted or deleted. | Clone its bundle with deep copy and edit the copy. |
-| `POLICY_GROUP_CROSS_PRODUCT` | 422 | A selected Node group contains Nodes serving roles of other products. | Choose Node groups whose members run only `gateway`, `engine` or `ingestor`. |
-| `BUNDLE_NOT_FOUND` | 404 | The bundle does not exist in this realm. | Refresh the list. |
-| `BUNDLE_DELETE_REFUSED` | 409 | The bundle is the protected default bundle, or it no longer exists. | Delete only custom bundles. |
-| `BUNDLE_MEMBER_NOT_FOUND` | 404 | The policy is not a member of the bundle. | Refresh the bundle. |
-| `BUNDLE_CREATE_FAILED` | 500 | The bundle could not be created. | Retry. |
-| `NODE_POLICY_OR_BUNDLE_NOT_FOUND` | 404 | The Node Policy or bundle of an assignment does not exist. | Choose an existing Node Policy. |
+Sign-in codes and the remaining shared codes are in [Error messages and codes](/docs/platform/reference/error-codes.md).
+
+## Security Policies and Policy Bundles
+
+| Code | What it means | What to do |
+| --- | --- | --- |
+| `POLICY_READONLY` | The policy is built in. It cannot be changed, reverted or deleted. | Clone its bundle with **Deep-copy the policies (independent editable copies)** and change the copy. See [Clone a bundle](../policy-bundles/README.md#clone-a-bundle). |
+| `POLICY_GROUP_CROSS_PRODUCT` | A Node group you picked under **Node groups** holds Nodes that run roles of other products. | Pick Node groups whose Nodes run only Frontier roles, or leave **Node groups** empty. |
+| `POLICY_NOT_FOUND` | The policy you tried to target at an app no longer exists. | Reload the app and pick an existing policy. |
+| `BUNDLE_NOT_FOUND` | The bundle does not exist in this realm. | Reload **Policy Bundles**. |
+| `BUNDLE_DELETE_REFUSED` | The bundle is the default bundle, which cannot be deleted, or it is already gone. | Delete only custom bundles. |
+| `BUNDLE_MEMBER_NOT_FOUND` | The policy is no longer in the bundle. | Reload the bundle. |
+| `BUNDLE_CREATE_FAILED` | The bundle could not be created. | Try again. If it keeps failing, quote the reference when you ask for help. |
+| `NODE_POLICY_OR_BUNDLE_NOT_FOUND` | The Node Policy or the bundle of an assignment no longer exists. | Reload and pick an existing Node Policy. |
 
 ## Connected Apps
 
-| Code | HTTP | Meaning | What to do |
-| --- | --- | --- | --- |
-| `APP_SLUG_TAKEN` | 409 | Another app in this realm already uses this slug. | Choose a different slug. |
-| `POLICY_NOT_FOUND` | 409 | The policy could not be targeted at the app. | Choose an existing Security Policy. |
+| Code | What it means | What to do |
+| --- | --- | --- |
+| `APP_SLUG_TAKEN` | Another app in this realm already uses this slug. | Choose a different **Slug**. |
 
 ## Inspection
 
-| Code | HTTP | Meaning | What to do |
-| --- | --- | --- | --- |
-| `CAPABILITY_NOT_COMPILED` | 503 | This Control Plane is built without an Indexer, so AI IoC audit records cannot be read. | Run a Control Plane with an Indexer. |
-| `INDEXER_QUERY_001` | 502 | The Indexer did not answer the AI IoC search, or its result could not be read. | Check Indexer health, see [Indexers](/docs/platform). |
-| `VALIDATION_001` "this node does not serve the required Frontier role" | 400 | The command targets a Node without `gateway` (or `engine` for feedback). | Target a gateway Node. |
-| `VALIDATION_001` "invalid inspection command payload" | 400 | The directive, release or feedback payload is malformed or too long. | Refresh and retry. |
+| Code | What it means | What to do |
+| --- | --- | --- |
+| `VALIDATION_001` with **this node does not serve the required Frontier role** | The conversation's Node does not run the gateway role, or the engine role for attack feedback. | Act on a conversation of a gateway Node. |
+| `VALIDATION_001` with **invalid inspection command payload** | The command could not be read, for example a reason that is too long. | Reload the page and try again. |
+| `VALIDATION_001` with **search text must be at most 256 characters** | The AI IoC search is longer than 256 characters. | Shorten the search. |
+| `CAPABILITY_NOT_COMPILED` | This Control Plane runs without Indexer support, so AI IoCs cannot be searched. | Run a Control Plane with Indexer support. |
+| `INDEXER_QUERY_001` | The Indexer did not answer the AI IoC search, or its answer could not be read. | Check the Indexer under **Infrastructure**, **Indexers**, then try again. |
 
 ## Approvals
 
-| Code | HTTP | Meaning | What to do |
-| --- | --- | --- | --- |
-| `CONFLICT` "approval is already decided or expired; read its retained result" | 409 | Another reviewer decided, or the deadline passed. | Read the recorded decision. |
-| `CONFLICT` "approval has expired; no decision or delivery was committed" | 409 | The deadline passed while you decided. | No action possible. |
-| `CONFLICT` "approval target is missing, disabled or revoked" | 409 | The requesting Node is no longer active. | Check the Node. |
-| `VALIDATION_001` "invalid approval verdict" | 400 | The verdict is not approve or deny. | Retry from the Console. |
+| Code | What it means | What to do |
+| --- | --- | --- |
+| `CONFLICT` with **approval is already decided or expired** | Someone else decided first, or the time ran out. | Open the **Decided** tab to read the result. |
+| `CONFLICT` with **approval has expired; no decision or delivery was committed** | The time ran out while you decided. Nothing was sent to the gateway. | Nothing to do: the gateway already refused the request. |
+| `CONFLICT` with **approval target is missing, disabled or revoked** | The gateway Node that holds the request is no longer active. | Check the Node under **Infrastructure**, **Nodes**. |
+| `VALIDATION_001` with **invalid approval verdict** | The decision could not be read. | Reload the page and decide again. |
 
 ## Detection Models
 
-| Code | HTTP | Meaning | What to do |
-| --- | --- | --- | --- |
-| `VALIDATION_001` "unknown model kind" | 400 | The kind is not `semantic`, `multimodal_ocr`, `audio_asr`, `vision`, `nli`, `moderation`, `pii` or `rejection`. | Choose a supported kind. |
-| `VALIDATION_001` "version is required", "file is required" | 400 | A required upload field is missing. | Fill in the field. |
+| Code | What it means | What to do |
+| --- | --- | --- |
+| `VALIDATION_001` with **unknown model kind** | The **Kind** is not one Frontier supports. | Pick a **Kind** from the list. |
+| `VALIDATION_001` with **version is required** or **file is required** | The **Version** or the **Bundle archive (.zip)** is missing. | Fill in the field. |
 
-## Gateway responses
+## What the gateway answers an application
 
-The gateway itself returns these codes to the calling application:
+These answers reach the application that sent the request, not the Console.
 
-| Code | Meaning |
+| Answer | What it means |
 | --- | --- |
-| `SUBJECT_TOKEN_BUDGET_EXCEEDED` | The per-subject token budget of the Node Policy refused the request. |
-| `503` from the gateway | The upstream circuit breaker is open, or the remote engine is unavailable and the gateway fails closed. |
+| `SUBJECT_TOKEN_BUDGET_EXCEEDED` | The caller used up the token budget its Node Policy allows. |
+| The challenge reply | A Security Policy asked for a person's approval and nobody approved in time, or someone denied it. See [Approvals](../approvals/README.md). |
+| The block reply | A Security Policy, or a quarantine of the conversation, refused the request. See [Enforcement actions](enforcement-actions.md). |
+| Service unavailable | The upstream model keeps failing, or the gateway cannot reach its engine and refuses rather than let traffic through uninspected. |
 
-## Related
+## Next steps
 
 - [Permissions](permissions.md)
 - [Enforcement actions](enforcement-actions.md)

@@ -1,57 +1,72 @@
 ---
-description: "Check the license, Node roles, Indexer and permissions Frontier needs before you protect an application."
+description: "Check the License, Nodes, Indexer and permissions Frontier needs before you protect an application."
 tags: [Frontier, Prerequisites]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Before you begin
 
-Frontier runs on the PolarStrike platform. Confirm each item below before you follow the [Quickstart](quickstart.md) or any task page in this space.
+Frontier runs on the PolarStrike platform. Check each item on this page before you follow the [Quickstart](quickstart.md) or any task in this guide.
 
-## License
+| You want to | Read |
+| --- | --- |
+| Check the License | [A License that covers Frontier](#a-license-that-covers-frontier) |
+| Check that a Node can inspect traffic | [A Node with the Frontier roles](#a-node-with-the-frontier-roles) |
+| Check where decisions are stored | [An Indexer](#an-indexer) |
+| Check your access | [Permissions](#permissions) |
+| Know what other products add | [Other products](#other-products) |
 
-Frontier is licensed under the product key `frontier`. Every Frontier API route is gated on that entitlement: without it the Control Plane answers `403 FEATURE_NOT_LICENSED`, and a hard-locked license answers `423 PRODUCT_HARD_LOCKED`. A soft-locked license keeps reads working and refuses changes with `423 LICENSE_READ_ONLY`. See [Licensing](/docs/platform).
+## A License that covers Frontier
 
-Publishing and activating [Detection Models](detection-models/README.md) also needs the license feature `ai-inline-detection`.
+Every Frontier page needs a License that covers Frontier. Publishing and activating [Detection Models](detection-models/README.md) also needs the License to cover inline detection models. Without it, the page explains that the feature is not licensed.
+
+When the License expires or is locked, Frontier becomes read-only or closes, but Nodes keep enforcing the policies they already have. See [Import a License](/docs/platform/administration/import-a-license.md).
 
 ## A Node with the Frontier roles
 
-Frontier enforces on enrolled Nodes. A Node takes its roles from the Node Policy it runs.
+Frontier inspects traffic on enrolled Nodes. A Node runs the roles its Node Policy gives it.
 
-| Role | What it does | Default listen address |
+<figure><picture><source srcset=".gitbook/assets/frontier-runtime-fabric-dark.webp" media="(prefers-color-scheme: dark)"><img src=".gitbook/assets/frontier-runtime-fabric.webp" alt="The Fabric tab of Runtime Configuration with the Nodes healthy, Need attention and Offline counters, the topology from applications to Nodes to the Control Plane, and the Nodes table"></picture><figcaption><p>Runtime Configuration, Fabric</p></figcaption></figure>
+
+Open **Infrastructure**, then **Runtime Configuration**. **Nodes healthy** should count at least one Node. The **Nodes** table lists every Node whose policy runs gateway, engine or ingestor.
+
+| Role | What it does | Needed for |
 | --- | --- | --- |
-| `gateway` | Inline reverse proxy in front of the model upstream. Resolves the conversation, inspects input and output, enforces the decision. | `0.0.0.0:11435` |
-| `engine` | Inspection: normalize, detect, DLP, score, decision. In process for a co-located gateway, over HTTP for a peer. | `0.0.0.0:8081` |
-| `ingestor` | RAG firewall: treats retrieved content as untrusted, scans, sanitizes or quarantines it. | `0.0.0.0:8082` |
+| gateway | Stands between the application and the model and carries out every decision. | Always |
+| engine | Scores each request and answer. A gateway can use the engine on its own Node or on another Node. | Always |
+| ingestor | Checks content retrieved for AI answers. | Applications that retrieve documents |
 
-To enroll a Node, follow [Enroll a Node](/docs/platform). Nodes and enrollment are managed in Infrastructure; Frontier configures its roles in [Runtime Configuration](runtime-configuration/README.md). The same Node can also run roles of other products, for example the Atlas `collector` and the Keystone `scanner` (see [Working with other products](working-with-other-products.md)).
+To enroll a Node, see [Enroll a Node](/docs/platform/infrastructure/enroll-a-node.md). To give it the Frontier roles, see [Configure the gateway and engine roles](runtime-configuration/configure-gateway-and-engine.md). One Node can run Frontier roles next to the roles of Atlas and Keystone, but not next to Polaris.
 
 ## An Indexer
 
-Gateway and engine decisions are stored in the `security` Index on an Indexer. The [Overview](overview/README.md) counters and the AI IoCs tab of [Inspection](inspection/README.md) read from it. Without an Indexer the Overview shows **Frontier analytics needs an Indexer** and the IoC search answers `503 CAPABILITY_NOT_COMPILED`. See [Indexers](/docs/platform).
+Frontier records every decision as a Security Event in an Atlas Index. The **Overview** and the **AI IoCs** tab of **Inspection** read them from an Indexer. Without one, the **Overview** says **Frontier analytics needs an Indexer.** See [Enroll an Indexer](/docs/platform/infrastructure/enroll-an-indexer.md).
 
 ## Permissions
 
-Frontier uses the following permissions. The full table, with the built-in roles that hold each one, is in [Permissions](reference/permissions.md).
-
-| Area | Read | Change |
+| Area | To view | To change |
 | --- | --- | --- |
-| Overview, Inspection | `alerts:read` | `alerts:manage` |
-| Security Policies, Policy Bundles | `policies:read` | `policies:create`, `policies:update`, `policies:activate`, `policies:test`, `policies:manage` |
-| Approvals | `approvals:read` | `approvals:approve`, `approvals:deny` |
-| Connected Apps | `apps:read` | `apps:create`, `apps:update`, `apps:delete` |
-| Runtime Configuration, Detection Models | `nodes:read` | `nodes:manage` |
-| Quarantines in Inspection | `quarantines:read` | `quarantines:manage` |
+| **Overview**, **Inspection** | `alerts:read` | `alerts:manage` |
+| Quarantines in **Inspection** | `quarantines:read` | `quarantines:manage` |
+| **Security Policies**, **Policy Bundles** | `policies:read` | `policies:create`, `policies:update`, `policies:activate`, `policies:test`, `policies:manage` |
+| **Approvals** | `approvals:read` | `approvals:approve`, `approvals:deny` |
+| **Connected Apps** | `apps:read` | `apps:create`, `apps:update`, `apps:delete` |
+| **Runtime Configuration**, **Detection Models**, **Settings** | `nodes:read` | `nodes:manage` |
 
-## Optional products
+Which action needs which permission, and which built-in roles hold them, is in [Permissions](reference/permissions.md).
 
-- **Atlas**: the **View decisions** and **Open decisions in Discover** links open Atlas Discover with a StrikeQL query. They need an Atlas license and `discover:read`. See [Atlas](/docs/atlas) and [StrikeQL](/docs/strikeql).
-- **Forecast**: **Promote** on the AI IoCs tab creates a Forecast threat-intel Indicator. It needs a Forecast license and `forecast:manage`. See [Forecast](/docs/forecast).
+## Other products
 
-## Related
+Frontier works on its own. Two products add to it:
+
+- **Atlas** stores the Security Events and opens them in Discover from links such as **View decisions**. Opening those links needs `discover:read`.
+- **Forecast** turns an AI indicator of compromise into a threat intelligence indicator. Promoting one needs `forecast:manage`.
+
+See [Working with other products](working-with-other-products.md).
+
+## Next steps
 
 - [Quickstart](quickstart.md)
 - [Permissions](reference/permissions.md)
 - [Runtime Configuration](runtime-configuration/README.md)
-- [Enroll a Node](/docs/platform)

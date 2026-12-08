@@ -1,0 +1,253 @@
+# Screenshots for the Frontier documentation space: Runtime Configuration: Fabric, Runtime Policies, Node Policy settings and Runtime Pools.
+# Captured from the local stack by scripts/docs/capture_docs_screenshots.py. Where the stack's own
+# records are thin (a Node, live gateway traffic), an entry answers the Console's read in the capture
+# browser only (mocks under .capture/, written relative to the capture time). Each entry also captures
+# the dark variant (<file stem>-dark.webp).
+
+# before-you-begin.md
+- file: frontier-runtime-fabric.webp
+  route: /console/frontier/infrastructure/nodes
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: :text-is('Topology')
+  mocks:
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-apps.json
+  - match: '**/api/v1/nodes'
+    file: .capture/frontier-nodes.json
+  callouts:
+  - target: main :text-is('Nodes healthy')
+    side: bottom
+  - target: main :text-is('Need attention')
+    side: bottom
+  - target: main :text-is('Topology')
+    side: top
+  - target: role=button[name='Export']
+    side: bottom
+  alt: The Fabric tab of Runtime Configuration with the Nodes healthy, Need attention and Offline counters, the topology from applications to
+    Nodes to the Control Plane, and the Export button
+  caption: Runtime Configuration, Fabric
+# runtime-configuration/README.md
+- file: frontier-runtime-gateway-sheet.webp
+  route: /console/frontier/infrastructure/nodes
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: :text-is('Topology')
+  mocks:
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-apps.json
+  - match: '**/api/v1/nodes'
+    file: .capture/frontier-nodes.json
+  - match: '**/api/v1/nodes/7a1e0c52-3b4d-4f6a-9c21-5d8e2f1a0b01'
+    file: .capture/frontier-gw-node.json
+  - match: '**/api/v1/nodes/7a1e0c52-3b4d-4f6a-9c21-5d8e2f1a0b01/monitoring*'
+    file: .capture/frontier-gw-monitoring.json
+  - match: '**/api/v1/nodes/7a1e0c52-3b4d-4f6a-9c21-5d8e2f1a0b01/routes*'
+    file: .capture/frontier-gw-routes.json
+  - match: '**/api/v1/nodes/7a1e0c52-3b4d-4f6a-9c21-5d8e2f1a0b01/effective-config*'
+    file: .capture/frontier-gw-effective-config.json
+  steps:
+  - click: table tbody tr:has-text('frontier-gw-01')
+  - wait_for: role=dialog
+  - wait_for: role=dialog >> :text-is('Routes')
+  - scroll: role=dialog >> :text-is('Routes')
+  callouts:
+  - target: role=dialog >> :text-is('healthy') >> nth=0
+    side: right
+  - target: role=dialog >> role=link[name='Open Node']
+    side: top
+  - target: role=dialog >> :text-is('Routes')
+    side: left
+  - target: role=dialog >> role=button[name='Add route']
+    side: left
+  alt: The gateway sheet of a Node with its host, its health, the Open Node button and its routes to upstream model providers
+  caption: A gateway Node
+- file: frontier-runtime-policies.webp
+  route: /console/frontier/infrastructure/nodes
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: :text-is('Topology')
+  mocks:
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-apps.json
+  - match: '**/api/v1/nodes'
+    file: .capture/frontier-nodes.json
+  - match: '**/api/v1/node-policies*'
+    file: .capture/frontier-node-policies.json
+  steps:
+  - click: role=tab[name='Runtime Policies']
+  - wait_for: table tbody tr >> visible=true
+  callouts:
+  - target: role=tab[name='Runtime Policies']
+    side: bottom
+  - target: '[placeholder=''Search node policies''] >> visible=true'
+    side: top
+  - target: role=button[name='Create node policy']
+    side: top
+  - target: thead :text-is('Nodes') >> visible=true
+    side: top
+  - target: table tbody tr >> visible=true >> nth=-1
+    side: bottom
+  alt: The Runtime Policies tab with the search box, the Status filter, the Create node policy button and the Node Policies that run Frontier
+    roles
+  caption: Runtime Configuration, Runtime Policies
+# runtime-configuration/configure-gateway-and-engine.md
+- file: frontier-nodepolicy-frontier.webp
+  route: /console/frontier/infrastructure/nodes/policy/f4603528-d86a-4680-83cf-5685cbe00425
+  wait_for: :text-is('Gateway Controls') >> nth=0
+  steps:
+  - scroll: main :text-is('Core') >> nth=0
+  callouts:
+  - target: main :text-is('Frontier') >> nth=0
+    side: right
+  - target: main :text-is('Gateway Controls') >> nth=0
+    side: right
+  - target: role=button[name='Save draft']
+    side: bottom
+  - target: role=button[name=/^Publish to nodes/]
+    side: bottom
+  replace:
+  - - Local Atlas Keystone Frontier
+    - AI gateways and collectors
+  alt: A Node Policy page with the Publish to nodes, Discard changes and Save draft buttons, and the section list with its Core and Frontier
+    groups
+  caption: A Node Policy, Frontier settings
+- file: frontier-nodepolicy-gateway.webp
+  route: /console/frontier/infrastructure/nodes/policy/f4603528-d86a-4680-83cf-5685cbe00425?tab=frontier
+  wait_for: :text-is('Gateway Controls') >> nth=0
+  steps:
+  - scroll: :text-is('Gateway data plane')
+  callouts:
+  - target: role=textbox[name=/^Gateway listen address/]
+    side: right
+  - target: role=spinbutton[name=/^Max body bytes/]
+    side: right
+  - target: :text('Inspection enabled') >> nth=0
+    side: right
+  - target: :text-is('Shadow mode') >> nth=0
+    side: right
+  - target: :text-is('Low-confidence review') >> nth=0
+    side: right
+  - target: :text-is('Model-unavailable posture') >> nth=0
+    side: right
+  replace:
+  - - Local Atlas Keystone Frontier
+    - AI gateways and collectors
+  alt: The Gateway data plane part of Gateway Controls with the listen address, body and timeout limits and the inspection switches
+  caption: Gateway Controls, Gateway data plane
+- file: frontier-nodepolicy-circuit.webp
+  route: /console/frontier/infrastructure/nodes/policy/f4603528-d86a-4680-83cf-5685cbe00425?tab=frontier
+  wait_for: :text-is('Gateway Controls') >> nth=0
+  steps:
+  - scroll: main h2:has-text('Behavioral Circuit')
+  callouts:
+  - target: :text-is('Session store') >> nth=0
+    side: right
+  - target: :text-is('Trip action') >> nth=0
+    side: right
+  - target: :text-is('Cumulative risk threshold') >> nth=0
+    side: right
+  - target: :text('Max turns') >> nth=0
+    side: right
+  - target: :text('Trip TTL seconds') >> nth=0
+    side: right
+  - target: :text('Risk decay half-life') >> nth=0
+    side: right
+  - target: :text('A hard block trips') >> nth=0
+    side: right
+  - target: :text-is('Escalation ladder') >> nth=0
+    side: right
+  replace:
+  - - Local Atlas Keystone Frontier
+    - AI gateways and collectors
+  alt: The Behavioral Circuit section of a Node Policy with the session store, trip action, cumulative risk threshold, maximum turns, trip time
+    and risk decay
+  caption: Behavioral Circuit
+- file: frontier-nodepolicy-engine.webp
+  route: /console/frontier/infrastructure/nodes/policy/f4603528-d86a-4680-83cf-5685cbe00425?tab=frontier
+  wait_for: :text-is('Gateway Controls') >> nth=0
+  steps:
+  - scroll: main h2:has-text('Engine & Models')
+  callouts:
+  - target: :text-is('Engine listen address') >> nth=0
+    side: right
+  - target: :text-is('Static engine endpoint') >> nth=0
+    side: right
+  - target: :text-is('Routing mode') >> nth=0
+    side: right
+  - target: :text-is('Engine pool') >> nth=0
+    side: right
+  - target: :text-is('Pool selection') >> nth=0
+    side: right
+  - target: :text('Fail closed when no engine') >> nth=0
+    side: right
+  replace:
+  - - Local Atlas Keystone Frontier
+    - AI gateways and collectors
+  alt: The Engine and Models section of a Node Policy with the engine listen address, routing mode, engine pool and failover settings
+  caption: Engine & Models
+# runtime-configuration/create-a-runtime-pool.md
+- file: frontier-runtime-pools.webp
+  route: /console/frontier/infrastructure/nodes
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: :text-is('Topology')
+  mocks:
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-apps.json
+  - match: '**/api/v1/nodes'
+    file: .capture/frontier-nodes.json
+  - match: '**/api/v1/runtime-pools*'
+    file: .capture/frontier-pools.json
+  steps:
+  - click: role=tab[name='Runtime Pools']
+  - wait_for: table tbody tr >> visible=true
+  callouts:
+  - target: role=button[name='Create pool']
+    side: top
+  - target: thead :text-is('Type') >> visible=true
+    side: top
+  - target: thead :text-is('Selection') >> visible=true
+    side: top
+  - target: thead :text-is('Healthy') >> visible=true
+    side: top
+  - target: thead :text-is('Fail closed') >> visible=true
+    side: top
+  - target: table tbody tr >> visible=true >> nth=-1
+    side: bottom
+  alt: The Runtime Pools tab with the Create pool button and two pools with their type, selection, preference, healthy members and fail-closed
+    setting
+  caption: Runtime Configuration, Runtime Pools
+- file: frontier-runtime-pool-create.webp
+  route: /console/frontier/infrastructure/nodes
+  clock: "2026-12-05T23:32:40Z"
+  wait_for: :text-is('Topology')
+  mocks:
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-apps.json
+  - match: '**/api/v1/nodes'
+    file: .capture/frontier-nodes.json
+  - match: '**/api/v1/runtime-pools*'
+    file: .capture/frontier-pools.json
+  steps:
+  - click: role=tab[name='Runtime Pools']
+  - wait_for: role=button[name='Create pool']
+  - click: role=button[name='Create pool']
+  - wait_for: role=dialog
+  - fill:
+    - role=dialog >> role=textbox[name=/^Name/]
+    - eu-inspection-engines
+  - fill:
+    - role=dialog >> role=textbox[name=/^Description/]
+    - Engines in the EU data centres, shared by every EU gateway
+  - click: role=dialog >> :text-is('Create runtime pool')
+  callouts:
+  - target: role=dialog >> role=textbox[name=/^Name/]
+    side: left
+  - target: role=dialog >> role=combobox[name=/^Pool type/]
+    side: left
+  - target: role=dialog >> role=combobox[name=/^Health threshold/]
+    side: left
+  - target: role=dialog >> role=combobox[name=/^Fail closed/]
+    side: left
+  - target: role=dialog >> role=button[name='Create pool']
+    side: top
+  alt: The Create runtime pool sheet with the name, description, pool type, selection, health threshold, local preference, fail closed and worker
+    request limit fields
+  caption: Create runtime pool

@@ -1,61 +1,76 @@
 ---
-description: "Turn an AI indicator of compromise recorded by a Frontier Node into a Forecast threat-intel Indicator, or seed a semantic detection prototype from it."
-tags: [Frontier, Inspection, Forecast]
+description: "Search the AI indicators of compromise your Nodes recorded, publish one as a Forecast indicator, or turn it into a semantic detection policy."
+tags: [Frontier, Inspection, AI IoC, Forecast]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Promote an AI IoC to Forecast
 
-Frontier Nodes record AI indicators of compromise (AI IoCs) when they detect an AI-security threat. Promoting one creates a first-class threat-intel Indicator in Forecast, so the detection becomes matchable and publishable through STIX and TAXII.
+When a Node catches an AI attack, it records an AI indicator of compromise (AI IoC). Promote an indicator to make it a Forecast indicator that Atlas can match and that you can share with partners. Or seed a semantic detection policy from it, so every Node catches the same attack in other words.
 
-## Before you begin
-
-- A license that includes Forecast and the permission `forecast:manage`: [Forecast](/docs/forecast).
-- `alerts:read` to search AI IoCs: [Permissions](../reference/permissions.md).
-- An Indexer with Frontier decision Telemetry: [Indexers](/docs/platform).
+| You want to | Read |
+| --- | --- |
+| Find an indicator | [Find the indicator](#find-the-indicator) |
+| Publish it to Forecast | [Promote it](#promote-it) |
+| Catch the same attack in other words | [Seed a detection](#seed-a-detection) |
 
 ## Find the indicator
 
-1. In the Frontier navigation, select **AI Firewall** > **Inspection**, then the **AI IoCs** tab.
-2. Type in **Indicator, model, outcome…** and select **Search**. The tab returns indicators from the last 24 hours, up to 100 per search.
-3. Read **Severity**, **Event**, **Summary** and **Observed** to choose the record.
+Open **AI Firewall**, then **Inspection**, then **AI IoCs**.
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-iocs-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-iocs.webp" alt="The AI IoCs tab of Inspection with the search box and the indicators with their severity, event, summary, risk and the time they were observed"></picture><figcaption><p>Inspection, AI IoCs</p></figcaption></figure>
+
+1. **AI IoCs** lists the indicators your Nodes recorded in the last 24 hours.
+2. **Search indicators, models and outcomes** finds indicators by their text, the model or what was done.
+3. **Severity** is how serious the indicator is.
+4. **Event** is the kind of record, for example an indicator the gateway observed.
+5. **Summary** says what was caught. The text that was caught is never stored, only its fingerprint.
+6. **Risk** is the engine's score from 0 to 100, or **Not scored** for an indicator an analyst marked.
+7. Select a row to open its menu.
+
+A search returns at most 100 indicators. When more match, a line above the table says how many are listed: narrow the search to see the rest. **Some Indexers did not answer, so matching indicators may be missing.** means the list may be incomplete.
 
 ## Promote it
 
-1. Select **Promote** on the row.
-2. Read the dialog **Promote to threat-intel indicator** and select **Promote**.
+<figure><picture><source srcset="../.gitbook/assets/frontier-ioc-menu-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-ioc-menu.webp" alt="The row menu of an AI indicator, offering to promote it to a Forecast indicator or to seed a detection"></picture><figcaption><p>An indicator's row menu</p></figcaption></figure>
 
-Frontier creates the Indicator through the Forecast API with these values:
+1. **Promote to Forecast indicator** publishes the indicator to Forecast, after you confirm.
+2. **Seed detection** opens Semantic Detection. See [Seed a detection](#seed-a-detection).
 
-| Indicator field | Value |
+<figure><picture><source srcset="../.gitbook/assets/frontier-ioc-promote-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-ioc-promote.webp" alt="The confirmation to promote an indicator to a Forecast indicator, naming what is published"></picture><figcaption><p>Promote to a Forecast indicator</p></figcaption></figure>
+
+1. The confirmation names the indicator. Forecast receives the fingerprint of the caught text, with the indicator's risk as its confidence, its severity and its summary.
+2. **Promote** publishes it. **Cancel** changes nothing.
+
+When Forecast accepts it, the tab says **The indicator was published.** The indicator is tagged as coming from the AI firewall, so you can find it in Forecast. See [Frontier and Polaris in Forecast](/docs/forecast/other-products/frontier-and-polaris.md).
+
+Only an indicator that carries the fingerprint of a text can be promoted. On the others, **Promote to Forecast indicator** is greyed out and says that prompt text is not an indicator type Forecast stores.
+
+## Seed a detection
+
+Select the row, then **Seed detection**. **Semantic Detection** opens with the indicator's category and reason code filled in, and says so in a note at the top. Add the phrases you confirmed are an attack, then publish the policy. See [Publish a semantic detection policy](../security-policies/publish-semantic-detection.md).
+
+## Who can do what
+
+| Action | Permission |
 | --- | --- |
-| `indicator_type` | `sha256` when the record carries an `observable.sha256`, otherwise `ai_prompt_attack` |
-| `value` | The SHA-256, or the indicator text of the record |
-| `confidence` | The record's risk score |
-| `severity` | The record's severity |
-| `description` | The record's summary |
-| `tags` | `ai-firewall`, `ai_ioc` and the event type |
+| See AI IoCs | `alerts:read` |
+| Promote an indicator | `alerts:manage`, and the right to add Forecast indicators |
+| Seed a detection | `policies:create` to publish the policy |
 
-{% hint style="success" %}
-The Console shows **Indicator published.** when Forecast accepted it. Find it in the Forecast indicator list.
-{% endhint %}
+Promoting also needs a License that covers Forecast.
 
-## Seed a detection prototype instead
+## If something goes wrong
 
-Select **Seed detection** on the row to open [Semantic Detection](../security-policies/publish-semantic-detection.md) with the event prefilled, so the Nodes catch paraphrases of the same attack.
-
-## Troubleshooting
-
-| Code or message | HTTP | Meaning | What to do |
-| --- | --- | --- | --- |
-| "This record does not expose an observable to promote." | n/a | The record has neither a SHA-256 nor an indicator value. | Choose another record. |
-| `FEATURE_NOT_LICENSED` | 403 | The license does not include Forecast. | See [Licensing](/docs/platform). |
-| `FORBIDDEN` | 403 | You lack `forecast:manage`. | Ask a Forecast administrator. |
-| `CAPABILITY_NOT_COMPILED` | 503 | The Control Plane has no Indexer, so AI IoCs cannot be read. | See [Indexers](/docs/platform). |
+| You see | Why | What to do |
+| --- | --- | --- |
+| **No indicators** | No Node recorded an indicator in the last 24 hours. | Nothing to do. Indicators appear as Nodes record them. |
+| **No indicator matches** | The search matches nothing. | Select **Clear search**. |
+| **The indicator could not be published.** | Forecast refused the indicator, or it is not licensed. | Read the message shown, then check the Forecast License and your access in Forecast. |
+| **Frontier analytics needs an Indexer.** | No Indexer is enrolled to read indicators from. | See [Enroll an Indexer](/docs/platform/infrastructure/enroll-an-indexer.md). |
 
 ## Next steps
 
 - [Working with other products](../working-with-other-products.md)
 - [Publish a semantic detection policy](../security-policies/publish-semantic-detection.md)
-- [Forecast documentation](/docs/forecast)

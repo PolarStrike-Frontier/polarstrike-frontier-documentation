@@ -1,62 +1,78 @@
 ---
-description: "Understand Detection Models: the model bundles the Frontier engine role runs inline, their kinds and channels, and how Nodes receive them."
+description: "See the detection models Frontier Nodes inspect with, which release is active on each channel, and how a Node picks its version."
 tags: [Frontier, Detection Models]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Detection Models
 
-The `engine` role runs detection models inline: semantic text similarity, OCR, speech recognition, vision, groundedness, moderation, PII recognition and refusal detection. Detection Models is where you publish model bundles and activate a release per channel. Nodes pull the version their Node Policy assigns, verify its SHA-256 and hot-reload it without a redeploy. Until a model is active for a kind, Nodes run with their bundled baseline for that kind.
+Frontier Nodes read AI traffic with machine-learning models: one that understands what a text means, and others for images, speech, grounded answers, harmful content, personal data and refusals. **Detection Models** lists every model release the Control Plane holds and which one is active. A Node runs the release its Node Policy assigns and switches to a new one without a restart.
 
-In the Frontier navigation, select **Infrastructure** > **Detection Models** (`/console/frontier/infrastructure/semantic-models`).
+| You want to | Read |
+| --- | --- |
+| See which models Nodes use | [See the models](#see-the-models) |
+| Know what each kind of model does | [Model kinds](#model-kinds) |
+| Know how a Node picks its version | [How a Node picks a release](#how-a-node-picks-a-release) |
+| Add a new release and roll it out | [Publish and activate a detection model](publish-a-model.md) |
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-detection-models-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-detection-models.png" alt="Detection Models page with the Publish a model bundle form and the list of published models"></picture><figcaption><p>Detection Models with the publish form and the published releases.</p></figcaption></figure>
+Open **Infrastructure**, then **Detection Models**.
+
+## See the models
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-models-list-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-models-list.webp" alt="The Detection Models page with the Kind and Status filters, the search box, the Publish bundle button and the model releases with their kind, version, channel, status, size, notes and publish time"></picture><figcaption><p>Detection Models</p></figcaption></figure>
+
+1. **Kind** and **Status** keep the releases of one kind, or only the active or inactive ones.
+2. **Search models** finds a release by its kind, version, channel or notes.
+3. **Publish bundle** adds a new release. See [Publish and activate a detection model](publish-a-model.md).
+4. **Version** names the release.
+5. **Channel** is **stable**, **beta** or **canary**. Nodes follow one channel per kind.
+6. **Status** is **Active** for the release Nodes on that channel download, **Inactive** for the others.
+7. Select a row to open its menu: **Download bundle** downloads the release, and **Activate** makes an inactive release the one Nodes download.
+
+The releases that come with the Control Plane carry the note **shipped with the control plane**.
 
 ## Model kinds
 
-| Kind | Label in the Console |
+| Kind | What the model does |
 | --- | --- |
-| `semantic` | **Semantic (text)** |
-| `multimodal_ocr` | **Multimodal OCR** |
-| `audio_asr` | **Audio ASR** |
-| `vision` | **Vision (CLIP)** |
-| `nli` | **Groundedness (NLI)** |
-| `moderation` | **Content moderation** |
-| `pii` | **PII (NER)** |
-| `rejection` | **Refusal detection** |
+| **Semantic (text)** | Recognizes what a prompt means, so an attack is caught in any wording. Semantic detection policies use it. |
+| **Multimodal OCR** | Reads the text inside images. |
+| **Audio ASR** | Turns speech in audio into text. |
+| **Vision (CLIP)** | Recognizes attacks hidden in what an image shows. |
+| **Groundedness (NLI)** | Checks whether an answer is supported by the context the model was given. |
+| **Content moderation** | Labels harmful or toxic output. |
+| **PII (NER)** | Finds personal data such as names in answers. |
+| **Refusal detection** | Notices when the model refused, which helps spot an attack that got through. |
 
-Each kind has the channels `stable`, `beta` and `canary`. One release per kind and channel is active.
+## How a Node picks a release
 
-## What the view shows
+For each kind, the Node Policy names a channel and may pin an exact version. See [Engine & Models](../runtime-configuration/configure-gateway-and-engine.md#engine-and-models).
 
-| Element | Content |
+- On a channel, the Node runs the release that is **Active** on that channel.
+- With a pinned version, it runs that version, whatever is active.
+- When no release is active for a kind, the Node runs the model it was installed with.
+
+A Node checks each release before it loads it and switches over while it keeps serving.
+
+## Who can do what
+
+| Action | Permission |
 | --- | --- |
-| **Publish a model bundle** | **Kind**, **Channel**, **Bundle archive (.zip)**, **Version**, **Notes (optional)**, **Publish bundle** |
-| Columns | **Kind**, **Version**, **Channel**, **Status**, **Size**, **SHA-256**, **Notes**, **Published**, **Activate**, **Download** |
+| See Detection Models, download a release | `nodes:read` |
+| Publish or activate a release | `nodes:manage` |
 
-## States and badges
+Publishing and activating also need a License that covers inline detection models.
 
-| Status | Meaning |
-| --- | --- |
-| **Active** | The release Nodes on this kind and channel download, unless their Node Policy pins another version. |
-| **Inactive** | Published but not rolled out. |
+## If something goes wrong
 
-## Permissions
-
-| Action | Permission | Built-in roles that have it |
+| You see | Why | What to do |
 | --- | --- | --- |
-| View models | `nodes:read` (**Nodes Read**) | `super_admin`, `realm_owner`, `node_operator`, `auditor` |
-| Publish, activate | `nodes:manage` (**Nodes Manage**) | `super_admin`, `realm_owner`, `node_operator` |
+| Inline detection models are shown as not licensed | The License does not cover them. | See [Import a License](/docs/platform/administration/import-a-license.md). |
+| A Node still runs an older version | Its Node Policy pins that version, or it follows another channel. | Check **Detection models** in the Node Policy. |
 
-The view also needs the license feature `ai-inline-detection` on top of the Frontier license.
-
-## Tasks
+## Next steps
 
 - [Publish and activate a detection model](publish-a-model.md)
-
-## Related
-
 - [Configure the gateway and engine roles](../runtime-configuration/configure-gateway-and-engine.md)
 - [Publish a semantic detection policy](../security-policies/publish-semantic-detection.md)
-- [Runtime Configuration](../runtime-configuration/README.md)

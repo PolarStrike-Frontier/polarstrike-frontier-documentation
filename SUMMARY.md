@@ -32,6 +32,10 @@
 * [Detection Models](detection-models/README.md)
   * [Publish and activate a detection model](detection-models/publish-a-model.md)
 
+## Settings
+
+* [Settings](settings/README.md)
+
 ## Reference
 
 * [Permissions](reference/permissions.md)

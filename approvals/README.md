@@ -1,65 +1,83 @@
 ---
-description: "Understand the Approvals queue: requests a gateway parks when a Security Policy returns the challenge action, their statuses and their delivery states."
+description: "See the requests a gateway holds for a person's decision, how much time is left on each, and what was decided before."
 tags: [Frontier, Approvals]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Approvals
 
-When a Security Policy returns the `challenge` action, the gateway holds the request pending a human decision and raises an approval to the Control Plane. The Approvals view is the queue of those requests. A reviewer approves or denies each one before its deadline, and the Control Plane delivers the decision to the waiting Node.
+Some requests are too risky to pass and too important to refuse outright. A Security Policy can answer such a request with **Challenge**: the gateway then holds it, and the application waits while a person decides. **Approvals** lists those requests, with the time left to decide each one.
 
-In the Frontier navigation, select **AI Firewall** > **Approvals** (`/console/frontier/security/approvals`).
-
-<figure><picture><source srcset="../.gitbook/assets/frontier-approvals-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-approvals.png" alt="Approvals queue showing pending requests with risk score, reason, requester and decision buttons"></picture><figcaption><p>The Approvals queue. An empty queue shows Approval queue clear.</p></figcaption></figure>
-
-## What the view shows
-
-Each pending request is a card with the requested action, the risk score (or **Risk score not reported**), **Reason:**, **Requested by**, a **View session** link to the conversation in Inspection, and the decision deadline. After a decision the card shows **Decision recorded**, **Reviewer**, **Delivery command** and **Delivery**.
-
-How long a gateway parks a request is the **Approval park window (s)** of its Node Policy. `0` refuses a `challenge` request immediately instead of parking it.
-
-## States and badges
-
-| Status | Meaning |
+| You want to | Read |
 | --- | --- |
-| `pending` | Waiting for a decision. |
-| `approved` | A reviewer approved. The waiting request may proceed if the Node receives the decision before its deadline. |
-| `denied` | A reviewer denied. |
-| `expired` | The decision deadline passed (**Decision deadline passed**). No decision or delivery is committed. |
+| See what waits for a decision | [See the waiting requests](#see-the-waiting-requests) |
+| Read what was decided | [Read past decisions](#read-past-decisions) |
+| Approve or deny a request | [Decide an approval request](decide-an-approval.md) |
 
-A saved decision and delivery to the waiting request are separate states. Approval does not confirm execution.
+Open **AI Firewall**, then **Approvals**.
 
-| Delivery state | Message in the Console |
+## See the waiting requests
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-approvals-waiting-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-approvals-waiting.webp" alt="The Waiting tab of Approvals with three held gateway requests, their risk, who requested them, when, their state and the time left"></picture><figcaption><p>Approvals, Waiting</p></figcaption></figure>
+
+1. **Waiting** lists the requests nobody has decided yet. The request whose time runs out first is on top.
+2. **Decided** lists the requests that were approved, denied or ran out of time.
+3. **Search requests** finds a request by its name or by who asked.
+4. **Risk** is how risky the engine rated the request, from 0 to 100.
+5. **Time left** counts down to the moment the gateway gives up and refuses the request. Under two minutes it adds **expiring soon**, and under thirty seconds **expires imminently**.
+6. Select a row to read the request and decide. See [Decide an approval request](decide-an-approval.md).
+
+| Column | Shows |
 | --- | --- |
-| `not_required` | The requesting application reads the recorded decision. |
-| `not_issued` | No delivery command was issued. |
-| `queued` | Queued for the node. |
-| `claimed` | Delivery is in progress. |
-| `prepared` | Awaiting node confirmation. |
-| `succeeded` | Node acknowledged the command; no waiter result was reported. |
-| `failed` | Node reported an error. |
-| `expired` | Delivery deadline passed without confirmed receipt. |
-| `cancelled` | Delivery was cancelled. |
-| `uncertain` | Delivery outcome is uncertain. |
-| `unavailable` | The delivery record is unavailable. |
+| **Request** | What the gateway asks to do. A held request from a Security Policy reads **gateway.challenge**. |
+| **Risk** | The engine's risk score, or **Not reported**. |
+| **Requested by** | Who asked. A request a gateway holds reads **A gateway**. |
+| **Requested** | When the request arrived. |
+| **State** | **pending** while it waits. |
+| **Time left** | Minutes left, or minutes and seconds in the last minute. **No deadline** when the request has none. |
 
-## Permissions
+The list updates by itself while it is open. When more requests wait than the page can show, a line above the table says how many of them are listed.
 
-| Action | Permission | Built-in roles that have it |
+{% hint style="info" %}
+Nothing is ever forwarded without an approval. If nobody decides in time, or the gateway cannot reach the Control Plane, the gateway refuses the request with the challenge reply.
+{% endhint %}
+
+## Read past decisions
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-approvals-decided-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-approvals-decided.webp" alt="The Decided tab of Approvals with approved, denied and expired requests, who decided them, when, and the delivery result"></picture><figcaption><p>Approvals, Decided</p></figcaption></figure>
+
+1. **Decision** is **approved**, **denied** or **expired**.
+2. **Decided by** is the person who decided, or **Nobody** when the time ran out.
+3. **Delivery** says whether the gateway received the decision.
+4. Select a row to read the request and its decision in full.
+
+| Delivery | Meaning |
+| --- | --- |
+| **Node reports that its waiting request received the decision; execution is not confirmed.** | The gateway still held the request and received your decision. |
+| **Node found no active waiting request to notify.** | The request had already stopped waiting, for example because its time ran out on the Node. |
+| **Queued for the node.**, **Delivery is in progress.**, **Awaiting node confirmation.** | The decision is on its way. |
+| **Node reported an error.** | The Node could not act on the decision. |
+| **Delivery deadline passed without confirmed receipt.** | The Node never confirmed. Treat the request as refused. |
+| **No delivery command was issued.** | Nothing was sent, for example because the request expired. |
+
+## Who can do what
+
+| Action | Permission |
+| --- | --- |
+| See **Approvals** | `approvals:read` |
+| Approve a request | `approvals:approve` |
+| Deny a request | `approvals:deny` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
 | --- | --- | --- |
-| View the queue | `approvals:read` (**Approvals Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `integration_admin`, `auditor` |
-| Approve | `approvals:approve` (**Approvals Approve**) | `super_admin`, `realm_owner`, `security_admin`, `integration_admin` |
-| Deny | `approvals:deny` (**Approvals Deny**) | `super_admin`, `realm_owner`, `security_admin`, `integration_admin` |
+| **Nothing is waiting** although a policy answers **Challenge** | The gateway refuses a challenged request at once unless its Node Policy holds such requests for review. | Check the gateway settings of the Node Policy. See [Configure the gateway and engine roles](../runtime-configuration/configure-gateway-and-engine.md). |
+| **An active tenant session with approval read permission is required.** | You lack `approvals:read`, or you are not working in a realm. | Ask an administrator for the permission. |
 
-Without the permission, the decision button is disabled with the tooltip **You need the approve-approval permission to decide this request.** or **You need the deny-approval permission to decide this request.**
-
-## Tasks
+## Next steps
 
 - [Decide an approval request](decide-an-approval.md)
-
-## Related
-
 - [Enforcement actions](../reference/enforcement-actions.md)
-- [Inspection](../inspection/README.md)
-- [Configure the gateway and engine roles](../runtime-configuration/configure-gateway-and-engine.md)
+- [Inspect a live conversation](../inspection/inspect-a-conversation.md)

@@ -1,70 +1,98 @@
 ---
-description: "Create a custom Policy Bundle, add Security Policies to it, assign it to a Node Policy and confirm the rollout."
-tags: [Frontier, Policy Bundle, Node Policy]
+description: "Create a Policy Bundle, add the Security Policies it should enforce, assign it to a Node Policy, and check that its Nodes took it."
+tags: [Frontier, Policy Bundles, Node Policy]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Create a bundle and assign it to a Node Policy
 
-Use a custom bundle when a group of gateway Nodes needs a different set of policies than the realm default, for example a stricter set for a regulated application.
+Use your own bundle when some Nodes need other policies than the rest of the realm, for example a stricter set for the gateways of a regulated application. Create the bundle, fill it, then assign it to the Node Policy of those Nodes.
 
-## Before you begin
+| You want to | Read |
+| --- | --- |
+| Create an empty bundle | [Create the bundle](#create-the-bundle) |
+| Put Security Policies in it | [Add policies](#add-policies) |
+| Make Nodes enforce it | [Assign the bundle](#assign-the-bundle) |
+| Check that the Nodes took it | [Check the rollout](#check-the-rollout) |
 
-- `policies:manage`: [Permissions](../reference/permissions.md).
-- At least one Node Policy with the `gateway` role: [Runtime Configuration](../runtime-configuration/README.md).
-- The Security Policies to include: [Security Policies](../security-policies/README.md).
+To start from an existing bundle instead, clone it. See [Clone a bundle](README.md#clone-a-bundle).
 
 ## Create the bundle
 
-1. In the Frontier navigation, select **AI Firewall** > **Policy Bundles**, then **New bundle**.
-2. In **New policy bundle**, enter a **Name**, for example `pci-strict`, and a **Description**, for example the scope it enforces.
-3. Select **Create bundle**.
+Open **AI Firewall**, then **Policy Bundles**, and select **New bundle**.
 
-To start from an existing bundle, open it and select **Clone** instead, enter a **New bundle name**, and turn on **Deep-copy the policies (independent editable copies)** if you want to edit the copies without changing the originals.
+<figure><picture><source srcset="../.gitbook/assets/frontier-bundle-new-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-bundle-new.webp" alt="The New policy bundle sheet with the Name and Description fields and the Create bundle button"></picture><figcaption><p>New policy bundle</p></figcaption></figure>
+
+1. **Name** names the bundle, for example **pci-strict**.
+2. **Description** says what the bundle enforces.
+3. **Create bundle** creates the empty bundle. It appears in the list, where you can open it.
 
 ## Add policies
 
-1. Open the bundle. On **Bundle policies**, select **Add policy**.
-2. In **Available policies**, select **Add** next to each policy, then **Done**.
+Open the bundle and select **Add policy**.
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-bundle-add-policy-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-bundle-add-policy.webp" alt="The Add a policy sheet listing the available Security Policies that are not in the bundle yet, each with an Add button"></picture><figcaption><p>Add a policy</p></figcaption></figure>
+
+1. **Available policies** lists the Security Policies that are not in the bundle yet. A policy can belong to several bundles.
+2. **Add** puts the policy in the bundle at once. Add as many as you need, then close the sheet.
+
+When every policy is already in the bundle, the sheet says **All policies are already in this bundle**.
+
+Only active policies are enforced. A draft policy in a bundle waits until you activate it. See [Activate or deactivate a policy](../security-policies/activate-a-policy.md).
 
 ## Assign the bundle
 
+You can assign the bundle from the bundle, or from the Node Policy.
+
 {% tabs %}
 {% tab title="From the bundle" %}
-1. Open the **Assignments** tab and select **Assign to Node Policy**.
-2. In **AI-firewall Node Policies**, choose the Node Policy and select **Assign bundle**.
+Open the bundle and select **Assign to Node Policy**.
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-bundle-assign-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-bundle-assign.webp" alt="The Assign to a Node Policy sheet listing the AI-firewall Node Policies, each with an Assign button"></picture><figcaption><p>Assign to a Node Policy</p></figcaption></figure>
+
+1. **AI-firewall Node Policies** lists the Node Policies whose Nodes run gateway, engine or ingestor.
+2. **Assign** on a Node Policy asks you to confirm, then assigns the bundle. The confirmation warns when it replaces the bundle that Node Policy had.
 {% endtab %}
 {% tab title="From the Node Policy" %}
-1. Select **Infrastructure** > **Runtime Configuration**, open the Node Policy on the **Runtime Policies** tab, and open its Frontier section.
-2. Choose the bundle in **Security Policy Bundle** and select **Assign bundle**.
-3. Confirm **Assign Security Policy Bundle** with **Assign**. The assignment applies now, separately from saving the policy draft.
+1. Open **Infrastructure**, then **Runtime Configuration**, then **Runtime Policies**, and open the Node Policy.
+2. Select the **Frontier** settings and go to the Security Policy Bundle section. See [Configure the gateway and engine roles](../runtime-configuration/configure-gateway-and-engine.md).
+3. Choose the bundle under **Security Policy Bundle** and select **Assign bundle**.
+4. Select **Assign** in the **Assign Security Policy Bundle** confirmation.
+
+The assignment applies at once, separately from saving the Node Policy's draft.
 {% endtab %}
 {% endtabs %}
 
 {% hint style="warning" %}
-Every Node on the Node Policy enforces the new bundle from its next refresh (about 30 seconds). Policies that were only in the previous bundle stop being enforced on those Nodes.
+Every Node under the Node Policy enforces the new bundle from its next refresh, in about 30 seconds. Policies that were only in its previous bundle stop being enforced on those Nodes.
 {% endhint %}
 
-## Confirm the rollout
+A Node takes its bundle from its Node Policy's own assignment first, then from its group, then from the realm's default bundle.
 
-Open the bundle's **Rollout** tab. Each Node shows **Last heartbeat**, **Node-Policy revision** and **Policy application**.
+## Check the rollout
 
-{% hint style="success" %}
-The rollout is complete when every Node on the Node Policy reports the current revision. **Nothing to roll out yet** means no enrolled Frontier Node resolves to the Node Policy.
-{% endhint %}
+Open the bundle, then **Rollout**. Each Node under a Node Policy that carries the bundle shows its status, **Last heartbeat**, **Node-Policy revision** and **Policy application**. The rollout is done when every Node reports that it applied the current revision.
 
-## Troubleshooting
+**Assignments** lists the Node Policies that carry the bundle.
 
-| Code | HTTP | Meaning | What to do |
-| --- | --- | --- | --- |
-| `NODE_POLICY_OR_BUNDLE_NOT_FOUND` | 404 | The Node Policy or bundle does not exist. | Refresh and choose again. |
-| `BUNDLE_NOT_FOUND` | 404 | The bundle was deleted. | Create it again. |
-| `VALIDATION_001` | 400 | The bundle or clone name is empty. | Enter a name. |
-| **No AI-firewall Node Policies yet** | n/a | No Node Policy runs a Frontier role. | Create one, see [Configure the gateway and engine roles](../runtime-configuration/configure-gateway-and-engine.md). |
+## Who can do what
+
+| Action | Permission |
+| --- | --- |
+| Create a bundle, add policies, assign it | `policies:manage` |
+| Assign it from a Node Policy | `policies:manage`, and `nodes:manage` to change the Node Policy |
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| **No AI-firewall Node Policies yet** | No Node Policy runs a Frontier role. | Create one. See [Configure the gateway and engine roles](../runtime-configuration/configure-gateway-and-engine.md). |
+| **No enrolled Frontier nodes currently resolve to this Node Policy** | The Node Policy has no Nodes, or they do not run a Frontier role. | Assign Nodes to the Node Policy. See [Publish a Node Policy](/docs/platform/infrastructure/publish-a-node-policy.md). |
+| A Node keeps its old policies | It has not refreshed yet, or its Node Policy has a group or own assignment that wins. | Wait about 30 seconds, then check **Rollout**. |
 
 ## Next steps
 
-- [Inspect a live conversation](../inspection/inspect-a-conversation.md)
+- [Policy Bundles](README.md)
 - [Configure the gateway and engine roles](../runtime-configuration/configure-gateway-and-engine.md)
 - [Activate or deactivate a policy](../security-policies/activate-a-policy.md)

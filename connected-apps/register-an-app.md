@@ -1,71 +1,71 @@
 ---
-description: "Register a protected AI application, send its identity through the gateway, and target an app-scoped Security Policy at it."
+description: "Register an application Frontier protects, change its name, slug or status, and aim a Security Policy at it alone."
 tags: [Frontier, Connected Apps]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Register a connected app
 
-Register each application that sends traffic through a gateway Node, so its decisions are attributed to it and you can apply policies to it alone.
+Register each application that sends AI traffic through Frontier. A registered app can have Security Policies of its own, and its decisions can be found in one place.
 
-## Before you begin
-
-- `apps:create` and `apps:read`: [Permissions](../reference/permissions.md).
-- To target a policy, at least one Security Policy: [Author a Security Policy](../security-policies/author-a-policy.md).
-- A gateway Node the application can reach on port `11435`: [Runtime Configuration](../runtime-configuration/README.md).
+| You want to | Read |
+| --- | --- |
+| Add an application | [Register the app](#register-the-app) |
+| Change its name, slug or status | [Edit the app](#edit-the-app) |
+| Give the app a Security Policy of its own | [Aim a policy at the app](#aim-a-policy-at-the-app) |
 
 ## Register the app
 
-1. In the Frontier navigation, select **AI Firewall** > **Connected Apps**, then **Register app**.
-2. Enter a **Name**, for example `Payments API`.
-3. Enter a **Slug**, for example `payments-api`. Use lowercase letters, numbers and dashes; the slug is unique within the realm.
-4. Choose a **Status**: **Active** or **Inactive**.
-5. Select **Register app**.
-6. Open the app and copy its **App ID**.
+Open **AI Firewall**, then **Connected Apps**, and select **Register app**.
 
-## Send the app identity
+<figure><picture><source srcset="../.gitbook/assets/frontier-app-register-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-app-register.webp" alt="The Register app sheet with the Name, Slug and Status fields and the Register app button"></picture><figcaption><p>Register app</p></figcaption></figure>
 
-Configure the application to send the **App ID** in the `x-polarstrike-app` header on every request to the gateway. The gateway stamps it as `app_id` on each decision.
+1. **Name** is how people will know the app, for example **Support Assistant**.
+2. **Slug** is a short name made of lowercase letters, numbers and dashes, for example **support-assistant**. No other app in the realm may use it.
+3. **Status** is **Active** for an app whose traffic Frontier should attribute now, or **Inactive** to register it ahead of time.
+4. **Register app** adds the app. **Cancel** closes the sheet without saving.
 
-{% code title="Header the application sends" %}
-```http
-POST /api/chat HTTP/1.1
-Host: 127.0.0.1:11435
-Content-Type: application/json
-x-polarstrike-app: <App ID>
-```
-{% endcode %}
+The app appears in the list at once.
 
-## Target a policy at the app
+## Edit the app
 
-1. In the app detail, under **Targeting policies**, select **Target a policy**.
-2. Choose the Security Policy. The Console shows **Policy now targets this app**.
-3. To undo, select **Remove targeting** and confirm.
+Select the app, then **Edit**. The **Edit app** sheet has the same fields. Select **Save changes** to keep them.
 
-Global policies still apply to the app's traffic; targeting adds an app-scoped assignment.
+Changing the slug can break Security Policy rules written against the old one. Check the policies under **Targeting policies** first.
 
-{% hint style="success" %}
-**Recent enforcement decisions** lists decisions for the app. **Open decisions in Discover** opens Atlas Discover with this StrikeQL query:
-{% endhint %}
+## Aim a policy at the app
 
-{% code title="Decisions for one app" %}
-```strikeql
-(data_stream:"polarstrike.gateway.decisions" OR data_stream:"polarstrike.gateway.output" OR data_stream:"polarstrike.engine.decisions" OR data_stream:"polarstrike.policy.decisions") AND app_id:"<App ID>"
-```
-{% endcode %}
+Policies for the whole realm apply to every app. To add one that applies to this app only:
 
-## Troubleshooting
+<figure><picture><source srcset="../.gitbook/assets/frontier-app-target-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-app-target.webp" alt="The Target a policy menu open on a connected app, listing the Security Policies that can be aimed at it"></picture><figcaption><p>Target a policy</p></figcaption></figure>
 
-| Code or message | HTTP | Meaning | What to do |
-| --- | --- | --- | --- |
-| `APP_SLUG_TAKEN` | 409 | The slug is already used in this realm. | Choose another slug. |
-| **Name is required.** | n/a | **Name** is empty. | Enter a name. |
-| `POLICY_NOT_FOUND` | 409 | The selected policy could not be targeted. | Refresh and choose an existing policy. |
-| **No Security Policy exists yet: create one in Security Policies** | n/a | There is no policy to target. | Select **Open Security Policies**. |
+1. Open the app and select **Target a policy**.
+2. Pick the Security Policy from the list. It moves to **Targeting policies**, with its status.
+
+The list shows only policies that do not target the app yet. When every policy already does, it says **Every policy already targets this app**.
+
+To stop aiming a policy at the app, select the delete button on its row, then **Remove targeting**. The policy itself does not change.
+
+## Who can do what
+
+| Action | Permission |
+| --- | --- |
+| Register an app | `apps:create` |
+| Edit an app, change its status | `apps:update` |
+| Aim a policy at an app | `apps:create` |
+| Stop aiming a policy at an app | `apps:delete` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| The slug is refused as already in use | Another app in this realm has that slug. | Choose another **Slug**. |
+| The slug is refused as invalid | It has capitals, spaces or other characters. | Use lowercase letters, numbers and single dashes only. |
+| **No Security Policy exists yet: create one in Security Policies** | The realm has no Security Policy to aim. | Create one first. See [Author a Security Policy](../security-policies/author-a-policy.md). |
 
 ## Next steps
 
+- [Connected Apps](README.md)
 - [Author a Security Policy](../security-policies/author-a-policy.md)
-- [Inspect a live conversation](../inspection/inspect-a-conversation.md)
-- [Working with other products](../working-with-other-products.md)
+- [Quickstart](../quickstart.md)

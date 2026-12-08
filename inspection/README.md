@@ -1,66 +1,92 @@
 ---
-description: "Understand the Inspection view: live conversations, quarantines, preserved sessions and AI indicators of compromise recorded by gateway Nodes."
+description: "Follow the conversations passing through your gateways, block or release one, review held conversations, keep preserved sessions and search AI indicators of compromise."
 tags: [Frontier, Inspection]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Inspection
 
-Inspection is the live investigation view of Frontier. It lists the conversations that clients send through enrolled gateway Nodes, the conversations the behavioral kill-switch has tripped, the sessions analysts have preserved, and the AI indicators of compromise (AI IoCs) the Nodes recorded. From here you tap a conversation, block or release it, and promote an indicator to Forecast.
+**Inspection** shows the AI conversations passing through your gateway Nodes right now. From here you can read a conversation turn by turn, block it, review the conversations a Node holds, and search the indicators of attack your Nodes recorded.
 
-In the Frontier navigation, select **AI Firewall** > **Inspection** (`/console/frontier/security/inspection`).
-
-<figure><picture><source srcset="../.gitbook/assets/frontier-inspection-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-inspection.png" alt="Inspection view on the Conversations tab with live conversations from the gateway Node"></picture><figcaption><p>The Conversations tab lists live conversations across gateway Nodes and refreshes automatically.</p></figcaption></figure>
-
-## What the view shows
-
-| Tab | Content | Row actions |
-| --- | --- | --- |
-| **Conversations** | Live conversations across gateway Nodes with a fresh heartbeat. Columns **Conversation**, **State**, **Turns**, **Risk**, **Last activity**, **Actions**. | **Inspect**, **Stop inspecting**, **Block**, **Release block**, **View decisions** |
-| **Quarantines** | Conversations the behavioral kill-switch tripped and holds for a benign or malicious decision. Columns include **Action**, **Reason**, **Recent reasons**, **Held since**, **Until**. | **Release** |
-| **Preserved sessions** | Inspection sessions an analyst saved from the session chat. They stay in the Control Plane until deleted. | Open, **Delete** |
-| **AI IoCs** | AI indicators of compromise your Frontier Nodes recorded in the last 24 hours, up to 100 per search. Columns **Severity**, **Event**, **Summary**, **Observed**. | **Promote**, **Seed detection** |
-
-Selecting a conversation opens the session view (`/console/frontier/security/inspection/sessions/<session id>`). It shows each turn with the user message, system prompt, retrieval context, tool calls, the original model output and the response the gateway delivered. Its panels are **Controls**, **View**, **Find**, **Session** and **Export**.
-
-## States and badges
-
-| Conversation state | Meaning |
+| You want to | Read |
 | --- | --- |
-| **Active** | The gateway serves the conversation normally. |
-| **Inspecting** | An analyst tapped the conversation: the gateway keeps serving traffic and mirrors every turn to the Control Plane. |
-| **Blocked** | An analyst applied **Block**: every request in the thread is refused until **Release block**. |
-| **Tripped** | The cumulative risk of the conversation crossed the **Cumulative risk threshold** of the Node Policy, and the kill-switch holds it. |
+| See the conversations passing through now | [See ongoing conversations](#see-ongoing-conversations) |
+| Stop a conversation, or let it continue | [Block or release a conversation](#block-or-release-a-conversation) |
+| Read a conversation turn by turn | [Inspect a live conversation](inspect-a-conversation.md) |
+| Review a conversation a Node holds | [Decide a quarantined conversation](decide-a-quarantine.md) |
+| Open a conversation you kept | [Open a preserved session](#open-a-preserved-session) |
+| Send an AI indicator to Forecast | [Promote an AI IoC to Forecast](promote-an-ai-ioc.md) |
 
-The AI IoCs tab shows **Search coverage is incomplete. These rows do not establish that all matching indicators were retrieved.** when the Indexer answered only part of the search.
+Open **AI Firewall**, then **Inspection**.
 
-## Permissions
+## See ongoing conversations
 
-| Action | Permission | Built-in roles that have it |
+<figure><picture><source srcset="../.gitbook/assets/frontier-inspection-conversations-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-inspection-conversations.webp" alt="The Conversations tab of Inspection with the four tabs, the filter box and the ongoing conversations with their state, turns, risk and last activity"></picture><figcaption><p>Inspection, Conversations</p></figcaption></figure>
+
+1. **Conversations**, **Quarantines**, **Preserved sessions** and **AI IoCs** switch between the four lists of Inspection.
+2. **Filter conversations** finds a conversation by its key, its Node or its app.
+3. **Conversation** shows the conversation's key, and under it the Node that carries it and the app it belongs to.
+4. **State** says how Frontier treats the conversation. See the table below.
+5. **Risk** is the risk the conversation has built up over all its turns.
+6. The row menu inspects, blocks or releases the conversation. See [Block or release a conversation](#block-or-release-a-conversation).
+
+| State | Meaning |
+| --- | --- |
+| **Active** | Traffic passes and is inspected as usual. Its full text is not being watched. |
+| **Inspecting** | Someone is watching the conversation turn by turn. See [Inspect a live conversation](inspect-a-conversation.md). |
+| **Blocked** | Someone blocked it. Every request in it is refused until it is released. |
+| **Tripped** | Its risk crossed the Node's limit, so the Node holds it. See [Decide a quarantined conversation](decide-a-quarantine.md). |
+
+The most recent conversation is on top. **Turns** counts its requests, and **Last activity** says when the last one arrived.
+
+## Block or release a conversation
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-inspection-row-menu-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-inspection-row-menu.webp" alt="The row menu of a conversation open, offering Inspect and Block"></picture><figcaption><p>A conversation's row menu</p></figcaption></figure>
+
+1. **Inspect** starts watching the conversation's full text and opens it. See [Inspect a live conversation](inspect-a-conversation.md).
+2. **Block** refuses every further request in the conversation, after you confirm. Use it when a conversation is clearly an attack and you do not want to wait for the Node's own limit.
+
+A conversation you watch also offers **Stop inspecting**, and a blocked one offers **Release block**, which resumes every request in it at once after you confirm.
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-inspection-block-dialog-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-inspection-block-dialog.webp" alt="The confirmation to block a conversation, saying every request in it is blocked until you release it"></picture><figcaption><p>Block a conversation</p></figcaption></figure>
+
+1. The title names the conversation you are about to block.
+2. **Block** sends the block to the conversation's gateway. **Cancel** closes the dialog and changes nothing.
+
+The gateway receives the block within seconds. If the Control Plane cannot confirm that it accepted the command, the page keeps it and offers **Check admission**, which asks again without repeating the command, and **Cancel before dispatch**.
+
+## Open a preserved session
+
+A watched conversation is kept only while it is live. **Preserve** on its page keeps it, so you can read and replay it later. See [Keep the conversation](inspect-a-conversation.md#keep-the-conversation).
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-inspection-preserved-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-inspection-preserved.webp" alt="The Preserved sessions tab of Inspection with the filter box and the preserved conversations with their turns, last activity and the time they were preserved"></picture><figcaption><p>Inspection, Preserved sessions</p></figcaption></figure>
+
+1. **Filter preserved sessions** finds a session by its key or Node.
+2. **Conversation** is the conversation's key. Select a row to open it.
+3. **Preserved** says when it was kept.
+4. Tick sessions to delete them. **Delete** removes their turns and replay history for good, after you confirm.
+
+## Who can do what
+
+| Action | Permission |
+| --- | --- |
+| See Inspection, open a conversation or a preserved session | `alerts:read` |
+| Inspect, stop inspecting, block, release a block, preserve or delete a session | `alerts:manage` |
+| See the **Quarantines** tab | `quarantines:read` |
+| Release a quarantined conversation | `quarantines:manage` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
 | --- | --- | --- |
-| View conversations, sessions and AI IoCs | `alerts:read` (**Alerts Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
-| Inspect, block, release a block, preserve or delete a session, mark an attack | `alerts:manage` (**Alerts Manage**) | `super_admin`, `realm_owner`, `security_admin` |
-| View quarantines | `quarantines:read` | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
-| Release a quarantine | `quarantines:manage` | `super_admin`, `realm_owner`, `security_admin` |
-| Promote an AI IoC | `forecast:manage` (Forecast) | See [Forecast](/docs/forecast) |
+| **No ongoing conversations** | No gateway Node has reported traffic lately. | Check that a Node runs the gateway role and that the application sends its requests to it. See [Quickstart](../quickstart.md). |
+| **Changing inspection needs the Alerts Manage permission. Ask an administrator for it.** | You lack `alerts:manage`. | Ask an administrator for the permission. |
+| **The last command is still running.** | A command for this conversation has not finished. | Wait a moment, then try again. |
+| Live inspection is shown as not licensed | The License does not cover Frontier. | See [Import a License](/docs/platform/administration/import-a-license.md). |
 
-## Tasks
+## Next steps
 
 - [Inspect a live conversation](inspect-a-conversation.md)
 - [Decide a quarantined conversation](decide-a-quarantine.md)
 - [Promote an AI IoC to Forecast](promote-an-ai-ioc.md)
-
-## Troubleshooting
-
-| Code | HTTP | Meaning | What to do |
-| --- | --- | --- | --- |
-| `CAPABILITY_NOT_COMPILED` | 503 | This Control Plane is built without an Indexer, so AI IoC audit records cannot be read. | Run a Control Plane with an Indexer, see [Indexers](/docs/platform). |
-| `VALIDATION_001` | 400 | The command was refused, for example "this node does not serve the required Frontier role" or an invalid directive. | Target a Node that runs the `gateway` role (or `engine` for feedback). |
-| `FORBIDDEN` | 403 | You lack `alerts:manage` or `quarantines:manage`. | Ask an administrator for the permission, see [Permissions](../reference/permissions.md). |
-
-## Related
-
-- [Working with other products](../working-with-other-products.md)
-- [Security Policies](../security-policies/README.md)
-- [Enforcement actions](../reference/enforcement-actions.md)
