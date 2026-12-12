@@ -2,7 +2,7 @@
 description: "Look up a Frontier error code you copied with Copy error details: what it means in plain words and what to do."
 tags: [Frontier, Error codes, Reference]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
 # Error codes
@@ -12,7 +12,7 @@ When Frontier refuses an action, the Console explains what failed and what to do
 | You want to | Read |
 | --- | --- |
 | Understand a code every page can return | [Codes any page can return](#codes-any-page-can-return) |
-| Look up a code from Security Policies or Policy Bundles | [Security Policies and Policy Bundles](#security-policies-and-policy-bundles) |
+| Look up a code from Security Policies, the Detection Library or Data Types | [Security Policies](#security-policies) |
 | Look up a code from Connected Apps | [Connected Apps](#connected-apps) |
 | Look up a code from Inspection | [Inspection](#inspection) |
 | Look up a code from Approvals | [Approvals](#approvals) |
@@ -25,7 +25,7 @@ Most refusals use a few shared codes. The sentence that follows the code tells y
 
 | Code | What it means | What to do |
 | --- | --- | --- |
-| `VALIDATION_001` | A value is missing or outside what Frontier accepts. The message names the value, for example **bundle name is required**. | Correct the value and try again. |
+| `VALIDATION_001` | A value is missing or outside what Frontier accepts. The message names the value, for example the name. | Correct the value and try again. |
 | `CONFLICT` | The record changed after you opened it, or its state does not allow the action. | Reload the page, check the record, then repeat the action. |
 | `NOT_FOUND` | The record does not exist in this realm, or you may not know that it exists. | Check the realm you are working in, then reload the list. |
 | `FORBIDDEN` | Your roles do not hold the permission. | Ask an administrator for the permission named on the [Permissions](permissions.md) page. |
@@ -35,34 +35,30 @@ Most refusals use a few shared codes. The sentence that follows the code tells y
 
 Sign-in codes and the remaining shared codes are in [Error messages and codes](/docs/platform/reference/error-codes.md).
 
-## Security Policies and Policy Bundles
+## Security Policies
 
 | Code | What it means | What to do |
 | --- | --- | --- |
-| `POLICY_READONLY` | The policy is built in. It cannot be changed, reverted or deleted. | Clone its bundle with **Deep-copy the policies (independent editable copies)** and change the copy. See [Clone a bundle](../policy-bundles/README.md#clone-a-bundle). |
-| `POLICY_GROUP_CROSS_PRODUCT` | A Node group you picked under **Node groups** holds Nodes that run roles of other products. | Pick Node groups whose Nodes run only Frontier roles, or leave **Node groups** empty. |
-| `POLICY_NOT_FOUND` | The policy you tried to target at an app no longer exists. | Reload the app and pick an existing policy. |
-| `BUNDLE_NOT_FOUND` | The bundle does not exist in this realm. | Reload **Policy Bundles**. |
-| `BUNDLE_DELETE_REFUSED` | The bundle is the default bundle, which cannot be deleted, or it is already gone. | Delete only custom bundles. |
-| `BUNDLE_MEMBER_NOT_FOUND` | The policy is no longer in the bundle. | Reload the bundle. |
-| `BUNDLE_CREATE_FAILED` | The bundle could not be created. | Try again. If it keeps failing, quote the reference when you ask for help. |
-| `NODE_POLICY_OR_BUNDLE_NOT_FOUND` | The Node Policy or the bundle of an assignment no longer exists. | Reload and pick an existing Node Policy. |
+| `SECURITY_POLICY_NAME_TAKEN` | Another policy in this realm has this name. | Choose another name. |
+| `SECURITY_POLICY_HAS_ERRORS` | The policy has a mistake, so it cannot be published. The message names the place. | Open the policy. The block with the mistake is marked. |
+| `SECURITY_POLICY_UNREADABLE` | The stored policy was written by a newer version of the platform. | Update the Control Plane. |
+| `DETECTION_ENTRY_HAS_ERRORS` | An attack pattern or a threat list has a mistake, for example an example that is too short. | Correct the place the message names. |
+| `DATA_TYPE_KEY_TAKEN` | Another data type in this realm uses this key. | Choose another key. |
+| `DATA_TYPE_HAS_ERRORS` | The pattern of a data type is not valid, or a value in it is. | Correct the place the message names. |
 
 ## Connected Apps
 
 | Code | What it means | What to do |
 | --- | --- | --- |
-| `APP_SLUG_TAKEN` | Another app in this realm already uses this slug. | Choose a different **Slug**. |
+| `APP_SLUG_TAKEN` | Another app in this realm already uses this short name. | Choose a different **Short name**. |
 
 ## Inspection
 
 | Code | What it means | What to do |
 | --- | --- | --- |
-| `VALIDATION_001` with **this node does not serve the required Frontier role** | The conversation's Node does not run the gateway role, or the engine role for attack feedback. | Act on a conversation of a gateway Node. |
-| `VALIDATION_001` with **invalid inspection command payload** | The command could not be read, for example a reason that is too long. | Reload the page and try again. |
-| `VALIDATION_001` with **search text must be at most 256 characters** | The AI IoC search is longer than 256 characters. | Shorten the search. |
-| `CAPABILITY_NOT_COMPILED` | This Control Plane runs without Indexer support, so AI IoCs cannot be searched. | Run a Control Plane with Indexer support. |
-| `INDEXER_QUERY_001` | The Indexer did not answer the AI IoC search, or its answer could not be read. | Check the Indexer under **Infrastructure**, **Indexers**, then try again. |
+| `VALIDATION_001` with **this node does not serve the required Frontier role** | The Node no longer runs a gateway. | Open the conversation again. If its Node changed, the live view is gone, but its decisions stay in Discover. |
+| `CAPABILITY_NOT_COMPILED` | This Control Plane runs without Indexer support, so AI indicators cannot be searched. | Run a Control Plane with Indexer support. |
+| `INDEXER_QUERY_001` | The Indexer did not answer, or its answer could not be read. | Check the Indexer under **Infrastructure**, **Indexers**, then try again. |
 
 ## Approvals
 
@@ -77,22 +73,32 @@ Sign-in codes and the remaining shared codes are in [Error messages and codes](/
 
 | Code | What it means | What to do |
 | --- | --- | --- |
-| `VALIDATION_001` with **unknown model kind** | The **Kind** is not one Frontier supports. | Pick a **Kind** from the list. |
-| `VALIDATION_001` with **version is required** or **file is required** | The **Version** or the **Bundle archive (.zip)** is missing. | Fill in the field. |
+| `MODEL_VERSION_EXISTS` | This model has a version with this name already. Nodes that run it would not notice the change. | Give the new version another name. |
+| `VALIDATION_001` | The archive lacks a file, or a file does not fit its checksum. The message names it. | Build the archive again. See [Prepare the files](../detection-models/publish-a-model.md#prepare-the-files). |
 
 ## What the gateway answers an application
 
-These answers reach the application that sent the request, not the Console.
+These answers reach the application that sent the request, not the platform. The gateway writes them in the form the app's library knows, so most libraries show them as an error of the provider. The answer holds a `code`.
 
-| Answer | What it means |
-| --- | --- |
-| `SUBJECT_TOKEN_BUDGET_EXCEEDED` | The caller used up the token budget its Node Policy allows. |
-| The challenge reply | A Security Policy asked for a person's approval and nobody approved in time, or someone denied it. See [Approvals](../approvals/README.md). |
-| The block reply | A Security Policy, or a quarantine of the conversation, refused the request. See [Enforcement actions](enforcement-actions.md). |
-| Service unavailable | The upstream model keeps failing, or the gateway cannot reach its engine and refuses rather than let traffic through uninspected. |
+| Status | `code` | What it means | What to do |
+| --- | --- | --- | --- |
+| 403 | `blocked_by_policy` | A Security Policy blocked the question, or held back the answer. | Open the conversation under **Inspection** to see why. |
+| 451 | `blocked_by_policy` | The question or the answer is quarantined, nobody approved it, or the whole conversation is contained. | See [Contain or release a conversation](../inspection/contain-a-conversation.md) and [Approvals](../approvals/README.md). |
+| 401 | `invalid_api_key` | The gateway asks for a key, and the request has none or a wrong one. | See [Send the keys](../connected-apps/send-traffic.md#send-the-keys). |
+| 403 | `key_out_of_scope` | The key does not reach this path. | Change **Paths it reaches** under [Caller keys](../runtime-configuration/configure-gateway-and-engine.md#caller-keys). |
+| 413 | `invalid_request` | The request is larger than the gateway accepts. | Raise **Largest request (bytes)** in the Node Policy. |
+| 429 | `rate_limit_exceeded` | A limit of a Security Policy or of the gateway is reached. | Wait as long as `Retry-After` says. See [Limit models and tools](../security-policies/build-a-policy.md#limit-models-and-tools). |
+| 501 | `not_supported` | The app opened a WebSocket connection. | Use the HTTP interface of the provider. |
+| 502 | `upstream_error` | No route fits the request, or no provider could be reached. | See [Route models to their providers](../runtime-configuration/route-to-models.md). |
+| 503 | `upstream_error` | Every provider that fits is paused after failures. | Try again shortly. |
+| 503 | `inspection_unavailable` | No engine answered, and the gateway refuses what nobody checked. | Check the engines under **Runtime Configuration**, **Fabric**. |
+| 503 | `conversation_unavailable` | The state of the conversation could not be read from the Control Plane. | Check that the gateway reaches the Control Plane. |
+| 503 | `gateway_busy` | The gateway has more requests than it can serve. | Try again shortly, or add a gateway. |
+
+A policy can set another message and another status for its own answers. See [Write the replies](../security-policies/build-a-policy.md#write-the-replies).
 
 ## Next steps
 
 - [Permissions](permissions.md)
-- [Enforcement actions](enforcement-actions.md)
+- [Actions, checks and conditions](enforcement-actions.md)
 - [Before you begin](../before-you-begin.md)

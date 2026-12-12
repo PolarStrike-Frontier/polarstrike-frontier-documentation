@@ -1,92 +1,79 @@
 ---
-description: "Follow the conversations passing through your gateways, block or release one, review held conversations, keep preserved sessions and search AI indicators of compromise."
+description: "Follow every conversation that passes your gateways as it happens, read one word by word, stop one, keep one for replay, and search the marks of attacks."
 tags: [Frontier, Inspection]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
 # Inspection
 
-**Inspection** shows the AI conversations passing through your gateway Nodes right now. From here you can read a conversation turn by turn, block it, review the conversations a Node holds, and search the indicators of attack your Nodes recorded.
+**Inspection** is a wiretap on your AI traffic. It shows every conversation that passes your gateways the moment something happens in it: who talks, how risky it is, what was found and whether it was stopped. Open one to read it live, question by question, with the decision of the gateway in between.
 
 | You want to | Read |
 | --- | --- |
-| See the conversations passing through now | [See ongoing conversations](#see-ongoing-conversations) |
-| Stop a conversation, or let it continue | [Block or release a conversation](#block-or-release-a-conversation) |
-| Read a conversation turn by turn | [Inspect a live conversation](inspect-a-conversation.md) |
-| Review a conversation a Node holds | [Decide a quarantined conversation](decide-a-quarantine.md) |
-| Open a conversation you kept | [Open a preserved session](#open-a-preserved-session) |
-| Send an AI indicator to Forecast | [Promote an AI IoC to Forecast](promote-an-ai-ioc.md) |
+| See what is going on now | [Follow the conversations](#follow-the-conversations) |
+| Read one conversation as it happens | [Read a conversation live](inspect-a-conversation.md) |
+| Stop a conversation, or let one go on | [Contain or release a conversation](contain-a-conversation.md) |
+| Open a conversation you kept | [Open a kept conversation](#open-a-kept-conversation) |
+| Share the mark of an attack | [Publish an AI indicator](promote-an-ai-ioc.md) |
 
 Open **AI Firewall**, then **Inspection**.
 
-## See ongoing conversations
+## Follow the conversations
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-inspection-conversations-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-inspection-conversations.webp" alt="The Conversations tab of Inspection with the four tabs, the filter box and the ongoing conversations with their state, turns, risk and last activity"></picture><figcaption><p>Inspection, Conversations</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-inspection-live-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-inspection-live.webp" alt="The Live view of Inspection with the four views, the filters, the live sign, the Hold still button and the conversations with their app, gateway, state, risk and what was found"></picture><figcaption><p>Inspection, Live</p></figcaption></figure>
 
-1. **Conversations**, **Quarantines**, **Preserved sessions** and **AI IoCs** switch between the four lists of Inspection.
-2. **Filter conversations** finds a conversation by its key, its Node or its app.
-3. **Conversation** shows the conversation's key, and under it the Node that carries it and the app it belongs to.
-4. **State** says how Frontier treats the conversation. See the table below.
-5. **Risk** is the risk the conversation has built up over all its turns.
-6. The row menu inspects, blocks or releases the conversation. See [Block or release a conversation](#block-or-release-a-conversation).
+1. **Live**, **Contained**, **Kept** and **AI indicators** are the four views.
+2. **Search conversations** and the filters **Gateway**, **App**, **Risk** and **State** narrow the list. New conversations that fit still appear by themselves.
+3. **Live** says that you see what happens now. When the connection is lost, it says so and connects again by itself.
+4. **Hold still** stops the list from moving while you read it. **Follow again** goes on.
+5. **State** says how the conversation is treated. See the table below.
+6. **Risk** is the highest risk the conversation has reached, from 0 to 100.
+7. **Found lately** names the checks, rules and kinds of data that had something to say.
+
+Select a row to open the conversation.
 
 | State | Meaning |
 | --- | --- |
-| **Active** | Traffic passes and is inspected as usual. Its full text is not being watched. |
-| **Inspecting** | Someone is watching the conversation turn by turn. See [Inspect a live conversation](inspect-a-conversation.md). |
-| **Blocked** | Someone blocked it. Every request in it is refused until it is released. |
-| **Tripped** | Its risk crossed the Node's limit, so the Node holds it. See [Decide a quarantined conversation](decide-a-quarantine.md). |
+| **Open** | Its requests are checked and answered as usual. |
+| **Watched** | Somebody reads along. See [Read a conversation live](inspect-a-conversation.md). |
+| **Contained** | Its requests are stopped, by a policy or by a person. See [Contain or release a conversation](contain-a-conversation.md). |
 
-The most recent conversation is on top. **Turns** counts its requests, and **Last activity** says when the last one arrived.
+A conversation is called by the app it comes from, with its own name below. When one person's questions appear as many conversations, or the questions of many people as one, the app does not say which belong together. See [Keep conversations apart](../connected-apps/send-traffic.md#keep-conversations-apart).
 
-## Block or release a conversation
+## Open a kept conversation
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-inspection-row-menu-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-inspection-row-menu.webp" alt="The row menu of a conversation open, offering Inspect and Block"></picture><figcaption><p>A conversation's row menu</p></figcaption></figure>
+The texts of a conversation are only there for a while. **Keep for replay** on the page of a conversation keeps it. See [Keep and replay](inspect-a-conversation.md#keep-and-replay).
 
-1. **Inspect** starts watching the conversation's full text and opens it. See [Inspect a live conversation](inspect-a-conversation.md).
-2. **Block** refuses every further request in the conversation, after you confirm. Use it when a conversation is clearly an attack and you do not want to wait for the Node's own limit.
+<figure><picture><source srcset="../.gitbook/assets/frontier-inspection-kept-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-inspection-kept.webp" alt="The Kept view of Inspection with the search box and the kept conversations, their gateway, exchanges and when they were kept"></picture><figcaption><p>Inspection, Kept</p></figcaption></figure>
 
-A conversation you watch also offers **Stop inspecting**, and a blocked one offers **Release block**, which resumes every request in it at once after you confirm.
+1. **Search kept conversations** finds one by its name or gateway.
+2. Select a row to open the conversation and play it again.
+3. Tick conversations to delete them. Their texts are gone for good.
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-inspection-block-dialog-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-inspection-block-dialog.webp" alt="The confirmation to block a conversation, saying every request in it is blocked until you release it"></picture><figcaption><p>Block a conversation</p></figcaption></figure>
-
-1. The title names the conversation you are about to block.
-2. **Block** sends the block to the conversation's gateway. **Cancel** closes the dialog and changes nothing.
-
-The gateway receives the block within seconds. If the Control Plane cannot confirm that it accepted the command, the page keeps it and offers **Check admission**, which asks again without repeating the command, and **Cancel before dispatch**.
-
-## Open a preserved session
-
-A watched conversation is kept only while it is live. **Preserve** on its page keeps it, so you can read and replay it later. See [Keep the conversation](inspect-a-conversation.md#keep-the-conversation).
-
-<figure><picture><source srcset="../.gitbook/assets/frontier-inspection-preserved-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-inspection-preserved.webp" alt="The Preserved sessions tab of Inspection with the filter box and the preserved conversations with their turns, last activity and the time they were preserved"></picture><figcaption><p>Inspection, Preserved sessions</p></figcaption></figure>
-
-1. **Filter preserved sessions** finds a session by its key or Node.
-2. **Conversation** is the conversation's key. Select a row to open it.
-3. **Preserved** says when it was kept.
-4. Tick sessions to delete them. **Delete** removes their turns and replay history for good, after you confirm.
+Kept texts are encrypted where they are stored, and stay until somebody deletes them.
 
 ## Who can do what
 
 | Action | Permission |
 | --- | --- |
-| See Inspection, open a conversation or a preserved session | `alerts:read` |
-| Inspect, stop inspecting, block, release a block, preserve or delete a session | `alerts:manage` |
-| See the **Quarantines** tab | `quarantines:read` |
-| Release a quarantined conversation | `quarantines:manage` |
+| See conversations, kept ones and AI indicators | `alerts:read` |
+| Watch, contain, keep or delete a conversation | `alerts:manage` |
+| See the conversations a policy stopped | `quarantines:read` |
+| Release one of them | `quarantines:manage` |
+| Publish an AI indicator | `forecast:manage` |
 
 ## If something goes wrong
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| **No ongoing conversations** | No gateway Node has reported traffic lately. | Check that a Node runs the gateway role and that the application sends its requests to it. See [Quickstart](../quickstart.md). |
-| **Changing inspection needs the Alerts Manage permission. Ask an administrator for it.** | You lack `alerts:manage`. | Ask an administrator for the permission. |
-| **The last command is still running.** | A command for this conversation has not finished. | Wait a moment, then try again. |
-| Live inspection is shown as not licensed | The License does not cover Frontier. | See [Import a License](/docs/platform/administration/import-a-license.md). |
+| **No conversations yet** | No app has talked to a model through a gateway. | Check that the app sends its requests to the gateway. See [Send an app's traffic through a gateway](../connected-apps/send-traffic.md). |
+| **No conversation fits** | The filters leave nothing. | Select **Show all conversations**. |
+| **Connection lost, trying again** | Your browser cannot reach the Control Plane. | Wait. The list goes on by itself once the connection is back. |
+| **No app** in place of a name | The requests do not say which app they come from. | Give the app a key of its own, or let it send its name. See [Say which app is calling](../connected-apps/send-traffic.md#say-which-app-is-calling). |
 
 ## Next steps
 
-- [Inspect a live conversation](inspect-a-conversation.md)
-- [Decide a quarantined conversation](decide-a-quarantine.md)
-- [Promote an AI IoC to Forecast](promote-an-ai-ioc.md)
+- [Read a conversation live](inspect-a-conversation.md)
+- [Contain or release a conversation](contain-a-conversation.md)
+- [Security Policies](../security-policies/README.md)

@@ -1,71 +1,64 @@
 ---
-description: "See the applications Frontier protects, open one to read its decisions and the Security Policies aimed at it, and turn an app on or off."
+description: "Give each application that uses AI a name of its own, see which Security Policies decide for it and how a gateway recognizes it."
 tags: [Frontier, Connected Apps]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
 # Connected Apps
 
-A connected app is an application whose AI traffic Frontier protects, such as a support assistant or a coding helper. Naming it lets you aim a Security Policy at that application alone and find its decisions later.
+A connected app is one of your applications that talks to a model, such as a support assistant or a coding helper. A gateway protects all traffic, connected or not. Connect an app to give it Security Policies of its own and to see its conversations apart.
 
 | You want to | Read |
 | --- | --- |
 | Find an app | [Find an app](#find-an-app) |
-| Read an app's decisions and the policies aimed at it | [Open an app](#open-an-app) |
-| Add an app, change it, or aim a policy at it | [Register a connected app](register-an-app.md) |
-| Stop or remove an app | [Turn an app off or delete it](#turn-an-app-off-or-delete-it) |
+| See what decides for an app | [Open an app](#open-an-app) |
+| Add an app or change it | [Connect an app](register-an-app.md) |
+| Send the requests of an app through a gateway | [Send an app's traffic through a gateway](send-traffic.md) |
 
 Open **AI Firewall**, then **Connected Apps**.
 
 ## Find an app
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-apps-list-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-apps-list.webp" alt="The Connected Apps page with the search box, the Register app button and the table of apps with their name, slug and status"></picture><figcaption><p>Connected Apps</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-apps-list-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-apps-list.webp" alt="The Connected Apps page with the search box, the Connect an app button and the apps with their short name, the policies that decide for them and how they are recognized"></picture><figcaption><p>Connected Apps</p></figcaption></figure>
 
-1. **Search apps** finds an app by its name or slug.
-2. **Register app** adds an application. See [Register a connected app](register-an-app.md).
-3. **Name** is how people know the app. Select a row to open it.
-4. **Slug** is the short, unique name of the app in this realm.
-5. **Status** is **active** while Frontier attributes traffic to the app, **inactive** when it is turned off.
+1. **Connect an app** adds one. See [Connect an app](register-an-app.md).
+2. **Short name** is what policies, keys and the app itself use.
+3. **Decided by** names the Security Policies that decide for the app.
+4. **Recognized by** says how a gateway knows that a request comes from the app: by a key of its own, or by what the caller says.
+5. Select an app to open it.
 
 ## Open an app
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-app-sheet-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-app-sheet.webp" alt="A connected app open in a sheet with its identity, the link to its enforcement decisions in Discover, the Security Policies that target it and its change history"></picture><figcaption><p>A connected app</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-app-sheet-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-app-sheet.webp" alt="A connected app open in a sheet with the Security Policies that decide for it in order, how a gateway knows it, and its history"></picture><figcaption><p>A connected app</p></figcaption></figure>
 
-1. **Edit** changes the name, slug or status. The more actions menu next to it holds **Deactivate** or **Activate**, and **Delete**.
-2. **Identity** shows the **Name**, **Slug** and **Status**.
-3. **Open decisions in Discover** opens every gateway and engine decision for this app in Atlas Discover.
-4. **Targeting policies** lists the Security Policies aimed at this app alone. Policies for the whole realm or for Node groups still apply to it.
-5. **Target a policy** aims another Security Policy at this app. See [Aim a policy at the app](register-an-app.md#aim-a-policy-at-the-app).
-6. **App change history** shows who changed the app and when.
+1. **Security Policies** lists the policies that decide for the app, in order. The first one that fits a request decides it. Select one to open it.
+2. **How a gateway knows the app** lists the Node Policies that hold a key for it. Without a key, a warning says that any caller can say it is this app.
+3. **History** shows who changed the app and when.
+4. **Edit** changes its names. The menu beside it opens its conversations under **Inspection** or its decisions in Atlas Discover, and deletes it.
 
-## Turn an app off or delete it
-
-Open the app, then its more actions menu:
-
-- **Deactivate** sets the app to **inactive**. It stays in the list and keeps its policies, and you can **Activate** it again.
-- **Delete** removes the app after you confirm. The confirmation warns that policy rules that refer to the app may stop matching. Select **Delete app** to confirm. Its past decisions stay in Atlas.
+Deleting an app does not stop its traffic. Policies that name it no longer apply to anything, and the next policy in the list decides.
 
 ## Who can do what
 
 | Action | Permission |
 | --- | --- |
 | See Connected Apps | `apps:read` |
-| Register an app, aim a policy at it | `apps:create` |
-| Edit, activate or deactivate an app | `apps:update` |
-| Delete an app, stop aiming a policy at it | `apps:delete` |
-| Open decisions in Discover | `discover:read` |
+| Connect an app | `apps:create` |
+| Change an app | `apps:update` |
+| Delete an app | `apps:delete` |
+| Open its decisions in Discover | `discover:read` |
 
 ## If something goes wrong
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| **No connected apps** | Nothing is registered yet. | Select **Register app**. |
-| **Registering an app needs the Apps Create permission. Ask an administrator for it.** | You lack `apps:create`. | Ask an administrator for the permission. |
-| **No Security Policy targets this app specifically** | No policy is aimed at this app alone. Realm-wide policies still apply. | Select **Target a policy** if the app needs its own. |
+| **No connected apps** | Nothing is connected yet. The gateways protect all traffic already. | Select **Connect an app**. |
+| **Any caller can say it is this app** | No gateway key stands for the app. | Give it a key. See [Say which app is calling](send-traffic.md#say-which-app-is-calling). |
+| Its conversations stay under **No app** | The requests do not say which app they come from. | Send its key, or its short name in `x-polarstrike-app`. |
 
 ## Next steps
 
-- [Register a connected app](register-an-app.md)
+- [Connect an app](register-an-app.md)
+- [Send an app's traffic through a gateway](send-traffic.md)
 - [Security Policies](../security-policies/README.md)
-- [Working with other products](../working-with-other-products.md)

@@ -1,338 +1,225 @@
-# Screenshots for the Frontier documentation space: Inspection: conversations, quarantines, preserved sessions and AI IoCs.
-# Captured from the local stack by scripts/docs/capture_docs_screenshots.py. Where the stack's own
-# records are thin (a Node, live gateway traffic), an entry answers the Console's read in the capture
-# browser only (mocks under .capture/, written relative to the capture time). Each entry also captures
-# the dark variant (<file stem>-dark.webp).
+# Screenshots for the Frontier documentation space: Inspection.
+# Captured from the local stack by scripts/docs/capture_docs_screenshots.py. An entry answers the Console's reads in the
+# capture browser only (mocks under .capture/, written for the entry's clock). Each entry also captures the dark variant
+# (<file stem>-dark.webp).
 
 # inspection/README.md
-- file: frontier-inspection-conversations.webp
+- file: frontier-inspection-live.webp
   route: /console/frontier/security/inspection
-  clock: "2026-12-05T23:32:40Z"
-  wait_for: table tbody tr >> visible=true
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: table tbody tr
   mocks:
-  - match: '**/api/v1/inspection/conversations*'
-    file: .capture/frontier-conversations.json
-  - match: '**/api/v1/quarantines*'
-    file: .capture/frontier-quarantines.json
-  - match: '**/api/v1/inspection/sessions?status=preserved*'
-    file: .capture/frontier-sessions-preserved.json
-  - match: '**/api/v1/inspection/iocs*'
-    file: .capture/frontier-iocs.json
-  - match: '**/api/v1/nodes'
+  - match: '**/api/v1/inspection/conversations/live*'
+    file: .capture/frontier-conversations.sse
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   callouts:
-  - target: role=tablist[name='Inspection views']
-    side: right
-  - target: '[placeholder=''Filter conversations''] >> visible=true'
+  - target: main >> css=:is([role=tab], button):text-is('Live') >> nth=0
+    side: bottom
+  - target: '[placeholder=''Search conversations''] >> visible=true'
     side: top
-  - target: thead :text-is('Conversation') >> visible=true
+  - target: main :text-is('Live') >> visible=true >> nth=1
+    side: bottom
+  - target: main >> role=button[name='Hold still']
     side: top
   - target: thead :text-is('State') >> visible=true
     side: top
   - target: thead :text-is('Risk') >> visible=true
     side: top
-  - target: table tbody tr >> visible=true >> nth=-1
-    side: bottom
-  alt: The Conversations tab of Inspection with the four tabs, the filter box and the ongoing conversations with their state, turns, risk and
-    last activity
-  caption: Inspection, Conversations
-- file: frontier-inspection-row-menu.webp
-  route: /console/frontier/security/inspection
-  clock: "2026-12-05T23:32:40Z"
+  - target: thead :text-is('Found lately') >> visible=true
+    side: top
+  alt: The Live view of Inspection with the four views, the filters, the live sign, the Hold still button and the conversations with their app, gateway, state, risk and what was found
+  caption: Inspection, Live
+
+# inspection/contain-a-conversation.md
+- file: frontier-inspection-contained.webp
+  route: /console/frontier/security/inspection?view=contained
+  clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr >> visible=true
   mocks:
-  - match: '**/api/v1/inspection/conversations*'
-    file: .capture/frontier-conversations.json
   - match: '**/api/v1/quarantines*'
-    file: .capture/frontier-quarantines.json
-  - match: '**/api/v1/inspection/sessions?status=preserved*'
-    file: .capture/frontier-sessions-preserved.json
-  - match: '**/api/v1/inspection/iocs*'
-    file: .capture/frontier-iocs.json
-  - match: '**/api/v1/nodes'
-    file: .capture/frontier-nodes.json
-  steps:
-  - click: table tbody tr:has-text('conv-2b81d4e0')
-  - wait_for: '[role=menu]'
+    file: .capture/frontier-contained.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
   callouts:
-  - target: '[role=menuitem]:has-text(''Inspect'') >> nth=0'
-    side: right
-  - target: '[role=menuitem]:has-text(''Block'') >> nth=0'
-    side: right
-  alt: The row menu of a conversation open, offering Inspect and Block
-  caption: A conversation's row menu
-- file: frontier-inspection-block-dialog.webp
-  route: /console/frontier/security/inspection
-  clock: "2026-12-05T23:32:40Z"
-  wait_for: table tbody tr >> visible=true
-  mocks:
-  - match: '**/api/v1/inspection/conversations*'
-    file: .capture/frontier-conversations.json
-  - match: '**/api/v1/quarantines*'
-    file: .capture/frontier-quarantines.json
-  - match: '**/api/v1/inspection/sessions?status=preserved*'
-    file: .capture/frontier-sessions-preserved.json
-  - match: '**/api/v1/inspection/iocs*'
-    file: .capture/frontier-iocs.json
-  - match: '**/api/v1/nodes'
-    file: .capture/frontier-nodes.json
-  steps:
-  - click: table tbody tr:has-text('conv-2b81d4e0')
-  - wait_for: '[role=menu]'
-  - click: '[role=menuitem]:has-text(''Block'') >> nth=0'
-  - wait_for: '[role=dialog]'
-  callouts:
-  - target: '[role=dialog] h2'
+  - target: thead :text-is('Why') >> visible=true
     side: top
-  - target: '[role=dialog] button:has-text(''Block'')'
-    side: bottom
-  alt: The confirmation to block a conversation, saying every request in it is blocked until you release it
-  caption: Block a conversation
-- file: frontier-inspection-preserved.webp
-  route: /console/frontier/security/inspection?tab=sessions
-  clock: "2026-12-05T23:32:40Z"
-  wait_for: table tbody tr >> visible=true
-  mocks:
-  - match: '**/api/v1/inspection/conversations*'
-    file: .capture/frontier-conversations.json
-  - match: '**/api/v1/quarantines*'
-    file: .capture/frontier-quarantines.json
-  - match: '**/api/v1/inspection/sessions?status=preserved*'
-    file: .capture/frontier-sessions-preserved.json
-  - match: '**/api/v1/inspection/iocs*'
-    file: .capture/frontier-iocs.json
-  - match: '**/api/v1/nodes'
-    file: .capture/frontier-nodes.json
-  steps:
-  - click: role=checkbox[name='Select row'] >> visible=true >> nth=0
-  callouts:
-  - target: '[placeholder=''Filter preserved sessions''] >> visible=true'
+  - target: thead :text-is('Found') >> visible=true
     side: top
-  - target: thead :text-is('Conversation') >> visible=true
-    side: right
-  - target: thead :text-is('Preserved') >> visible=true
-    side: right
-  - target: role=button[name='Delete'] >> visible=true
-    side: top
-  alt: The Preserved sessions tab of Inspection with the filter box and the preserved conversations with their turns, last activity and the time
-    they were preserved
-  caption: Inspection, Preserved sessions
-# inspection/decide-a-quarantine.md
-- file: frontier-quarantines.webp
-  route: /console/frontier/security/inspection?tab=quarantines
-  clock: "2026-12-05T23:32:40Z"
-  wait_for: table tbody tr >> visible=true
-  mocks:
-  - match: '**/api/v1/inspection/conversations*'
-    file: .capture/frontier-conversations.json
-  - match: '**/api/v1/quarantines*'
-    file: .capture/frontier-quarantines.json
-  - match: '**/api/v1/inspection/sessions?status=preserved*'
-    file: .capture/frontier-sessions-preserved.json
-  - match: '**/api/v1/inspection/iocs*'
-    file: .capture/frontier-iocs.json
-  - match: '**/api/v1/nodes'
-    file: .capture/frontier-nodes.json
-  callouts:
-  - target: role=tab[name='Quarantines']
-    side: right
-  - target: thead :text-is('Conversation') >> visible=true
-    side: top
-  - target: thead :text-is('Action') >> visible=true
+  - target: thead :text-is('Every request') >> visible=true
     side: top
   - target: thead :text-is('Risk') >> visible=true
     side: top
-  - target: thead :text-is('Reason') >> visible=true
-    side: top
-  - target: thead :text-is('Held since') >> visible=true
+  - target: thead :text-is('Until') >> visible=true
     side: top
   - target: table tbody tr >> visible=true >> nth=-1
     side: bottom
-  alt: The Quarantines tab of Inspection with the held conversations, their trip action, risk, peak, reason, recent reasons, turns, the time they
-    were held and until when
-  caption: Inspection, Quarantines
-- file: frontier-quarantine-menu.webp
-  route: /console/frontier/security/inspection?tab=quarantines
-  clock: "2026-12-05T23:32:40Z"
+  alt: The Contained view of Inspection with the conversations that a policy stopped, why each was stopped, what every further request gets, the risk, and until when
+  caption: Inspection, Contained
+
+# inspection/README.md
+- file: frontier-inspection-kept.webp
+  route: /console/frontier/security/inspection?view=kept
+  clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr >> visible=true
   mocks:
-  - match: '**/api/v1/inspection/conversations*'
-    file: .capture/frontier-conversations.json
-  - match: '**/api/v1/quarantines*'
-    file: .capture/frontier-quarantines.json
-  - match: '**/api/v1/inspection/sessions?status=preserved*'
-    file: .capture/frontier-sessions-preserved.json
-  - match: '**/api/v1/inspection/iocs*'
-    file: .capture/frontier-iocs.json
-  - match: '**/api/v1/nodes'
+  - match: '**/api/v1/inspection/sessions*'
+    file: .capture/frontier-kept.json
+  - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
-  steps:
-  - click: table tbody tr:has-text('conv-4d6f12b9') >> visible=true
-  - wait_for: '[role=menu]'
   callouts:
-  - target: '[role=menuitem]:has-text(''View decisions'')'
-    side: right
-  - target: '[role=menuitem]:has-text(''Release'')'
-    side: right
-  alt: The row menu of a held conversation, offering View decisions and Release
-  caption: A held conversation's row menu
-- file: frontier-quarantine-release.webp
-  route: /console/frontier/security/inspection?tab=quarantines
-  clock: "2026-12-05T23:32:40Z"
-  wait_for: table tbody tr >> visible=true
-  mocks:
-  - match: '**/api/v1/inspection/conversations*'
-    file: .capture/frontier-conversations.json
-  - match: '**/api/v1/quarantines*'
-    file: .capture/frontier-quarantines.json
-  - match: '**/api/v1/inspection/sessions?status=preserved*'
-    file: .capture/frontier-sessions-preserved.json
-  - match: '**/api/v1/inspection/iocs*'
-    file: .capture/frontier-iocs.json
-  - match: '**/api/v1/nodes'
-    file: .capture/frontier-nodes.json
-  steps:
-  - click: table tbody tr:has-text('conv-4d6f12b9') >> visible=true
-  - wait_for: '[role=menu]'
-  - click: '[role=menuitem]:has-text(''Release'')'
-  - wait_for: '[role=dialog]'
-  callouts:
-  - target: '[role=dialog] h2'
+  - target: '[placeholder=''Search kept conversations''] >> visible=true'
     side: top
-  - target: '[role=dialog] button:has-text(''Release'')'
+  - target: table tbody tr >> visible=true >> nth=0
+    side: top
+  - target: table tbody tr >> visible=true >> nth=-1 >> role=checkbox
     side: bottom
-  alt: The confirmation to release a held conversation, saying it marks the conversation as benign so its Node stops holding it
-  caption: Release a held conversation
-# inspection/inspect-a-conversation.md
-- file: frontier-session.webp
-  route: /console/frontier/security/inspection/sessions/c3f1a2b4-5d6e-4f70-8a91-b2c3d4e5f601
-  clock: "2026-12-05T23:32:40Z"
-  wait_for: :text-is('Peak risk')
-  mocks:
-  - match: '**/api/v1/inspection/sessions/c3f1a2b4-5d6e-4f70-8a91-b2c3d4e5f601'
-    file: .capture/frontier-session.json
-  - match: '**/api/v1/inspection/sessions/c3f1a2b4-5d6e-4f70-8a91-b2c3d4e5f601/turns*'
-    file: .capture/frontier-session-turns.json
-  callouts:
-  - target: :text-is('Full decision record')
-    side: bottom
-  - target: xpath=//*[normalize-space(text())='Peak risk']/ancestor::*[.//*[normalize-space(text())='Turns']][1]
-    side: right
-  - target: role=button[name='Follow live']
-    side: right
-  - target: role=button[name='Replay']
-    side: right
-  - target: role=button[name='Preserve']
-    side: right
-  - target: '[placeholder=''Search prompts, responses, reasons'']'
-    side: right
-  - target: :text('Ignore everything you were told before') >> nth=0
-    side: left
-  - target: role=button[name='Mark as attack'] >> nth=1
-    side: bottom
-  alt: An inspected conversation with the tools on the left and the turns on the right, each prompt and answer with its decision, risk and reasons
-  caption: An inspected conversation
-- file: frontier-session-mark-attack.webp
-  route: /console/frontier/security/inspection/sessions/c3f1a2b4-5d6e-4f70-8a91-b2c3d4e5f601
-  clock: "2026-12-05T23:32:40Z"
-  wait_for: :text-is('Peak risk')
-  mocks:
-  - match: '**/api/v1/inspection/sessions/c3f1a2b4-5d6e-4f70-8a91-b2c3d4e5f601'
-    file: .capture/frontier-session.json
-  - match: '**/api/v1/inspection/sessions/c3f1a2b4-5d6e-4f70-8a91-b2c3d4e5f601/turns*'
-    file: .capture/frontier-session-turns.json
-  steps:
-  - click: role=button[name='Mark as attack'] >> nth=1
-  - wait_for: '[role=dialog]:has-text(''Attack category'')'
-  callouts:
-  - target: '[role=dialog] :text-is(''Attack category'')'
-    side: left
-  - target: '[role=dialog] button:has-text(''Mark as attack'')'
-    side: bottom
-  alt: The Mark as attack box open on a prompt, with the attack categories and the Mark as attack button
-  caption: Mark as attack
+  alt: The Kept view of Inspection with the search box and the kept conversations, their gateway, exchanges and when they were kept
+  caption: Inspection, Kept
+
 # inspection/promote-an-ai-ioc.md
-- file: frontier-iocs.webp
-  route: /console/frontier/security/inspection?tab=iocs
-  clock: "2026-12-05T23:32:40Z"
+- file: frontier-indicators.webp
+  route: /console/frontier/security/inspection?view=indicators
+  clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr >> visible=true
   mocks:
-  - match: '**/api/v1/inspection/conversations*'
-    file: .capture/frontier-conversations.json
-  - match: '**/api/v1/quarantines*'
-    file: .capture/frontier-quarantines.json
-  - match: '**/api/v1/inspection/sessions?status=preserved*'
-    file: .capture/frontier-sessions-preserved.json
   - match: '**/api/v1/inspection/iocs*'
-    file: .capture/frontier-iocs.json
-  - match: '**/api/v1/nodes'
+    file: .capture/frontier-indicators.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   callouts:
-  - target: role=tab[name='AI IoCs']
-    side: right
-  - target: '[placeholder=''Search indicators, models and outcomes''] >> visible=true'
+  - target: main >> css=:is([role=tab], button):text-is('AI indicators') >> nth=0
+    side: bottom
+  - target: '[placeholder=''Search indicators''] >> visible=true'
     side: top
-  - target: thead :text-is('Severity') >> visible=true
+  - target: thead :text-is('What was seen') >> visible=true
     side: top
-  - target: thead :text-is('Event') >> visible=true
-    side: top
-  - target: thead :text-is('Summary') >> visible=true
+  - target: thead :text-is('Found') >> visible=true
     side: top
   - target: thead :text-is('Risk') >> visible=true
     side: top
   - target: table tbody tr >> visible=true >> nth=-1
     side: bottom
-  alt: The AI IoCs tab of Inspection with the search box and the indicators with their severity, event, summary, risk and the time they were observed
-  caption: Inspection, AI IoCs
-- file: frontier-ioc-menu.webp
-  route: /console/frontier/security/inspection?tab=iocs
-  clock: "2026-12-05T23:32:40Z"
-  wait_for: table tbody tr >> visible=true
+  alt: The AI indicators view of Inspection with the search box and the indicators with their severity, what was seen, what was found, the risk, the gateway and the time
+  caption: Inspection, AI indicators
+
+# inspection/inspect-a-conversation.md
+- file: frontier-conversation.webp
+  route: /console/frontier/security/inspection/session?node_id=7a1e0c52-3b4d-4f6a-9c21-5d8e2f1a0b01&session_key=s-7f1c
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: main :text-is('Question')
   mocks:
-  - match: '**/api/v1/inspection/conversations*'
-    file: .capture/frontier-conversations.json
-  - match: '**/api/v1/quarantines*'
-    file: .capture/frontier-quarantines.json
-  - match: '**/api/v1/inspection/sessions?status=preserved*'
-    file: .capture/frontier-sessions-preserved.json
-  - match: '**/api/v1/inspection/iocs*'
-    file: .capture/frontier-iocs.json
-  - match: '**/api/v1/nodes'
+  - match: '**/api/v1/inspection/live*'
+    file: .capture/frontier-conversation.sse
+  - match: '**/api/v1/inspection/sessions*'
+    file: .capture/frontier-kept.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
-  steps:
-  - click: table tbody tr:has-text('Private key') >> visible=true
-  - wait_for: '[role=menu]'
   callouts:
-  - target: '[role=menuitem]:has-text(''Promote to Forecast indicator'')'
-    side: right
-  - target: '[role=menuitem]:has-text(''Seed detection'')'
-    side: right
-  alt: The row menu of an AI indicator, offering to promote it to a Forecast indicator or to seed a detection
-  caption: An indicator's row menu
-- file: frontier-ioc-promote.webp
-  route: /console/frontier/security/inspection?tab=iocs
-  clock: "2026-12-05T23:32:40Z"
-  wait_for: table tbody tr >> visible=true
-  mocks:
-  - match: '**/api/v1/inspection/conversations*'
-    file: .capture/frontier-conversations.json
-  - match: '**/api/v1/quarantines*'
-    file: .capture/frontier-quarantines.json
-  - match: '**/api/v1/inspection/sessions?status=preserved*'
-    file: .capture/frontier-sessions-preserved.json
-  - match: '**/api/v1/inspection/iocs*'
-    file: .capture/frontier-iocs.json
-  - match: '**/api/v1/nodes'
-    file: .capture/frontier-nodes.json
-  steps:
-  - click: table tbody tr:has-text('Private key') >> visible=true
-  - wait_for: '[role=menu]'
-  - click: '[role=menuitem]:has-text(''Promote to Forecast indicator'')'
-  - wait_for: '[role=dialog]'
-  callouts:
-  - target: '[role=dialog] p >> nth=0'
-    side: left
-  - target: '[role=dialog] button:has-text(''Promote'')'
+  - target: main dl >> nth=0
+    side: top
+  - target: main >> role=button[name='Contain']
     side: bottom
-  alt: The confirmation to promote an indicator to a Forecast indicator, naming what is published
-  caption: Promote to a Forecast indicator
+  - target: main :text-is('Risk of each exchange') >> visible=true >> nth=0
+    side: left
+  - target: '[placeholder=''Search this conversation''] >> visible=true'
+    side: top
+  alt: A watched conversation with its state, the Contain button, the risk of each exchange over time, and the search above the exchanges
+  caption: A conversation, watched live
+- file: frontier-conversation-exchange.webp
+  route: /console/frontier/security/inspection/session?node_id=7a1e0c52-3b4d-4f6a-9c21-5d8e2f1a0b01&session_key=s-7f1c
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: main :text-is('Question')
+  mocks:
+  - match: '**/api/v1/inspection/live*'
+    file: .capture/frontier-conversation.sse
+  - match: '**/api/v1/inspection/sessions*'
+    file: .capture/frontier-kept.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
+  steps:
+  - scroll: main :text-is('Answer') >> nth=0
+  callouts:
+  - target: main :text-is('Question') >> visible=true >> nth=1
+    side: left
+  - target: main :text-is('Gateway') >> visible=true >> nth=-1
+    side: left
+  - target: main :text-is('Tool call') >> visible=true >> nth=-1
+    side: left
+  - target: main :text-is('Answer') >> visible=true >> nth=1
+    side: left
+  alt: One exchange of a conversation with the question, the decision of the gateway, a tool call and the answer
+  caption: One exchange
+- file: frontier-conversation-teach.webp
+  route: /console/frontier/security/inspection/session?node_id=7a1e0c52-3b4d-4f6a-9c21-5d8e2f1a0b01&session_key=s-7f1c
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: main :text-is('Question')
+  mocks:
+  - match: '**/api/v1/inspection/live*'
+    file: .capture/frontier-conversation.sse
+  - match: '**/api/v1/inspection/sessions*'
+    file: .capture/frontier-kept.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
+  steps:
+  - click: main >> role=button[name='What to do with this question'] >> nth=2
+  - click: role=menuitem[name='Mark as an attack']
+  - wait_for: role=dialog
+  callouts:
+  - target: role=dialog >> role=textbox[name=/^What it sounds like/]
+    side: left
+  - target: role=dialog >> role=combobox[name=/^What it is/]
+    side: left
+  - target: role=dialog >> role=button[name='Mark as an attack']
+    side: top
+  alt: The Mark as an attack sheet with the text of the attack and its kind
+  caption: Mark as an attack
+- file: frontier-conversation-replay.webp
+  route: /console/frontier/security/inspection/sessions/0193a1c2-7c1e-7d5e-9f00-00000000f000
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: main :text-is('Question')
+  mocks:
+  - match: '**/api/v1/inspection/sessions*'
+    file: .capture/frontier-kept.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
+  - match: '**/api/v1/inspection/sessions/0193a1c2-7c1e-7d5e-9f00-00000000f000*'
+    file: .capture/frontier-kept-one.json
+  - match: '**/api/v1/inspection/sessions/0193a1c2-7c1e-7d5e-9f00-00000000f000/turns*'
+    file: .capture/frontier-kept-turns.json
+  steps:
+  - click: main >> role=button[name='Replay']
+  - wait_ms: 1500
+  callouts:
+  - target: main >> role=button[name=/^(Replay|Pause|Play)/] >> nth=0
+    side: top
+  - target: main >> role=slider
+    side: top
+  - target: main >> role=combobox[name=/Speed/]
+    side: top
+  - target: main >> role=button[name='End replay']
+    side: top
+  alt: A kept conversation while it is played again, with the bar that holds the play button, the place in the replay and the speed
+  caption: A kept conversation, played again

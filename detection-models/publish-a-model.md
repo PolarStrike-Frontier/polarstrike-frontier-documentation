@@ -1,71 +1,93 @@
 ---
-description: "Upload a new detection model release, activate it on its channel so Nodes roll it out, and download a release."
+description: "Upload a new version of a detection model, try it on a few Nodes, roll it out to all, and go back when it finds too much or too little."
 tags: [Frontier, Detection Models]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
-# Publish and activate a detection model
+# Upload and roll out a model
 
-A new model release reaches Nodes in two steps. Publishing uploads it to the Control Plane, where it waits as **Inactive**. Activating makes it the release Nodes on its channel download. Test a release on **canary** or **beta** before you activate it on **stable**.
+Uploading a version changes nothing on your Nodes. Rolling it out does. In between you can try it on a few of them.
 
 | You want to | Read |
 | --- | --- |
-| Upload a release | [Publish the bundle](#publish-the-bundle) |
-| Roll a release out to Nodes | [Activate the release](#activate-the-release) |
-| Keep a copy of a release | [Download a release](#download-a-release) |
+| Put the right files together | [Prepare the files](#prepare-the-files) |
+| Upload a version | [Upload the version](#upload-the-version) |
+| Try it on a few Nodes first | [Try it on a few Nodes](#try-it-on-a-few-nodes) |
+| Give it to all Nodes, or go back | [Roll out or go back](#roll-out-or-go-back) |
+| Remove an old version | [Remove a version](#remove-a-version) |
 
-Open **Infrastructure**, then **Detection Models**.
+## Prepare the files
 
-## Publish the bundle
+A version is a folder or a ZIP archive of at most 2 GB. It holds the model in the ONNX format, its tokenizer or its list of characters, and a manifest that names these files. The manifest also says what the model is for.
 
-Select **Publish bundle**.
+| Model | Manifest |
+| --- | --- |
+| **Prompt injection and jailbreaks** | `model-manifest.json` |
+| **Personal data** | `pii-manifest.json` |
+| **Harmful content** | `moderation-manifest.json` |
+| **Refused answers** | `rejection-manifest.json` |
+| **Text in images** | `multimodal-manifest.json` |
+| **Attacks painted into images** | `vision-manifest.json` |
+| **Speech in audio** | `audio-manifest.json` |
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-model-publish-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-model-publish.webp" alt="The Publish a model bundle sheet with the Kind, Channel, Bundle archive, Version and Notes fields and the Publish bundle button"></picture><figcaption><p>Publish a model bundle</p></figcaption></figure>
+To see how a manifest looks, download the version that is rolled out and start from it.
 
-1. **Kind** is the kind of model in the bundle, for example **Semantic (text)**.
-2. **Channel** is **stable**, **beta** or **canary**.
-3. **Bundle archive (.zip)** is the model bundle: a ZIP archive with the model manifest, the model files and the tokenizer or character set at its root.
-4. **Version** names the release, for example **e5-small-int8-2026.06**. Choose a name you will recognize in a Node Policy.
-5. **Notes (optional)** records what changed, such as evaluation results.
-6. **Publish bundle** uploads the release. It stays greyed out until you choose a file and enter a version.
+## Upload the version
 
-The release appears in the list as **Inactive**. Nodes do not download it yet.
+Open **Infrastructure**, then **Detection Models**, and select **Upload a model**.
 
-## Activate the release
+<figure><picture><source srcset="../.gitbook/assets/frontier-model-upload-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-model-upload.webp" alt="The Upload a detection model sheet with the chosen archive, the list of checks that passed, the version, the channel, the notes and the Roll it out at once switch"></picture><figcaption><p>Upload a detection model</p></figcaption></figure>
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-model-menu-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-model-menu.webp" alt="The row menu of a model release open, offering to download the bundle and to activate the release"></picture><figcaption><p>A release's row menu</p></figcaption></figure>
+1. Drop the archive or the folder, or choose one. It is checked before anything is sent, and the sheet lists what is missing.
+2. **Version** names it. The manifest's own name is filled in. A name that exists cannot be used again.
+3. **Channel** is **stable** for all Nodes, or another one for a few. See [Try it on a few Nodes](#try-it-on-a-few-nodes).
+4. **Notes** says what is better than before. It is shown in the list of versions.
+5. **Roll it out at once** gives it to the Nodes as soon as it is uploaded. Leave it off to wait.
 
-1. Select the release's row to open its menu.
-2. Select **Activate**. It is offered only on a release that is not active.
+Keep the sheet open until the upload is done. The Control Plane compares every file with its checksum before it keeps the version.
 
-Then select **Activate** in the **Activate model** confirmation. The release becomes **Active** on its channel, and the release that was active before becomes **Inactive**. Nodes that follow that channel, and are not pinned to another version, download it on their next check and switch over while they keep serving.
+## Try it on a few Nodes
 
-To go back, activate the earlier release again.
+1. Upload the version on another channel, for example **canary**, and roll it out there. A version belongs to one channel.
+2. In the Node Policy of the Nodes that should try it, set the channel of the model to **canary** under **Detection models**, and publish the policy.
+3. Use [Try it](../security-policies/try-a-policy.md) in a Security Policy and choose one of these Nodes. Run texts the new version should find, and texts it should leave alone.
+4. When you are content, upload the same files on **stable** under another version name, and roll it out.
 
-## Download a release
+## Roll out or go back
 
-Select the release's row, then **Download bundle**. The bundle downloads as it was published.
+Select the model. **Versions** lists everything that was uploaded for it.
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-model-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-model.webp" alt="The page of a detection model with the version that is rolled out, how many Nodes run it, and the versions with their state, channel, upload time, size and notes"></picture><figcaption><p>The versions of a model</p></figcaption></figure>
+
+1. **Rolled out** and **On the Nodes** say what Nodes should run, and how many do.
+2. **State** is **Rolled out**, **Not rolled out yet** or **Earlier version**.
+3. Select a version for its menu: **Roll out** or **Roll back to**, **Download** and **Remove**.
+
+Nodes take the version within two minutes and change to it while they keep working. Follow them under **Nodes**. Going back works the same way, and as fast.
+
+## Remove a version
+
+Open the menu of the version and select **Remove**. The version that is rolled out cannot be removed. Nodes that run a removed version keep it until another one is rolled out.
 
 ## Who can do what
 
 | Action | Permission |
 | --- | --- |
-| Download a release | `nodes:read` |
-| Publish or activate a release | `nodes:manage` |
-
-Publishing and activating also need a License that covers inline detection models.
+| Download a version | `nodes:read` |
+| Upload, roll out or remove one | `releases:manage` |
 
 ## If something goes wrong
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| **Choose a bundle archive.** | No file is chosen. | Choose the ZIP archive. |
-| **Enter a version.** | **Version** is empty. | Enter a version name. |
-| The upload is refused as an unknown model kind | The bundle is for a kind Frontier does not support. | Pick the right **Kind**, or use a supported bundle. |
-| Nodes keep the old release | They follow another channel, or their Node Policy pins a version. | Check **Detection models** in the Node Policy. See [Configure the gateway and engine roles](../runtime-configuration/configure-gateway-and-engine.md#engine-and-models). |
+| A check says that a file is missing | The manifest names a file that is not in the archive. | Add the file, or correct its name in the manifest. |
+| **This version exists already.** | Nodes that have this version would not notice the change. | Give the new one another name. |
+| A Node **Could not install it** | The files do not fit the manifest, or the Node could not fetch them. It keeps its version and tries again. | Read **Why** under **Nodes**. Go back if needed. |
+| It finds too much | The new version is less sure, or its threshold is too low. | Go back, or raise the value under **How sure each model must be** in the Node Policy. |
 
 ## Next steps
 
 - [Detection Models](README.md)
-- [Configure the gateway and engine roles](../runtime-configuration/configure-gateway-and-engine.md)
+- [Try a policy](../security-policies/try-a-policy.md)
+- [Set up a gateway and its engine](../runtime-configuration/configure-gateway-and-engine.md)

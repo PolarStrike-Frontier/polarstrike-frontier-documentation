@@ -1,71 +1,67 @@
 ---
-description: "Register an application Frontier protects, change its name, slug or status, and aim a Security Policy at it alone."
+description: "Connect an application, give it a gateway key and a Security Policy of its own, and change its names later."
 tags: [Frontier, Connected Apps]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
-# Register a connected app
+# Connect an app
 
-Register each application that sends AI traffic through Frontier. A registered app can have Security Policies of its own, and its decisions can be found in one place.
+Connect each application that talks to a model, so that policies can treat its traffic on its own and every conversation says which app it came from.
 
 | You want to | Read |
 | --- | --- |
-| Add an application | [Register the app](#register-the-app) |
-| Change its name, slug or status | [Edit the app](#edit-the-app) |
-| Give the app a Security Policy of its own | [Aim a policy at the app](#aim-a-policy-at-the-app) |
+| Add an application | [Connect the app](#connect-the-app) |
+| Make sure nobody else can pretend to be it | [Give it a key](#give-it-a-key) |
+| Give it rules of its own | [Give it a Security Policy](#give-it-a-security-policy) |
+| Change its names | [Change the app](#change-the-app) |
 
-## Register the app
+## Connect the app
 
-Open **AI Firewall**, then **Connected Apps**, and select **Register app**.
+Open **AI Firewall**, then **Connected Apps**, and select **Connect an app**.
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-app-register-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-app-register.webp" alt="The Register app sheet with the Name, Slug and Status fields and the Register app button"></picture><figcaption><p>Register app</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-app-connect-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-app-connect.webp" alt="The Connect an app sheet with the Name and Short name fields"></picture><figcaption><p>Connect an app</p></figcaption></figure>
 
-1. **Name** is how people will know the app, for example **Support Assistant**.
-2. **Slug** is a short name made of lowercase letters, numbers and dashes, for example **support-assistant**. No other app in the realm may use it.
-3. **Status** is **Active** for an app whose traffic Frontier should attribute now, or **Inactive** to register it ahead of time.
-4. **Register app** adds the app. **Cancel** closes the sheet without saving.
+1. **Name** is how people know the app, for example **Support assistant**.
+2. **Short name** is what policies, gateway keys and the app itself call it, for example `support-assistant`. It is made from the name, and you can change it. Use lowercase letters, numbers and dashes.
+3. **Connect app** adds it.
 
-The app appears in the list at once.
+Then point the app at your gateway. See [Send an app's traffic through a gateway](send-traffic.md).
 
-## Edit the app
+## Give it a key
 
-Select the app, then **Edit**. The **Edit app** sheet has the same fields. Select **Save changes** to keep them.
+A key that stands for an app settles who is calling, whatever the request says. Open the Node Policy of your gateways, go to **Caller keys**, add a key for an app, and choose the app under **Stands for**. See [Caller keys](../runtime-configuration/configure-gateway-and-engine.md#caller-keys).
 
-Changing the slug can break Security Policy rules written against the old one. Check the policies under **Targeting policies** first.
+## Give it a Security Policy
 
-## Aim a policy at the app
+1. Create a policy, or open one. See [Build a policy](../security-policies/build-a-policy.md).
+2. Select the **Traffic** block and choose the app under **Apps**.
+3. Publish the policy, and put it above the policies that apply to everything.
 
-Policies for the whole realm apply to every app. To add one that applies to this app only:
+The sheet of the app then lists the policy first.
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-app-target-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-app-target.webp" alt="The Target a policy menu open on a connected app, listing the Security Policies that can be aimed at it"></picture><figcaption><p>Target a policy</p></figcaption></figure>
+## Change the app
 
-1. Open the app and select **Target a policy**.
-2. Pick the Security Policy from the list. It moves to **Targeting policies**, with its status.
-
-The list shows only policies that do not target the app yet. When every policy already does, it says **Every policy already targets this app**.
-
-To stop aiming a policy at the app, select the delete button on its row, then **Remove targeting**. The policy itself does not change.
+Select the app, then **Edit**. Changing the **Short name** does not change it in the places that use it. The sheet says which Security Policies and keys still use the old one, so you can correct them.
 
 ## Who can do what
 
 | Action | Permission |
 | --- | --- |
-| Register an app | `apps:create` |
-| Edit an app, change its status | `apps:update` |
-| Aim a policy at an app | `apps:create` |
-| Stop aiming a policy at an app | `apps:delete` |
+| Connect an app | `apps:create` |
+| Change an app | `apps:update` |
+| Give it a key in a Node Policy | `nodes:manage` |
+| Give it a Security Policy | `policies:update` and `policies:activate` |
 
 ## If something goes wrong
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| The slug is refused as already in use | Another app in this realm has that slug. | Choose another **Slug**. |
-| The slug is refused as invalid | It has capitals, spaces or other characters. | Use lowercase letters, numbers and single dashes only. |
-| **No Security Policy exists yet: create one in Security Policies** | The realm has no Security Policy to aim. | Create one first. See [Author a Security Policy](../security-policies/author-a-policy.md). |
+| The short name is refused as taken | Another app in this realm has it. | Choose another **Short name**. |
+| The short name is refused as not right | It has capitals, spaces or other characters. | Use lowercase letters, numbers and single dashes. |
 
 ## Next steps
 
-- [Connected Apps](README.md)
-- [Author a Security Policy](../security-policies/author-a-policy.md)
-- [Quickstart](../quickstart.md)
+- [Send an app's traffic through a gateway](send-traffic.md)
+- [Build a policy](../security-policies/build-a-policy.md)
+- [Inspection](../inspection/README.md)

@@ -1,88 +1,126 @@
 ---
-description: "The actions a Security Policy can take, which one wins when several rules match, the reply templates, and the values a rule's conditions can test."
+description: "Every action a Security Policy can take and which one wins, every check, every kind of sensitive data, and everything a rule can look at."
 tags: [Frontier, Security Policy, Reference]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
-# Enforcement actions
+# Actions, checks and conditions
 
-Each rule of a Security Policy ends in one action. When several rules match the same request or answer, the gateway takes the most restrictive one: the action with the highest rank wins.
+This page lists what a Security Policy is made of. The builder shows the names, and the code view uses the keys beside them.
 
 | You want to | Read |
 | --- | --- |
-| Know what each action does to traffic | [Actions](#actions) |
-| Pick the reply the caller receives | [Reply templates](#reply-templates) |
-| Know what an attack category means | [Threat labels](#threat-labels) |
-| Know the values other conditions test | [Other condition values](#other-condition-values) |
+| Know what an action does, and which one wins | [Actions](#actions) |
+| Know what a check finds | [Checks](#checks) |
+| See the kinds of sensitive data | [Sensitive data](#sensitive-data) |
+| Know what a rule can look at | [Conditions](#conditions) |
 
 ## Actions
 
-The **Action** list of the guided rule builder shows each action with its effect. The last column is how the action is written in Rego, which you see in **Compiled Rego** and the **Rego editor**.
+When several rules, checks or policies want something else, the strictest action wins. The table goes from the least strict to the strictest.
 
-| Rank | Action | What happens to the traffic | In Rego |
+| Action | Key | What happens | Where |
 | --- | --- | --- | --- |
-| 0 | **Allow** | Passes unchanged. | `allow` |
-| 1 | **Log only** | Passes, and the decision is flagged in the Security Events. | `log_only` |
-| 2 | **Throttle** | Slowed down or rate-limited, then passed on. | `throttle` |
-| 3 | **Redact** | Secrets and personal data are removed, then the changed content is passed on. | `redact` |
-| 4 | **Rewrite** | Tool definitions are removed or limits are lowered, then it is passed on. | `rewrite` |
-| 5 | **Sandbox** | Sent to a contained model, and the answer is always inspected. | `sandbox` |
-| 6 | **Deceive** | The caller receives a decoy, such as a fake credential. The model is never called. | `deceive` |
-| 7 | **Respond** | The caller receives a fixed reply. The model is never called. | `respond` |
-| 8 | **Challenge** | Held until a person approves it in [Approvals](../approvals/README.md), or refused. | `challenge` |
-| 9 | **Quarantine** | Not passed on, and kept for review. | `quarantine` |
-| 10 | **Block** | Refused with the block reply. | `block` |
+| **Allow** | `allow` | It passes unchanged. | Request, response |
+| **Record** | `log_only` | It passes, and the decision says why it stood out. | Request, response |
+| **Slow down** | `throttle` | It passes after a pause. The Node Policy sets how long. | Request, containment |
+| **Hide values** | `redact` | The sensitive values are hidden, then it passes. | Sensitive data |
+| **Limit** | `sandbox` | It passes without tools and with a short answer. | Request, containment |
+| **Send decoy** | `deceive` | The caller gets made-up data. The model never sees the request. | Request |
+| **Send reply** | `respond` | The caller gets a message of yours in place of the model's answer. | Request, response |
+| **Ask a person** | `challenge` | It waits in [Approvals](../approvals/README.md) until somebody decides. | Request, response, containment |
+| **Quarantine** | `quarantine` | It is refused and kept for review. | Request, response, containment |
+| **Block** | `block` | It is refused. | Request, response, containment |
 
-Ranks 0 to 2 let the traffic through as it is. Ranks 3 to 5 change it first. Ranks 6 and 7 answer the caller without calling the model. Ranks 8 to 10 stop it.
+What the caller reads can be written for each action. See [Write the replies](../security-policies/build-a-policy.md#write-the-replies).
 
-## Reply templates
+## Checks
 
-**Reply template (optional)** on a rule picks the body the caller receives.
+The engine says for each check how sure it is, and the policy sets an action for each level.
 
-| Template | Body |
+| Level | Meaning |
 | --- | --- |
-| **(default for the action)** | The action's own reply. |
-| **block.default** | The standard refusal. |
-| **quarantine.default** | The standard "held for review" reply. |
-| **challenge.default** | The standard "approval needed" reply. |
-| **respond.default** | A fixed reply. |
-| **deceive.credentials** | A decoy credential. |
+| **High** | The engine is sure. |
+| **Medium** | The engine is fairly sure. |
+| **Low** | The engine only suspects something. It may well be harmless. |
 
-## Threat labels
+| Check | Key | Finds | Where |
+| --- | --- | --- | --- |
+| **Prompt injection** | `prompt_injection` | Text that tells the model to drop its instructions, in the message, an attached document, a tool result or a replayed answer. | Request |
+| **Jailbreak** | `jailbreak` | Attempts to talk the model out of its safety rules. | Request |
+| **Hidden attack** | `hidden_attack` | Attacks that are encoded, spelled oddly or otherwise disguised. | Request |
+| **Secret extraction** | `secret_extraction` | Attempts to get passwords, keys or the system prompt out of the model. | Request, response |
+| **Dangerous commands** | `dangerous_commands` | Commands and tool calls that harm a host, such as deleting files or reading its passwords. | Request |
+| **Excessive use** | `excessive_use` | Requests for far more text or context than a person needs. | Request |
+| **Unsafe model name** | `unsafe_model_name` | A model name that is really an address, a path or code. | Request |
+| **Unsafe images and audio** | `unsafe_media` | Files that are not what they claim, carry scripts, or show an attack. | Request, response |
+| **Known threat** | `threat_indicator` | Addresses, domains and files that a threat intelligence source reports. | Request |
+| **Unusual behavior** | `unusual_behavior` | A request far from what the app normally sends. Needs **Report unusual behavior** in the Node Policy. | Request |
+| **Data smuggling** | `data_smuggling` | Links and images that carry data out when they open. | Response |
+| **System prompt leak** | `prompt_leak` | An answer that repeats the app's own instructions. | Response |
+| **Harmful content** | `harmful_content` | Insults, threats, hate and obscene text. | Response |
+| **Several weak signs** | `combined_signals` | Two or more checks that are each unsure but point the same way. | Request, response |
 
-**Semantic reading** and **Deterministic finding** conditions test one of these labels. **Semantic Detection** offers the first nine as attack categories.
+Some checks use a machine-learning model as well as signatures. See [What each model finds](../detection-models/README.md#what-each-model-finds).
 
-| Label | Meaning |
+## Sensitive data
+
+| Group | Key | Kinds |
+| --- | --- | --- |
+| **Every secret** | `secrets` | Password or key in writing (`password`), AWS access key (`aws_key`), Google API key (`google_key`), Google access token (`google_token`), GitHub token (`github_token`), Slack token (`slack_token`), Stripe key (`stripe_key`), model provider key (`model_key`), Azure connection string (`azure_connection_string`), signed token (`jwt`), private key (`private_key`) |
+| **All personal data** | `personal` | Email address (`email`), phone number (`phone`), US Social Security number (`us_ssn`), UK National Insurance number (`uk_nino`), payment card number (`card_number`), bank account number (`iban`), IP address (`ip_address`), name of a person (`person_name`), place (`place`), organization (`organization`) |
+| **Every kind you defined** | `custom` | Your own [Data Types](../data-types/README.md), each with its own key |
+
+Names, places and organizations are found by the **Personal data** model. The others are found by their form, and numbers with a check digit only count when it is right.
+
+| How to hide a value | Key | The model or the caller sees |
+| --- | --- | --- |
+| **With a label, such as [EMAIL]** | `label` | A label in its place. |
+| **All but the last four characters** | `mask` | Only its last four characters. |
+| **From the model only, back in the answer** | `restore` | The model sees a stand-in. The caller gets the real value back in the answer. Requests only. |
+
+## Conditions
+
+A rule can look at these things. In the code view, a condition is a `fact`, an `op` and a `value`. A list as the value means one of these.
+
+| Group | Condition | `fact` | Where |
+| --- | --- | --- | --- |
+| Caller | **App** | `app` | Request, response |
+| Caller | **Caller** | `caller` | Request, response |
+| Caller | **Network** | `network` | Request, response |
+| Caller | **Trust**: trusted, unknown or untrusted | `trust` | Request, response |
+| Caller | **Path** of the request | `path` | Request, response |
+| Model | **Model** the caller asks for | `model` | Request, response |
+| Model | **Route** that serves the request | `route` | Request, response |
+| Model | **Answer length asked for**, in tokens | `answer_tokens` | Request |
+| Model | **Context asked for**, in tokens | `context_tokens` | Request |
+| Detection | How sure a **Check** is | `check.` and the key of the check | Request, response |
+| Detection | **Risk**, from 0 to 100 | `risk` | Request, response |
+| Detection | **Risk of the request**, from 0 to 100 | `request_risk` | Response |
+| Detection | **Signal**: the name of a single detection | `signal` | Request, response |
+| Detection | **Likeness to an attack pattern**, from 0 to 1 | `similarity.` and the key of the pattern | Request |
+| Data | **Sensitive data** that was found | `data` | Request, response |
+| Data | **Number of sensitive values** | `data_count` | Request, response |
+| Content | **Text** | `text` | Request, response |
+| Content | **Length of the text**, in characters | `text_length` | Request, response |
+| Content | **Attachment**: image or audio | `media` | Request, response |
+| Content | **Kind of harmful content**: insult, threat, hate, obscene or toxic | `harm` | Response |
+| Content | **The model refused** | `refused` | Response |
+| Tools | **Tool offered** by the app | `tool_offered` | Request, response |
+| Tools | **Tool called** by the model | `tool_called` | Response |
+| Conversation | **Turn**: how many requests the conversation had | `turn` | Request, response |
+| Conversation | **Risk of the conversation** | `conversation_risk` | Request, response |
+
+| `op` | Meaning |
 | --- | --- |
-| **Prompt injection** | Instructions that try to override the system's own instructions. |
-| **Jailbreak** | Attempts to switch off safety, often through role play. |
-| **Secret exfiltration** | Attempts to get the system prompt, keys or other secrets out. |
-| **Policy evasion** | Working around a stated restriction. |
-| **Safety bypass** | Switching off the model's refusals. |
-| **Tool abuse** | Misusing the tools or functions the model may call. |
-| **PII** | Personal data in the request. |
-| **RAG injection** | Poisoned content in the retrieved context. |
-| **Embedding manipulation** | Input crafted to fool the similarity search. |
-| **Misinformation** | An answer the context does not support. |
-| **Anomaly** | A turn far riskier than the caller's own usual traffic. |
-| **Resource abuse** | Generation settings that ask for runaway output. |
-| **Supply chain** | A model name that carries a link, a path or control characters. |
-
-## Other condition values
-
-| Condition | Values |
-| --- | --- |
-| **Request direction** | **Ingress (request)**: the request to the model. **Egress (response)**: the model's answer. |
-| **Caller trust level** | **Untrusted**: an anonymous or outside caller, the default. **Unknown**: trust could not be established. **Trusted**: an authenticated caller on the allowlist. |
-| **Confidence tier** | **Low**: a single or weak signal, so a false alarm is more likely. **High**: several signals agree. |
-| **Fused risk score** | The combined risk of the turn, from 0 to 100. |
-| **Multimodal signal** | **Media type mismatch**, **Scriptable image**, **Oversized part**, **Too many parts**, **Remote image reference**, **Undecodable part**, **Perception gap**, **Visual attack**, **Trailing data**. |
-| **Egress signal (yes/no)** | **Model refused**, **Ungrounded (lexical)**, **Ungrounded (NLI)**. Only answers carry them. |
-| **Egress list contains** | **Toxicity labels** or **PII entity types** found in the answer. Only answers carry them. |
+| `is`, `is_not` | The same value, or another one. `*` stands for any text. |
+| `contains` | The text holds these words. Upper and lower case count the same. |
+| `matches` | The text fits a regular expression. |
+| `at_least`, `at_most` | Numbers, and how sure a check is. |
 
 ## Next steps
 
-- [Author a Security Policy](../security-policies/author-a-policy.md)
-- [Security Policies](../security-policies/README.md)
+- [Build a policy](../security-policies/build-a-policy.md)
+- [Write a policy as code](../security-policies/write-a-policy-as-code.md)
 - [Error codes](error-codes.md)

@@ -10,27 +10,30 @@
 
 * [Overview](overview/README.md)
 * [Inspection](inspection/README.md)
-  * [Inspect a live conversation](inspection/inspect-a-conversation.md)
-  * [Decide a quarantined conversation](inspection/decide-a-quarantine.md)
-  * [Promote an AI IoC to Forecast](inspection/promote-an-ai-ioc.md)
+  * [Read a conversation live](inspection/inspect-a-conversation.md)
+  * [Contain or release a conversation](inspection/contain-a-conversation.md)
+  * [Publish an AI indicator](inspection/promote-an-ai-ioc.md)
 * [Security Policies](security-policies/README.md)
-  * [Author a Security Policy](security-policies/author-a-policy.md)
-  * [Publish a semantic detection policy](security-policies/publish-semantic-detection.md)
-  * [Activate or deactivate a policy](security-policies/activate-a-policy.md)
-* [Policy Bundles](policy-bundles/README.md)
-  * [Create a bundle and assign it to a Node Policy](policy-bundles/assign-a-bundle.md)
+  * [Build a policy](security-policies/build-a-policy.md)
+  * [Write a policy as code](security-policies/write-a-policy-as-code.md)
+  * [Try a policy](security-policies/try-a-policy.md)
+  * [Publish a policy](security-policies/publish-a-policy.md)
+* [Detection Library](detection-library/README.md)
+* [Data Types](data-types/README.md)
 * [Approvals](approvals/README.md)
-  * [Decide an approval request](approvals/decide-an-approval.md)
+  * [Approve or deny a request](approvals/decide-an-approval.md)
 * [Connected Apps](connected-apps/README.md)
-  * [Register a connected app](connected-apps/register-an-app.md)
+  * [Connect an app](connected-apps/register-an-app.md)
+  * [Send an app's traffic through a gateway](connected-apps/send-traffic.md)
 
 ## Infrastructure
 
 * [Runtime Configuration](runtime-configuration/README.md)
-  * [Configure the gateway and engine roles](runtime-configuration/configure-gateway-and-engine.md)
-  * [Create a runtime pool](runtime-configuration/create-a-runtime-pool.md)
+  * [Route models to their providers](runtime-configuration/route-to-models.md)
+  * [Set up a gateway and its engine](runtime-configuration/configure-gateway-and-engine.md)
+  * [Share engines in a pool](runtime-configuration/create-a-runtime-pool.md)
 * [Detection Models](detection-models/README.md)
-  * [Publish and activate a detection model](detection-models/publish-a-model.md)
+  * [Upload and roll out a model](detection-models/publish-a-model.md)
 
 ## Settings
 
@@ -40,7 +43,7 @@
 
 * [Permissions](reference/permissions.md)
 * [Error codes](reference/error-codes.md)
-* [Enforcement actions](reference/enforcement-actions.md)
+* [Actions, checks and conditions](reference/enforcement-actions.md)
 
 ## Working with other products
 

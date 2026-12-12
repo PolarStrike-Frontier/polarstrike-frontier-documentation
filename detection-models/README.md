@@ -1,78 +1,100 @@
 ---
-description: "See the detection models Frontier Nodes inspect with, which release is active on each channel, and how a Node picks its version."
+description: "See which models your gateways and engines recognize attacks and sensitive data with, which version is rolled out, and which Node runs it."
 tags: [Frontier, Detection Models]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
 # Detection Models
 
-Frontier Nodes read AI traffic with machine-learning models: one that understands what a text means, and others for images, speech, grounded answers, harmful content, personal data and refusals. **Detection Models** lists every model release the Control Plane holds and which one is active. A Node runs the release its Node Policy assigns and switches to a new one without a restart.
+Signatures find what is always written the same way. For everything else the engine uses machine-learning models: one reads what a text means, others read images, speech, personal data and harmful content. **Detection Models** shows each of them, the version that is rolled out, and the Nodes that run it.
+
+The models run on your own Nodes. No text leaves them for a check.
 
 | You want to | Read |
 | --- | --- |
-| See which models Nodes use | [See the models](#see-the-models) |
-| Know what each kind of model does | [Model kinds](#model-kinds) |
-| Know how a Node picks its version | [How a Node picks a release](#how-a-node-picks-a-release) |
-| Add a new release and roll it out | [Publish and activate a detection model](publish-a-model.md) |
+| See the models and their versions | [See the models](#see-the-models) |
+| Know what each model is for | [What each model finds](#what-each-model-finds) |
+| See which Node runs which version | [Follow a version to the Nodes](#follow-a-version-to-the-nodes) |
+| Understand which version a Node takes | [How a Node picks a version](#how-a-node-picks-a-version) |
+| Upload a better version | [Upload and roll out a model](publish-a-model.md) |
 
 Open **Infrastructure**, then **Detection Models**.
 
 ## See the models
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-models-list-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-models-list.webp" alt="The Detection Models page with the Kind and Status filters, the search box, the Publish bundle button and the model releases with their kind, version, channel, status, size, notes and publish time"></picture><figcaption><p>Detection Models</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-models-list-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-models-list.webp" alt="The Detection Models page with the seven models, what each finds, the version that is rolled out and how many Nodes run it, and the Upload a model button"></picture><figcaption><p>Detection Models</p></figcaption></figure>
 
-1. **Kind** and **Status** keep the releases of one kind, or only the active or inactive ones.
-2. **Search models** finds a release by its kind, version, channel or notes.
-3. **Publish bundle** adds a new release. See [Publish and activate a detection model](publish-a-model.md).
-4. **Version** names the release.
-5. **Channel** is **stable**, **beta** or **canary**. Nodes follow one channel per kind.
-6. **Status** is **Active** for the release Nodes on that channel download, **Inactive** for the others.
-7. Select a row to open its menu: **Download bundle** downloads the release, and **Activate** makes an inactive release the one Nodes download.
+1. **Upload a model** adds a version. See [Upload and roll out a model](publish-a-model.md).
+2. **What it finds** says what the model is for.
+3. **Rolled out** is the version Nodes should run. **Nothing yet** means that they use what they came with.
+4. **On the Nodes** says how many Nodes run it, and whether some do not yet.
+5. Select a model to open it.
 
-The releases that come with the Control Plane carry the note **shipped with the control plane**.
+## What each model finds
 
-## Model kinds
+| Model | What it finds | Check in a policy |
+| --- | --- | --- |
+| **Prompt injection and jailbreaks** | Attacks on the model by their meaning, in any wording and language. | **Prompt injection**, **Jailbreak** and the attack patterns of the [Detection Library](../detection-library/README.md) |
+| **Personal data** | Names, addresses and other personal data that no pattern describes. | [Sensitive data](../security-policies/build-a-policy.md#handle-sensitive-data) |
+| **Harmful content** | Violence, hate, self-harm and other content nobody should get. | **Harmful content** |
+| **Refused answers** | Answers in which the model refuses, a sign that somebody probes it. | The condition **The model refused** |
+| **Text in images** | Text written in images and documents, so that every other check can read it. | All checks |
+| **Attacks painted into images** | Images that carry an attack without any readable text. | **Unsafe images and audio** |
+| **Speech in audio** | What is said in audio, so that every other check can read it. | All checks |
 
-| Kind | What the model does |
+Without its model, a check works with signatures alone or finds nothing. The engine says so in the heartbeat of the Node, and the Overview lists the Nodes without a detection model.
+
+## Follow a version to the Nodes
+
+Select a model, then **Nodes**.
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-model-nodes-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-model-nodes.webp" alt="The Nodes view of a detection model with each Node, its state, the version it runs, the version it should run, and why they differ"></picture><figcaption><p>The Nodes of a model</p></figcaption></figure>
+
+1. **State** says where the Node is. See the table below.
+2. **Runs** is the version on the Node, and **Should run** is the one it is meant to have.
+3. **Follows** is the channel or the pinned version from its Node Policy.
+4. **Why** says what keeps a Node from the version, in the words of the Node.
+
+| State | Meaning |
 | --- | --- |
-| **Semantic (text)** | Recognizes what a prompt means, so an attack is caught in any wording. Semantic detection policies use it. |
-| **Multimodal OCR** | Reads the text inside images. |
-| **Audio ASR** | Turns speech in audio into text. |
-| **Vision (CLIP)** | Recognizes attacks hidden in what an image shows. |
-| **Groundedness (NLI)** | Checks whether an answer is supported by the context the model was given. |
-| **Content moderation** | Labels harmful or toxic output. |
-| **PII (NER)** | Finds personal data such as names in answers. |
-| **Refusal detection** | Notices when the model refused, which helps spot an attack that got through. |
+| **Runs it** | The Node runs the version it should. |
+| **Not there yet** | The Node takes the new version when it asks next, within two minutes. |
+| **Could not install it** | The Node keeps the version it has, and tries again by itself. |
+| **No version for it** | Nothing is rolled out on its channel, or the pinned version is gone. The Node keeps what it has. |
+| **Does not say** | The Node is too old to report its version. Update it. |
+| **Not asking** | The Node is offline, or its Node Policy turns the model off. |
 
-## How a Node picks a release
+## How a Node picks a version
 
-For each kind, the Node Policy names a channel and may pin an exact version. See [Engine & Models](../runtime-configuration/configure-gateway-and-engine.md#engine-and-models).
+The Node Policy says for each model whether the Node uses it, and which version it follows. See **Detection models** in the [Node Policy](../runtime-configuration/configure-gateway-and-engine.md#engine).
 
-- On a channel, the Node runs the release that is **Active** on that channel.
-- With a pinned version, it runs that version, whatever is active.
-- When no release is active for a kind, the Node runs the model it was installed with.
+- It follows the channel **stable**, unless the policy names another one. It runs the version that is rolled out on that channel.
+- A pinned version stays, whatever is rolled out.
+- When nothing is rolled out, it runs the model it came with.
 
-A Node checks each release before it loads it and switches over while it keeps serving.
+A Node checks every file before it uses it, and changes the version while it keeps working.
 
 ## Who can do what
 
 | Action | Permission |
 | --- | --- |
-| See Detection Models, download a release | `nodes:read` |
-| Publish or activate a release | `nodes:manage` |
+| See the models and the Nodes, download a version | `nodes:read` |
+| Upload, roll out or remove a version | `releases:manage` |
+| Choose a channel or a version for Nodes | `nodes:manage` |
 
-Publishing and activating also need a License that covers inline detection models.
+Uploading and rolling out also need a License that covers inline detection models.
 
 ## If something goes wrong
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| Inline detection models are shown as not licensed | The License does not cover them. | See [Import a License](/docs/platform/administration/import-a-license.md). |
-| A Node still runs an older version | Its Node Policy pins that version, or it follows another channel. | Check **Detection models** in the Node Policy. |
+| **Some Nodes could not install a model** | A Node refused the files or could not fetch them. | Open the model, then **Nodes**, and read **Why**. |
+| **Some Nodes follow a channel with no version** | Their Node Policy names a channel on which nothing is rolled out. | Roll a version out on it, or change the channel. |
+| A Node still runs an older version | Its Node Policy pins that version, or follows another channel. | Check **Follows** under **Nodes**. |
 
 ## Next steps
 
-- [Publish and activate a detection model](publish-a-model.md)
-- [Configure the gateway and engine roles](../runtime-configuration/configure-gateway-and-engine.md)
-- [Publish a semantic detection policy](../security-policies/publish-semantic-detection.md)
+- [Upload and roll out a model](publish-a-model.md)
+- [Detection Library](../detection-library/README.md)
+- [Set up a gateway and its engine](../runtime-configuration/configure-gateway-and-engine.md)

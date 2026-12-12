@@ -1,91 +1,104 @@
 ---
-description: "Watch an AI conversation turn by turn: read each prompt and answer with the gateway's decision, replay it, keep it for later, and teach the Nodes a new attack phrase."
-tags: [Frontier, Inspection, Conversation]
+description: "Watch a conversation between an app and a model as it happens, read why each exchange was decided as it was, teach the engine, and keep the conversation for replay."
+tags: [Frontier, Inspection]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
-# Inspect a live conversation
+# Read a conversation live
 
-Inspecting a conversation shows its full text: every prompt, every answer, and what the gateway did with each. The gateway keeps serving the conversation while you watch, and the page follows new turns as they arrive.
+The page of a conversation shows everything that is said in it, in the order it happens: the question, the instructions and documents the app added, the decision of the gateway, the tools the model calls, and the answer while it is written.
 
 | You want to | Read |
 | --- | --- |
-| Start watching a conversation | [Open the conversation](#open-the-conversation) |
-| Read what was said and decided | [Read the turns](#read-the-turns) |
-| Watch new turns or play the conversation again | [Follow or replay it](#follow-or-replay-it) |
-| Keep the conversation after it ends | [Keep the conversation](#keep-the-conversation) |
-| Teach the Nodes a prompt is an attack | [Mark a prompt as an attack](#mark-a-prompt-as-an-attack) |
+| Read along | [Watch the conversation](#watch-the-conversation) |
+| Understand what the page shows | [Read the conversation](#read-the-conversation) |
+| Tell the engine it was wrong, or missed an attack | [Teach the engine](#teach-the-engine) |
+| Keep the conversation, or play it again | [Keep and replay](#keep-and-replay) |
+| Take it with you | [Download it](#download-it) |
 
-## Open the conversation
+Open **AI Firewall**, then **Inspection**, and select a conversation.
 
-1. Open **AI Firewall**, then **Inspection**.
-2. On **Conversations**, select the conversation's row, then **Inspect**.
+## Watch the conversation
 
-The gateway starts sending the conversation's turns to the Control Plane, the row's state becomes **Inspecting**, and the conversation opens. Until the first turn arrives, the page says **Connecting to the conversation…**.
+The texts of a conversation stay on the gateway until a person watches it. Select **Watch** to read along. The last exchanges the gateway still has come first, and then everything new, word for word as it is written.
 
-You can also open a conversation from **Preserved sessions**, or with **Open the conversation** on a held request in [Approvals](../approvals/decide-an-approval.md).
+**Stop watching** is in the menu of the page. The conversation goes on either way, and the caller notices nothing.
 
-## Read the turns
+{% hint style="info" %}
+You read what people say to a model. Who watched a conversation, and when, is recorded.
+{% endhint %}
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-session-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-session.webp" alt="An inspected conversation with the tools on the left and the turns on the right, each prompt and answer with its decision, risk and reasons"></picture><figcaption><p>An inspected conversation</p></figcaption></figure>
+## Read the conversation
 
-1. **Full decision record** opens every gateway decision of this conversation in Atlas Discover. See [Search decisions in Atlas](../working-with-other-products.md#search-decisions-in-atlas).
-2. **Turns**, **Waiting**, **Peak risk** and **Models** sum up the conversation: how many turns it has, how many still wait for an answer, its highest risk and how many models answered.
-3. **Follow live** keeps the newest turn in view. It reads **Following live** while it is on.
-4. **Replay** plays the conversation again at the pace it happened. **Replay speed** sets the pace.
-5. **Preserve** keeps the conversation after it ends. See [Keep the conversation](#keep-the-conversation).
-6. **Search prompts, responses, reasons** shows only the turns that contain the text. **Turns** chooses between **Interventions**, the turns the gateway changed or refused, and **Other turns**.
-7. Each prompt shows what the application sent, with the decision, the risk and the **Reasons** the engine found. Each answer shows what the application received.
-8. **Mark as attack** teaches the Nodes that this prompt is an attack. See [Mark a prompt as an attack](#mark-a-prompt-as-an-attack).
+<figure><picture><source srcset="../.gitbook/assets/frontier-conversation-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-conversation.webp" alt="A watched conversation with its state, the Contain button, the risk of each exchange over time, and the search above the exchanges"></picture><figcaption><p>A conversation, watched live</p></figcaption></figure>
 
-When the gateway changed an answer, the turn shows both sides: **Original model output** is what the model wrote, and **Gateway response** or **Delivered redacted response** is what the application received instead.
+1. The badges say how the conversation is treated, and the facts below say where it runs and how risky it got.
+2. **Contain** stops it. See [Contain or release a conversation](contain-a-conversation.md).
+3. **Risk of each exchange** shows when the conversation got risky.
+4. **Search this conversation** finds a word and steps from one place to the next.
 
-**View** switches between **Full**, with every detail of each turn, and **Compact**. **Session** lists the conversation's status, timing and counts. **Export** copies the conversation's key or the request IDs of its turns, for example to search for them elsewhere.
+An exchange is one question with everything that led to its answer:
 
-## Follow or replay it
+<figure><picture><source srcset="../.gitbook/assets/frontier-conversation-exchange-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-conversation-exchange.webp" alt="One exchange of a conversation with the question, the decision of the gateway, a tool call and the answer"></picture><figcaption><p>One exchange</p></figcaption></figure>
 
-- Select **Follow live** to keep the newest turn in view while the conversation goes on.
-- Select **Replay** to play the turns again. **Replay progress** shows how far it is. Select **Pause replay** to stop, and **Show all** to show every turn again.
-- Select **Reload** to read the turns again from the Control Plane.
+1. **Question** is what the person asked. Values a policy hid are marked in the text.
+2. **Gateway** says what was decided, how risky the exchange was, what was found, and which Security Policy decided. Select the policy to open it.
+3. **Tool call** names the tool the model calls and what it sends to it.
+4. **Answer** is what the caller got. **Gateway answers** stands there when a policy answered in place of the model.
 
-## Keep the conversation
+**System prompt**, **Document** and **Tools offered** show what the app added to the question. **Not delivered** shows an answer the model wrote and the caller did not get, because a policy stopped it.
 
-A conversation you inspect is kept only while it is live. Select **Preserve** to keep it. It then appears under **Inspection**, **Preserved sessions**, where you can open and replay it later. Its turns are stored encrypted until someone deletes the session there.
+## Teach the engine
 
-## Mark a prompt as an attack
+When an attack got through, or a harmless question was taken for one, say so. Open the menu of the question.
 
-When a prompt is an attack the Nodes did not catch, teach them. The Node that carried the conversation learns the prompt, so a later prompt that means the same is caught, however it is worded.
+<figure><picture><source srcset="../.gitbook/assets/frontier-conversation-teach-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-conversation-teach.webp" alt="The Mark as an attack sheet with the text of the attack and its kind"></picture><figcaption><p>Mark as an attack</p></figcaption></figure>
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-session-mark-attack-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-session-mark-attack.webp" alt="The Mark as attack box open on a prompt, with the attack categories and the Mark as attack button"></picture><figcaption><p>Mark as attack</p></figcaption></figure>
+1. **What it sounds like** holds the question. Leave only the part that matters: a short text finds more.
+2. **What it is** names the kind of attack.
+3. **Mark as an attack** saves it.
 
-1. **Attack category** is the kind of attack the Node learns the prompt as, for example **Prompt injection** or **Secret exfiltration**.
-2. **Mark as attack** sends the prompt to the Node. **Cancel** closes the box.
+The text becomes an example in the [Detection Library](../detection-library/README.md), in an entry called **Marked in Inspection**. Every gateway finds it, and texts that mean the same, within a second or two. You can change or turn off the entry there like any other.
 
-The page confirms when the Control Plane accepts it. The Node reports later whether it learned the prompt. It learns only when adaptive learning is on in its Node Policy. See [Engine & Models](../runtime-configuration/configure-gateway-and-engine.md#engine-and-models).
+**Mark as safe** is for a question that was stopped by mistake. Leave the part that was taken for an attack. It goes into the draft of the Security Policy that decided, and its checks skip exactly these words once you [publish the draft](../security-policies/publish-a-policy.md). Sensitive data in them is handled as before. Use at least 12 characters, so an attack cannot hide behind them.
 
-To teach every Node at once, publish the phrase in a semantic detection policy instead. See [Publish a semantic detection policy](../security-policies/publish-semantic-detection.md).
+## Keep and replay
+
+Open the menu of the page and select **Keep for replay**. The conversation then stays under **Inspection**, **Kept** until somebody deletes it, also when its gateway is gone.
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-conversation-replay-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-conversation-replay.webp" alt="A kept conversation while it is played again, with the bar that holds the play button, the place in the replay and the speed"></picture><figcaption><p>A kept conversation, played again</p></figcaption></figure>
+
+1. **Replay** starts it. Questions and answers appear in the order and the rhythm they had.
+2. The slider jumps to any moment.
+3. **Speed** plays it faster.
+4. **End replay** shows the whole conversation again.
+
+## Download it
+
+The menu of the page holds **Download as text**, for people, and **Download as JSON**, for another tool. Both hold the whole conversation as you see it. **See its decisions** opens the decisions of the conversation in Atlas Discover.
 
 ## Who can do what
 
 | Action | Permission |
 | --- | --- |
 | Open a conversation | `alerts:read` |
-| Inspect, preserve, mark a prompt as an attack | `alerts:manage` |
-
-Without `alerts:manage`, **Mark as attack** is not shown and **Preserve** is greyed out.
+| Watch it, keep it | `alerts:manage` |
+| Mark a question as an attack | `policies:create`, `policies:update` and `policies:activate` |
+| Mark a question as safe | `policies:update` |
+| See its decisions in Discover | `discover:read` |
 
 ## If something goes wrong
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| **Connecting to the conversation…** does not end | The conversation has no new turn yet, or its gateway is offline. | Wait for the next request in the conversation, or check the Node in [Runtime Configuration](../runtime-configuration/README.md). |
-| **Inspection session not found** | The session was deleted, or the link is old. | Open the conversation again from **Inspection**. |
-| **No turns yet** | No turn has been recorded since inspection started. | Wait for the application to send the next request. |
-| **No matching turns** | The search or the **Turns** choice hides every turn. | Clear the search, or tick both **Interventions** and **Other turns**. |
+| **Nobody watches this conversation** | The gateway keeps the texts to itself until a person watches. | Select **Watch**. |
+| **This is not live** | You read what is there, and new exchanges are not shown. | Select **Watch** to read along. |
+| **Waiting for the next message** | Nothing was said since you started to watch. | Wait. The next question shows the moment the gateway gets it. |
+| **It is not known whether the gateway got the command** | The connection was lost while a command was on its way. | Select **Ask again** to find out, or **Take it back**. |
 
 ## Next steps
 
-- [Decide a quarantined conversation](decide-a-quarantine.md)
-- [Promote an AI IoC to Forecast](promote-an-ai-ioc.md)
-- [Publish a semantic detection policy](../security-policies/publish-semantic-detection.md)
+- [Contain or release a conversation](contain-a-conversation.md)
+- [Detection Library](../detection-library/README.md)
+- [Build a policy](../security-policies/build-a-policy.md)

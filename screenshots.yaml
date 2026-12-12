@@ -1,14 +1,13 @@
 # Screenshots for the Frontier documentation space: Overview, Approvals, Connected Apps, Detection Models and Settings.
-# Captured from the local stack by scripts/docs/capture_docs_screenshots.py. Where the stack's own
-# records are thin (a Node, live gateway traffic), an entry answers the Console's read in the capture
-# browser only (mocks under .capture/, written relative to the capture time). Each entry also captures
-# the dark variant (<file stem>-dark.webp).
+# Captured from the local stack by scripts/docs/capture_docs_screenshots.py. An entry answers the Console's reads in the
+# capture browser only (mocks under .capture/, written for the entry's clock). Each entry also captures the dark variant
+# (<file stem>-dark.webp).
 
 # overview/README.md
 - file: frontier-overview.webp
   route: /console/frontier
-  clock: "2026-12-05T23:32:40Z"
-  wait_for: :text-is('Enforcement posture')
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: :text-is('Needs a person')
   mocks:
   - match: '**/api/v1/dashboard/summary*'
     file: .capture/frontier-dash-summary.json
@@ -20,21 +19,25 @@
     file: .capture/frontier-dash-recent.json
   - match: '**/api/v1/dashboard/component-health*'
     file: .capture/frontier-dash-health.json
+  - match: '**/api/v1/quarantines*'
+    file: .capture/frontier-contained.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
   callouts:
   - target: main [data-slot=metric-row]
     side: top
   - target: section[aria-label='Policies that decided most (count)']
     side: bottom
-  - target: section[aria-label='Enforcement posture']
+  - target: section[aria-label='Needs a person']
     side: bottom
-  - target: :text-is('Firewall controls')
-    side: bottom
-  alt: The Frontier Overview with the six figures, the chart of the Security Policies that decided most, and the enforcement posture
+  alt: The Frontier Overview with the six figures, the chart of the Security Policies that decided most, and the list of what needs a person
   caption: Overview
 - file: frontier-overview-low.webp
   route: /console/frontier
-  clock: "2026-12-05T23:32:40Z"
-  wait_for: :text-is('Enforcement posture')
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: :text-is('Last decisions')
   mocks:
   - match: '**/api/v1/dashboard/summary*'
     file: .capture/frontier-dash-summary.json
@@ -46,253 +49,301 @@
     file: .capture/frontier-dash-recent.json
   - match: '**/api/v1/dashboard/component-health*'
     file: .capture/frontier-dash-health.json
+  - match: '**/api/v1/quarantines*'
+    file: .capture/frontier-contained.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
   steps:
-  - scroll: :text-is('Policies that decided most (count)')
+  - scroll: :text-is('Last decisions')
   callouts:
-  - target: role=button[name='Unknown'] >> xpath=..
+  - target: section[aria-label='Node health by role (count)']
     side: top
-  - target: section[aria-label='Recent Security Events']
+  - target: section[aria-label='Last decisions']
     side: top
-  - target: main :text-is('Prompt injection refused on support-assistant')
-    side: left
-  - target: main >> role=link[name=/^Inspection/]
+  - target: section[aria-label='Last decisions'] >> role=link[name=/Inspection/]
     side: top
-  alt: The lower part of the Frontier Overview with the chart of Node health by role and the list of recent Security Events with their decision
-    and severity
-  caption: Node health and recent Security Events
+  alt: The lower part of the Frontier Overview with the chart of Node health by role and the list of the last decisions
+  caption: Node health and the last decisions
+
 # approvals/README.md
 - file: frontier-approvals-waiting.webp
   route: /console/frontier/security/approvals
-  clock: "2026-12-05T23:32:40Z"
+  clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr
   mocks:
-  - match: '**/api/v1/approvals*'
-    file: .capture/frontier-approvals.json
+  - match: '**/api/v1/approvals*status=pending*'
+    file: .capture/frontier-approvals-waiting.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
   callouts:
-  - target: role=tab[name='Waiting']
+  - target: main >> css=:is([role=tab], button):text-is('Waiting') >> nth=0
     side: bottom
-  - target: role=tab[name='Decided']
-    side: right
-  - target: '[placeholder=''Search requests''] >> visible=true'
-    side: bottom
-  - target: thead :text-is('Risk') >> visible=true
+  - target: thead :text-is('Held') >> visible=true
+    side: top
+  - target: thead :text-is('Because of') >> visible=true
     side: top
   - target: thead :text-is('Time left') >> visible=true
     side: top
   - target: table tbody tr >> visible=true >> nth=-1
     side: bottom
-  alt: The Waiting tab of Approvals with three held gateway requests, their risk, who requested them, when, their state and the time left
+  alt: The Waiting view of Approvals with held questions and answers, why each is held, the Security Policy, the app, the risk and the time left
   caption: Approvals, Waiting
 - file: frontier-approvals-decided.webp
   route: /console/frontier/security/approvals?tab=decided
-  clock: "2026-12-05T23:32:40Z"
+  clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr >> visible=true
   mocks:
+  - match: '**/api/v1/users*'
+    file: .capture/frontier-users.json
   - match: '**/api/v1/approvals*'
     file: .capture/frontier-approvals.json
+  - match: '**/api/v1/approvals*status=pending*'
+    file: .capture/frontier-approvals-waiting.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
   callouts:
   - target: thead :text-is('Decision') >> visible=true
     side: top
   - target: thead :text-is('Decided by') >> visible=true
     side: top
-  - target: thead :text-is('Delivery') >> visible=true
+  - target: thead :text-is('What happened then') >> visible=true
     side: top
-  - target: table tbody tr >> visible=true >> nth=-1
-    side: bottom
-  alt: The Decided tab of Approvals with approved, denied and expired requests, who decided them, when, and the delivery result
+  alt: The Decided view of Approvals with approved and denied requests and one that nobody decided in time, who decided, when, and what happened then
   caption: Approvals, Decided
+
 # approvals/decide-an-approval.md
 - file: frontier-approval-sheet.webp
   route: /console/frontier/security/approvals
-  clock: "2026-12-05T23:32:40Z"
+  clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr
   mocks:
-  - match: '**/api/v1/approvals*'
-    file: .capture/frontier-approvals.json
+  - match: '**/api/v1/approvals*status=pending*'
+    file: .capture/frontier-approvals-waiting.json
+  - match: '**/api/v1/approvals/0193a1c2-7c1e-7d5e-9f00-000000000001*'
+    file: .capture/frontier-approval.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
   steps:
-  - click: table tbody tr >> nth=0 >> visible=true
-  - wait_for: role=dialog
+  - click: table tbody tr >> nth=0
+  - wait_for: role=dialog >> :text-is('Why it is held')
   callouts:
-  - target: role=dialog >> :text-is('Time left')
+  - target: role=dialog >> :text-is('Time left') >> nth=0
     side: right
-  - target: role=dialog >> role=button[name='Approve']
+  - target: role=dialog >> role=button[name='Deny']
     side: top
-  - target: role=dialog >> role=button[name=/More actions/i]
-    side: top
-  - target: role=dialog >> :text-is('Risk')
+  - target: role=dialog >> :text-is('Why it is held') >> nth=0
     side: left
-  - target: role=dialog >> :text-is('Policy')
+  - target: role=dialog >> :text-is('Where it comes from') >> nth=0
     side: left
-  - target: role=dialog >> :text-is('Open the conversation')
+  - target: role=dialog >> role=button[name=/More actions/]
     side: top
-  alt: A held gateway request open in a sheet with its state, the time left, the Approve button, the more actions menu, the risk, the policy,
-    the model, the reasons and the link to the conversation
-  caption: A held request
+  alt: A held question to the model with its state, the time left, the Deny and Approve buttons, why it is held and where it comes from
+  caption: A held question
+
 # connected-apps/README.md
 - file: frontier-apps-list.webp
   route: /console/frontier/apps
-  clock: "2026-12-05T23:32:40Z"
+  clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr
   mocks:
   - match: '**/api/v1/apps*'
-    file: .capture/frontier-apps.json
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/node-policies*'
+    file: .capture/frontier-node-policies.json
   callouts:
-  - target: '[placeholder=''Search apps'']'
+  - target: main >> role=button[name='Connect an app']
     side: top
-  - target: main >> role=button[name='Register app']
+  - target: thead :text-is('Short name') >> visible=true
     side: top
-  - target: thead :text-is('Name')
+  - target: thead :text-is('Decided by') >> visible=true
     side: top
-  - target: thead :text-is('Slug')
+  - target: thead :text-is('Recognized by') >> visible=true
     side: top
-  - target: thead :text-is('Status')
-    side: top
-  alt: The Connected Apps page with the search box, the Register app button and the table of apps with their name, slug and status
+  - target: table tbody tr >> visible=true >> nth=-1
+    side: bottom
+  alt: The Connected Apps page with the search box, the Connect an app button and the apps with their short name, the policies that decide for them and how they are recognized
   caption: Connected Apps
 - file: frontier-app-sheet.webp
   route: /console/frontier/apps
-  clock: "2026-12-05T23:32:40Z"
+  clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr
   mocks:
   - match: '**/api/v1/apps*'
-    file: .capture/frontier-apps.json
-  - match: '**/api/v1/apps/*/policies*'
-    file: .capture/frontier-app-policies.json
+    file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/audit/search*'
-    file: .capture/frontier-audit-app.json
+    file: .capture/frontier-app-history.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/node-policies*'
+    file: .capture/frontier-node-policies.json
   steps:
   - click: table tbody tr:has-text('Support Assistant')
-  - wait_for: role=dialog
+  - wait_for: role=dialog >> :text-is('Security Policies')
   callouts:
+  - target: role=dialog >> :text-is('Security Policies') >> nth=0
+    side: left
+  - target: role=dialog >> :text-is('How a gateway knows the app') >> nth=0
+    side: left
+  - target: role=dialog >> :text-is('History') >> nth=0
+    side: left
   - target: role=dialog >> role=button[name='Edit']
     side: top
-  - target: role=dialog >> :text-is('Identity')
-    side: left
-  - target: role=dialog >> :text-is('Open decisions in Discover')
-    side: left
-  - target: role=dialog >> :text-is('Targeting policies')
-    side: left
-  - target: role=dialog >> role=button[name='Target a policy']
-    side: bottom
-  - target: role=dialog >> :text-is('App change history')
-    side: left
-  alt: A connected app open in a sheet with its identity, the link to its enforcement decisions in Discover, the Security Policies that target
-    it and its change history
+  alt: A connected app open in a sheet with the Security Policies that decide for it in order, how a gateway knows it, and its history
   caption: A connected app
+
 # connected-apps/register-an-app.md
-- file: frontier-app-register.webp
+- file: frontier-app-connect.webp
   route: /console/frontier/apps
-  clock: "2026-12-05T23:32:40Z"
+  clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr
   mocks:
   - match: '**/api/v1/apps*'
-    file: .capture/frontier-apps.json
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/node-policies*'
+    file: .capture/frontier-node-policies.json
   steps:
-  - click: main >> role=button[name='Register app']
+  - click: main >> role=button[name='Connect an app']
   - wait_for: role=dialog
+  - fill:
+    - role=dialog >> role=textbox[name=/^Name/]
+    - Order Assistant
   callouts:
   - target: role=dialog >> role=textbox[name=/^Name/]
     side: left
-  - target: role=dialog >> role=textbox[name=/^Slug/]
+  - target: role=dialog >> role=textbox[name=/^Short name/]
     side: left
-  - target: role=dialog >> role=combobox[name=/^Status/]
-    side: left
-  - target: role=dialog >> role=button[name='Register app']
+  - target: role=dialog >> role=button[name='Connect app']
     side: top
-  alt: The Register app sheet with the Name, Slug and Status fields and the Register app button
-  caption: Register app
-- file: frontier-app-target.webp
-  route: /console/frontier/apps
-  clock: "2026-12-05T23:32:40Z"
-  wait_for: table tbody tr
-  mocks:
-  - match: '**/api/v1/apps*'
-    file: .capture/frontier-apps.json
-  - match: '**/api/v1/apps/*/policies*'
-    file: .capture/frontier-app-policies.json
-  - match: '**/api/v1/audit/search*'
-    file: .capture/frontier-audit-app.json
-  steps:
-  - click: table tbody tr:has-text('Support Assistant')
-  - wait_for: role=dialog
-  - click: role=dialog >> role=button[name='Target a policy']
-  - wait_for: role=menu
-  callouts:
-  - target: '[role=dialog] button:has-text(''Target a policy'')'
-    side: bottom
-  - target: '[role=menuitem] >> nth=0'
-    side: left
-  alt: The Target a policy menu open on a connected app, listing the Security Policies that can be aimed at it
-  caption: Target a policy
+  alt: The Connect an app sheet with the Name and Short name fields
+  caption: Connect an app
+
 # detection-models/README.md
 - file: frontier-models-list.webp
   route: /console/frontier/infrastructure/semantic-models
-  clock: "2026-12-05T23:32:40Z"
+  clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr
   mocks:
   - match: '**/api/v1/nodes/models*'
     file: .capture/frontier-models.json
+  - match: '**/api/v1/nodes/models/rollout*'
+    file: .capture/frontier-models-rollout.json
   callouts:
-  - target: role=button[name=/^Kind:/]
+  - target: main >> role=button[name='Upload a model']
     side: top
-  - target: '[placeholder=''Search models'']'
+  - target: thead :text-is('What it finds') >> visible=true
     side: top
-  - target: main >> role=button[name='Publish bundle']
+  - target: thead :text-is('Rolled out') >> visible=true
     side: top
-  - target: thead :text-is('Version')
+  - target: thead :text-is('On the Nodes') >> visible=true
     side: top
-  - target: thead :text-is('Channel')
-    side: top
-  - target: thead :text-is('Status')
-    side: top
-  - target: table tbody tr >> nth=-1
+  - target: table tbody tr >> visible=true >> nth=-1
     side: bottom
-  alt: The Detection Models page with the Kind and Status filters, the search box, the Publish bundle button and the model releases with their
-    kind, version, channel, status, size, notes and publish time
+  alt: The Detection Models page with the seven models, what each finds, the version that is rolled out and how many Nodes run it, and the Upload a model button
   caption: Detection Models
+
 # detection-models/publish-a-model.md
-- file: frontier-model-publish.webp
-  route: /console/frontier/infrastructure/semantic-models
-  clock: "2026-12-05T23:32:40Z"
+- file: frontier-model.webp
+  route: /console/frontier/infrastructure/semantic-models/semantic
+  clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr
   mocks:
   - match: '**/api/v1/nodes/models*'
     file: .capture/frontier-models.json
-  steps:
-  - click: main >> role=button[name='Publish bundle']
-  - wait_for: role=dialog
+  - match: '**/api/v1/nodes/models/rollout*'
+    file: .capture/frontier-models-rollout.json
   callouts:
-  - target: role=dialog >> role=combobox[name=/^Kind/]
-    side: left
-  - target: role=dialog >> role=combobox[name=/^Channel/]
+  - target: main dl >> nth=0
     side: top
-  - target: role=dialog >> :text('Bundle archive') >> nth=0
+  - target: thead :text-is('State') >> visible=true
+    side: top
+  - target: table tbody tr >> visible=true >> nth=-1
+    side: bottom
+  alt: The page of a detection model with the version that is rolled out, how many Nodes run it, and the versions with their state, channel, upload time, size and notes
+  caption: The versions of a model
+
+# detection-models/README.md
+- file: frontier-model-nodes.webp
+  route: /console/frontier/infrastructure/semantic-models/semantic?view=nodes
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: table tbody tr >> visible=true
+  mocks:
+  - match: '**/api/v1/nodes/models*'
+    file: .capture/frontier-models.json
+  - match: '**/api/v1/nodes/models/rollout*'
+    file: .capture/frontier-models-rollout.json
+  callouts:
+  - target: thead :text-is('State') >> visible=true
+    side: top
+  - target: thead :text-is('Runs') >> visible=true
+    side: top
+  - target: thead :text-is('Follows') >> visible=true
+    side: top
+  - target: thead :text-is('Why') >> visible=true
+    side: top
+  alt: The Nodes view of a detection model with each Node, its state, the version it runs, the version it should run, and why they differ
+  caption: The Nodes of a model
+
+# detection-models/publish-a-model.md
+- file: frontier-model-upload.webp
+  route: /console/frontier/infrastructure/semantic-models
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: table tbody tr
+  mocks:
+  - match: '**/api/v1/nodes/models*'
+    file: .capture/frontier-models.json
+  - match: '**/api/v1/nodes/models/rollout*'
+    file: .capture/frontier-models-rollout.json
+  steps:
+  - click: main >> role=button[name='Upload a model']
+  - wait_for: role=dialog
+  - choose:
+    - role=dialog >> input[type=file] >> nth=0
+    - .capture/prompt-injection-2027.1.zip
+  - wait_for: role=dialog >> role=list[name='Checks']
+  - fill:
+    - role=dialog >> role=textbox[name=/^Version/]
+    - '2027.1'
+  - fill:
+    - role=dialog >> role=textbox[name=/^Notes/]
+    - Finds more attacks in other languages
+  callouts:
+  - target: role=dialog >> role=list[name='Checks']
     side: left
   - target: role=dialog >> role=textbox[name=/^Version/]
-    side: bottom
+    side: left
+  - target: role=dialog >> role=combobox[name=/^Channel/]
+    side: right
   - target: role=dialog >> role=textbox[name=/^Notes/]
     side: left
-  - target: role=dialog >> role=button[name='Publish bundle']
-    side: top
-  alt: The Publish a model bundle sheet with the Kind, Channel, Bundle archive, Version and Notes fields and the Publish bundle button
-  caption: Publish a model bundle
-- file: frontier-model-menu.webp
-  route: /console/frontier/infrastructure/semantic-models
-  clock: "2026-12-05T23:32:40Z"
-  wait_for: table tbody tr
-  mocks:
-  - match: '**/api/v1/nodes/models*'
-    file: .capture/frontier-models.json
-  steps:
-  - click: table tbody tr:has-text('canary')
-  - wait_for: role=menu
-  callouts:
-  - target: table tbody tr:has-text('canary')
-    side: top
-  - target: '[role=menuitem]:has-text(''Activate'')'
-    side: right
-  alt: The row menu of a model release open, offering to download the bundle and to activate the release
-  caption: A release's row menu
+  - target: role=dialog >> :text-is('Roll it out at once') >> nth=0
+    side: left
+  alt: The Upload a detection model sheet with the chosen archive, the list of checks that passed, the version, the channel, the notes and the Roll it out at once switch
+  caption: Upload a detection model
+
 # settings/README.md
 - file: frontier-settings.webp
   route: /console/frontier/settings

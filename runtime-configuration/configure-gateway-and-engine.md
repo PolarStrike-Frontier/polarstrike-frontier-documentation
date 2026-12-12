@@ -1,139 +1,146 @@
 ---
-description: "Create a Node Policy for the Frontier roles, set how the gateway, the engine, the behavioral circuit and the ingestor behave, and publish it to its Nodes."
+description: "Create a Node Policy for Frontier and set where a gateway listens, who may call it, which engine checks its traffic, and how the engine works."
 tags: [Frontier, Node Policy, Gateway, Engine]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
-# Configure the gateway and engine roles
+# Set up a gateway and its engine
 
-A Node runs the roles its Node Policy names, with the settings in that policy. This page shows the settings that belong to Frontier: how the gateway inspects and forwards traffic, when a conversation is held, where the engine runs and which detection models it uses.
+The Node Policy says how a gateway and an engine run: addresses, keys, limits, and which engine checks the traffic. It does not say what is stopped. That is set in [Security Policies](../security-policies/README.md).
 
 | You want to | Read |
 | --- | --- |
 | Start a Node Policy for Frontier | [Create the Node Policy](#create-the-node-policy) |
-| Find the Frontier settings in a policy | [Open the Frontier settings](#open-the-frontier-settings) |
-| Set how the gateway treats traffic | [Gateway Controls](#gateway-controls) |
-| Set when a conversation is held | [Behavioral Circuit](#behavioral-circuit) |
-| Set where the engine runs and what it detects with | [Engine & Models](#engine-and-models) |
-| Protect retrieved content and the links between roles | [Ingestor, Resilience and East-west TLS](#ingestor-resilience-and-east-west-tls) |
+| Find a setting | [Open the settings](#open-the-settings) |
+| Set the address and the limits of a gateway | [Listener and limits](#listener-and-limits) |
+| Say who may use a gateway | [Caller keys](#caller-keys) |
+| Choose the engine that checks the traffic | [Inspection](#inspection) |
+| Check images and audio | [Images and audio](#images-and-audio) |
+| Keep contained conversations after a restart | [Conversations](#conversations) |
+| Say what happens when a model fails | [Resilience](#resilience) |
+| Tune the engine | [Engine](#engine) |
 | Send the changes to the Nodes | [Save and publish](#save-and-publish) |
 
 ## Create the Node Policy
 
-1. Open **Infrastructure**, then **Runtime Configuration**, then **Runtime Policies**.
+1. Open **Infrastructure**, then **Runtime Configuration**, then **Node Policies**.
 2. Select **Create node policy**.
 3. Enter a name and a description, then select **Create policy**.
-4. Open the new policy to configure it.
 
-The sheet only creates the policy. Everything else is set on the policy's own page.
+The new policy opens. It runs a gateway and an engine. To run only one of them, or to add the roles of other products, choose the roles under **Information** in the platform's **Infrastructure**. See [Publish a Node Policy](/docs/platform/infrastructure/publish-a-node-policy.md).
 
-A Node Policy created here runs the Frontier roles: gateway, engine and ingestor. To combine them with the roles of other products, or to run only some of them, create the policy under the platform's **Infrastructure** instead, where its **Information** section lets you choose the roles. See [Publish a Node Policy](/docs/platform/infrastructure/publish-a-node-policy.md).
+## Open the settings
 
-## Open the Frontier settings
+<figure><picture><source srcset="../.gitbook/assets/frontier-nodepolicy-gateway-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-nodepolicy-gateway.webp" alt="A Node Policy with the Publish to nodes and Save draft buttons, the list of sections on the left, and the Gateway section"></picture><figcaption><p>The Frontier settings of a Node Policy</p></figcaption></figure>
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-nodepolicy-frontier-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-nodepolicy-frontier.webp" alt="A Node Policy page with the Publish to nodes, Discard changes and Save draft buttons, and the section list with its Core and Frontier groups"></picture><figcaption><p>A Node Policy, Frontier settings</p></figcaption></figure>
+1. The list on the left holds the sections of the policy. Select one to go there.
+2. **Save draft** keeps your changes without sending them to a Node.
+3. **Publish to nodes** sends the saved policy to every Node that uses it.
 
-1. The section list on the left has a **Core** group shared by every product, and a **Frontier** group with the sections on this page. Select a section to jump to it.
-2. **Gateway Controls** is the first Frontier section.
-3. **Save draft** keeps your changes as a draft. **Discard changes** throws them away.
-4. **Publish to nodes** sends the saved policy to its Nodes. See [Save and publish](#save-and-publish).
+A policy with a gateway has the sections **Gateway**, **Conversations** and **Resilience**. One with an engine has **Engine** and **East-west TLS**. Both have **Detection models**.
 
-Above the sections, the key figures show the policy's **Status**, **Revision**, **Assigned nodes**, **Products** and **Roles**.
+The first part of **Gateway** is **Routes**. See [Route models to their providers](route-to-models.md).
 
-The **Core** sections, such as **Updates** and **Tamper Protection**, are explained in [Publish a Node Policy](/docs/platform/infrastructure/publish-a-node-policy.md).
+## Listener and limits
 
-## Gateway Controls
-
-**Gateway Controls** has three parts: **Gateway data plane**, **Governance** and **Allowlists**.
-
-<figure><picture><source srcset="../.gitbook/assets/frontier-nodepolicy-gateway-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-nodepolicy-gateway.webp" alt="The Gateway data plane part of Gateway Controls with the listen address, body and timeout limits and the inspection switches"></picture><figcaption><p>Gateway Controls, Gateway data plane</p></figcaption></figure>
-
-1. **Gateway listen address** is where the gateway accepts application traffic. Applications send their model requests here.
-2. **Max body bytes** and the upstream timeouts limit how large a request may be and how long the gateway waits for the model.
-3. **Inspection enabled (master switch)** turns inspection on. When it is off, every request passes unchecked and nothing is enforced.
-4. **Shadow mode** works out every decision and records it, but lets all traffic through. Use it to try new policies on real traffic before they enforce.
-5. **Low-confidence review** decides what happens when the engine wants to block but is not sure. **Observe** blocks and records it, **Enforce** slows the request down and lets it through for review, **Off** blocks it like any other.
-6. **Model-unavailable posture** decides what happens when a detection model cannot run. **Fail open** carries on with the rules alone, **Degrade loud** carries on and reports the Node as degraded, **Fail closed** blocks what the model cannot check.
-
-| Gateway data plane setting | What it does |
+| Setting | What it does |
 | --- | --- |
-| **Stream pass-through** | Sends a streamed answer to the application piece by piece while it is still checked, instead of checking it whole first. If the check fails mid-stream, the rest is withheld. |
-| **Deterministic signatures** | **Enforce** lets a strong rule match block on its own. **Corroborate** only lets rule matches support what the models find. Secrets and personal data always enforce. |
-| **Multimodal inspection**, **Max parts per request (0 = default)**, **Max bytes per part (0 = default)**, **Multimodal fail-closed** | Whether images and audio in a request are inspected, how many and how large they may be, and whether a part that cannot be inspected is refused. |
-| **Visual-semantic (CLIP)**, **Groundedness (NLI)**, **Content moderation**, **PII detection (NER)**, **Refusal detection**, **Prompt-injection classifier** | Which detection models the gateway uses. Each needs the matching model under [Engine & Models](#engine-and-models). |
-| **Enforce content moderation** | Withholds answers the moderation model flags, instead of only recording them. |
-| **Enforce IoC matches** | Blocks requests that match indicators sent from Forecast, instead of only reporting them. |
-| **Model allow-list** | The model names the gateway accepts. Requests for other models are refused. |
-| **Detection threshold overrides** | Stricter or looser thresholds for each model on this policy. |
+| **Listen address** | Where the gateway takes requests. `0.0.0.0:11435` takes them on every address of the Node. |
+| **Trusted proxies** | The addresses of your own proxies. Only these may say which client, app or person a request comes from. |
+| **Largest request (bytes)** | A larger one is refused. |
+| **Delay of a slowed request (ms)** | How long a request waits when a Security Policy slows it down. |
+| **Answer length of a limited request (tokens)** | The longest answer when a Security Policy limits a request. |
+| **Wait for a connection to the model (s)**, **Wait for an answer from the model (s)** | How long the gateway waits before it tries the next route or gives up. |
+| **Requests per second from one address**, **Requests one address may send at once** | Protect the gateway itself from a flood. 0 sets no limit. Limits for an app or a person belong in a Security Policy. |
 
-| Governance setting | What it does |
-| --- | --- |
-| **Rate limit (req/s per IP, 0 = off)** and the per-tenant and per-subject rates and bursts | Cap how many requests, or how many tokens, one address, one tenant or one end user may send. A caller over its token budget is refused. |
-| **Tool allow-list**, **Tool deny-list** | Which tools the model may call. |
-| **Max tool-arg bytes (0 = default 8 KiB)**, **Max tool calls / response (0 = off)** | Limit how large and how many tool calls an answer may carry. |
-| **Governed memory-write tools**, **Strict memory-write governance** | Tool calls that write to the model's memory are checked, and a poisoned write is refused. |
-| **Trusted proxy IPs** | Proxies whose forwarded client address the gateway believes. |
-| **Gateway caller authentication**, **Global bearer keys** | Keys an application must send to use the gateway. A **Scoped key** works only for its **Allowed prefixes**. |
+## Caller keys
+
+Without a key, everyone who reaches the gateway may use it.
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-nodepolicy-keys-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-nodepolicy-keys.webp" alt="The Caller keys part of a Node Policy with a key that stands for an app and the paths it reaches"></picture><figcaption><p>Caller keys</p></figcaption></figure>
+
+1. **Keys that reach everything** stand for no app. The caller says which app it is.
+2. **Add a key for an app** adds a key of its own for one app.
+3. **Stands for** chooses the [connected app](../connected-apps/README.md). The caller cannot change it, so this is the safe way to tell apps apart.
+4. **Paths it reaches** limits the key to some paths. Leave it empty for all.
+
+Use a long random value for each key, and a different one for each app. [Send the keys](../connected-apps/send-traffic.md#send-the-keys) shows how an app sends it.
 
 {% hint style="warning" %}
-With no **Global bearer keys**, any caller that can reach the gateway address may use it. Set keys, or keep the gateway on a network only your applications can reach.
+Set keys, or keep the gateway on a network that only your applications reach.
 {% endhint %}
 
-| Allowlists setting | What it does |
+## Inspection
+
+| Setting | What it does |
 | --- | --- |
-| **DLP allowlist** | Values that look like secrets or personal data but are known to be safe, so they are not redacted. |
-| **Trusted system prompts** | System prompts that are your own, so they are not read as injected instructions. |
+| **Inspect traffic** | Off passes every request on untouched. Nothing is checked, hidden or blocked, whatever the Security Policies say. The Overview warns about it. |
+| **Which engine is asked first** | **Its own host first** is the fastest. **The pool first** keeps the work on the engines of a [pool](create-a-runtime-pool.md). **Only its own host** and **Only the pool** never ask anybody else. |
+| **Engines on other hosts** | Off keeps the traffic on the Node, unless you name one fixed engine. |
+| **Engine pool** | The pool to ask. Without one, any connected engine can help. |
+| **One fixed engine** | Sends the work to one engine, for example on a large Node. |
+| **Which engine of the pool is chosen** | **By priority**, **The least busy**, **In turn** or **The fastest**. |
+| **Which engines of the pool may answer** | **Healthy only**, or **All but degraded ones**. |
+| **Stop requests when no engine answers** | On refuses a request that nobody could check. Off lets it pass with only the rules and lists of the Security Policies. |
+| **Wait for an engine on another host (ms)**, **Engines asked for one request** | How long the gateway waits, and how many engines it tries for one request. |
 
-## Behavioral Circuit
+To see what a policy would do without stopping anything, do not turn off inspection. Set the Security Policy to **Observe**. See [Choose the traffic](../security-policies/build-a-policy.md#choose-the-traffic).
 
-The behavioral circuit follows each conversation across its turns and adds up its risk. When the risk crosses the limit, the conversation trips: the Node holds it and lists it under **Inspection**, **Quarantines**.
+## Images and audio
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-nodepolicy-circuit-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-nodepolicy-circuit.webp" alt="The Behavioral Circuit section of a Node Policy with the session store, trip action, cumulative risk threshold, maximum turns, trip time and risk decay"></picture><figcaption><p>Behavioral Circuit</p></figcaption></figure>
-
-1. **Session store** keeps conversation state on the Node (**in-memory**) or in the Control Plane (**control-plane**). Use **control-plane** when several gateways serve the same conversations.
-2. **Trip action** is what every new request of a tripped conversation receives, for example **quarantine** or **block**.
-3. **Cumulative risk threshold** is the total risk at which a conversation trips.
-4. **Max turns (0 = off)** also trips a conversation that reaches this many turns with any risk at all.
-5. **Trip TTL seconds (0 = until reset)** is how long a trip lasts. With 0 it lasts until someone releases it.
-6. **Risk decay half-life seconds (0 = off)** lets the risk of a long, quiet conversation fade over time.
-7. **A hard block trips the conversation immediately** trips it on the first request a policy blocks.
-8. **Escalation ladder** replaces the single limit with steps: each **At risk** value has its own **Action**, and the action gets stricter as the risk keeps climbing.
-
-## Engine and Models
-
-**Engine & Models** has two parts: **Engine runtime** and **Detection models**.
-
-<figure><picture><source srcset="../.gitbook/assets/frontier-nodepolicy-engine-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-nodepolicy-engine.webp" alt="The Engine and Models section of a Node Policy with the engine listen address, routing mode, engine pool and failover settings"></picture><figcaption><p>Engine & Models</p></figcaption></figure>
-
-1. **Engine listen address** is where an engine on this Node accepts inspection requests from gateways on other Nodes.
-2. **Static engine endpoint** sends inspection to one fixed engine, for example on a larger Node.
-3. **Routing mode** chooses between the engine on the gateway's own Node and an engine pool: **Local first**, **Pool first**, **Local only** or **Pool only**.
-4. **Engine pool** picks the runtime pool to use. See [Create a runtime pool](create-a-runtime-pool.md).
-5. **Pool selection**, **Health threshold**, **Pool timeout (ms)** and **Pool retries** set how an engine is picked from the pool and how long the gateway waits.
-6. **Fail closed when no engine is available** refuses traffic when no engine answers, instead of letting it through uninspected.
-
-**Inspection posture** holds the **Semantic budget (ms, 0 = off)**, the behavioral baseline that flags turns far riskier than a caller's usual traffic, adaptive learning from **Mark as attack**, and **Enforce RAG provenance attribution**.
-
-**Detection models** lists every model kind with its own switch, a **Channel** and an optional pinned version. Leave the channel on **stable** to follow the active release, or pin a version to keep one exact release. See [Detection Models](../detection-models/README.md).
-
-## Ingestor, Resilience and East-west TLS
-
-| Section | What it sets |
+| Setting | What it does |
 | --- | --- |
-| **Ingestor** | The **Ingestor listen address**, how retrieved content is routed to an ingestor pool, failover, **Fail closed when no ingestor is available**, and **Strip PII from retrieved content (compliance opt-in)**. |
-| **Resilience** | When the gateway stops calling a failing model provider: after **Failure threshold** failures it waits **Cooldown (s)**, then needs **Success threshold** successes before it trusts the provider again. |
-| **East-west TLS** | **Enable mutual TLS for engine/ingestor servers**, so gateways, engines and ingestors on different Nodes prove who they are to each other. |
+| **Inspect images and audio** | Reads the text in images, writes down speech, and looks for hidden programs and data in files. |
+| **Find instructions painted into images** | Compares each image with known attacks, for text that a reader of characters misses. |
+| **Hold back media nothing could be read from** | Treats a file the engine could not read as a risk. The model may see something in it. |
+| **Likeness to a known attack**, **Lead over harmless images** | How sure the comparison must be. Leave them empty to use the values of the model. |
+| **Files inspected in one request**, **Largest file inspected (bytes)** | 0 uses the built-in limits. |
 
-The last Frontier section holds the Security Policy Bundle this Node Policy enforces. See [Create a bundle and assign it to a Node Policy](../policy-bundles/assign-a-bundle.md).
+Each of these needs its [detection model](../detection-models/README.md) on the Node. What happens to a file that looks unsafe is decided by **Unsafe images and audio** in the Security Policy.
+
+## Conversations
+
+**Conversation state** says where the gateway keeps the risk of each conversation, and whether it is contained. **In each node** is the fastest. **In the Control Plane** shares it between gateways, so a contained conversation stays contained on every one of them and after a restart. Choose it when several gateways serve the same apps. This is the only setting that needs a restart of the Node.
+
+## Resilience
+
+When a provider keeps failing, the gateway stops asking it for a while and uses the other routes.
+
+| Setting | What it does |
+| --- | --- |
+| **Failures before a pause** | How many requests in a row must fail. |
+| **Length of the pause (s)** | How long the provider is left alone. |
+| **Good answers before it is trusted again** | How many tries must work after the pause. |
+
+## Engine
+
+These settings belong to the engine of the Node, for its own gateway and for the others that ask it.
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-nodepolicy-engine-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-nodepolicy-engine.webp" alt="The Engine section of a Node Policy with where the models run, what happens when a model cannot answer, and how sure each model must be"></picture><figcaption><p>Engine</p></figcaption></figure>
+
+1. **Where detection models run** chooses the processor or a graphics card. With **GPU required**, a Node without one refuses requests instead of checking them without its models.
+2. **When the prompt model cannot answer** goes on with the signatures alone, goes on and warns, or refuses requests.
+3. **Attack signatures** lets a strong signature decide alone, or only support what the model found. **Support the model** makes fewer mistakes with texts that talk about attacks.
+4. **Prompt injection classifier** is a second, heavier model. It is skipped for traffic that is clearly harmless.
+5. **How sure each model must be** is for models that find too much or too little. Leave the fields empty to use the values of the model.
+
+| Setting | What it does |
+| --- | --- |
+| **Time for the prompt model (ms)** | When the model needs longer on average, signatures check alone until it is fast again. 0 sets no limit. |
+| **Report unusual behavior** | Learns what is normal for each app and reports a request far beyond it, as the check **Unusual behavior**. |
+| **Learn from attacks** | Remembers an attack a signature was sure of for a while, and finds the same attack in other words. |
+| **Listen address**, **Largest request it takes (bytes)** | Where gateways on other Nodes reach the engine, and how much it takes. |
+
+**Detection models** chooses the version of each model. See [How a Node picks a version](../detection-models/README.md#how-a-node-picks-a-version). **East-west TLS** makes gateways and engines on different Nodes prove who they are to each other.
 
 ## Save and publish
 
-1. Select **Save draft**. A field with a problem is highlighted, and **Save draft** stays greyed out until it is fixed.
-2. Select **Publish to nodes**. The button reads **Publishing / observing…** while the Nodes take the new revision, then **Check status**.
-3. Use **Publication reports** to see what each Node reported, and **Revision history** to compare revisions.
+1. Select **Save draft**. A field with a problem is marked, and the button stays greyed out until it is right.
+2. Select **Publish to nodes**. The button reads **Publishing / observing…** while the Nodes take the new revision.
+3. **Publication reports** shows what each Node reported. **Revision history** compares the revisions.
 
-A Node applies the new revision on its next contact with the Control Plane. See [Publish a Node Policy](/docs/platform/infrastructure/publish-a-node-policy.md) for staged rollouts.
+Nodes apply the settings while they run. No request is refused for it, also not when the listen address, the keys or the engine change. Only **Conversation state** waits for a restart of the Node.
 
 ## Who can do what
 
@@ -146,13 +153,13 @@ A Node applies the new revision on its next contact with the Control Plane. See 
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| **Fix the highlighted fields before saving.** | A value is missing or out of range. | Correct the highlighted field. |
-| **Save or discard your changes first.** | You changed something that is not saved yet. | Select **Save draft** or **Discard changes**. |
-| **A newer revision exists. Discard changes to load it first.** | Someone saved the policy after you opened it. | Select **Discard changes**, then make your change again. |
-| **Node policy management permission is required.** | You lack `nodes:manage`. | Ask an administrator for the permission. |
+| **Fix the highlighted fields before saving.** | A value is missing or out of range. | Correct the marked field. |
+| **Save or discard your changes first.** | Something is not saved yet. | Select **Save draft** or **Discard changes**. |
+| **A newer revision exists. Discard changes to load it first.** | Somebody saved the policy after you opened it. | Select **Discard changes**, then make your change again. |
+| Apps read that a request could not be checked | No engine answers, and **Stop requests when no engine answers** is on. | Check the engines under **Fabric**, then the pool. |
 
 ## Next steps
 
-- [Create a runtime pool](create-a-runtime-pool.md)
-- [Create a bundle and assign it to a Node Policy](../policy-bundles/assign-a-bundle.md)
-- [Publish and activate a detection model](../detection-models/publish-a-model.md)
+- [Route models to their providers](route-to-models.md)
+- [Share engines in a pool](create-a-runtime-pool.md)
+- [Send an app's traffic through a gateway](../connected-apps/send-traffic.md)

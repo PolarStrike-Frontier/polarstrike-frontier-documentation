@@ -1,66 +1,66 @@
 ---
-description: "Read the Frontier Overview: what the AI firewall inspected and refused, which Security Policies decided most, how enforcement stands, how the Frontier Nodes are, and the latest Security Events."
+description: "Read the Frontier Overview: what the AI firewall decided and blocked, what waits for a person, which Security Policies decided most, and how the Nodes are."
 tags: [Frontier, Overview]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
 # Overview
 
-The **Overview** is the AI firewall at a glance: how much traffic was inspected and refused, which Security Policies decided most, whether enforcement is on everywhere, whether the Nodes are healthy, and the latest decisions. Every figure opens the records behind it.
+The **Overview** is the AI firewall at a glance: how much traffic was checked and blocked, what needs a person, which Security Policies decided most, and whether the Nodes are healthy. Every figure opens the records behind it.
 
 | You want to | Read |
 | --- | --- |
-| See what the firewall inspected and refused | [Read the figures](#read-the-figures) |
-| Check that enforcement is on | [Read the enforcement posture](#read-the-enforcement-posture) |
-| Check the Nodes and the latest decisions | [Check Nodes and recent events](#check-nodes-and-recent-events) |
+| See what the firewall decided | [Read the figures](#read-the-figures) |
+| Find what you have to do | [See what needs a person](#see-what-needs-a-person) |
+| Check the Nodes and the last decisions | [Check Nodes and the last decisions](#check-nodes-and-the-last-decisions) |
 
-Open **AI Firewall**, then **Overview**. The figures refresh by themselves every 30 seconds, and the line under the page title says when they were read.
+Open **AI Firewall**, then **Overview**. The page follows the gateways by itself. A new decision reaches the figures within seconds.
 
 ## Read the figures
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-overview-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-overview.webp" alt="The Frontier Overview with the six figures, the chart of the Security Policies that decided most, and the enforcement posture"></picture><figcaption><p>Overview</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-overview-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-overview.webp" alt="The Frontier Overview with the six figures, the chart of the Security Policies that decided most, and the list of what needs a person"></picture><figcaption><p>Overview</p></figcaption></figure>
 
-1. The row of figures counts what the firewall did. Select a figure to open the records behind it. See the table below.
-2. **Policies that decided most (count)** ranks the Security Policies by the decisions they made in the last 24 hours. Select the chart to open **Security Policies**.
-3. **Enforcement posture** says what is enforced right now. See [Read the enforcement posture](#read-the-enforcement-posture).
-4. **Firewall controls** says whether every firewall control enforces, or names the ones that do not.
+1. The row of figures counts what the firewall did. Select a figure to open what is behind it. See the table below.
+2. **Policies that decided most (count)** ranks the Security Policies by their decisions in the last 24 hours. Select a bar to open the policy.
+3. **Needs a person** lists only what somebody has to do. See [See what needs a person](#see-what-needs-a-person).
 
 | Figure | Counts | Opens |
 | --- | --- | --- |
-| **Security Events** | Requests and replies the gateways inspected. | **Inspection** |
-| **Blocked** | Requests a Security Policy refused, with the count of the last 24 hours below. | **Inspection** |
-| **High risk** | Requests the engine scored high, with the count of the last 24 hours below. | **Inspection** |
-| **Waiting for a person** | Requests a gateway holds until someone approves or denies them. | **Approvals** |
-| **Nodes** | Frontier Nodes that are online and inspecting. | **Runtime Configuration** |
-| **Security Policies** | Security Policies in the realm, with how many are active below. | **Security Policies** |
+| **Decisions** | What gateways decided on questions, answers and tools. | **Inspection** |
+| **Blocked** | Requests and answers a Security Policy stopped in the last 24 hours, and in all. | **Inspection** |
+| **High risk** | What the engine rated as high risk in the last 24 hours, and in all. | **Inspection** |
+| **Waiting for a person** | Requests a gateway holds until somebody approves or denies them. | **Approvals** |
+| **Contained** | Conversations a Security Policy stopped. Shown with `quarantines:read`. | **Inspection**, **Contained** |
+| **Nodes** | Gateways and engines that are online. | **Runtime Configuration** |
 
-## Read the enforcement posture
+## See what needs a person
 
-**Enforcement posture** has up to three rows:
+**Needs a person** says **Nothing needs you** when there is nothing to do. Otherwise it lists:
 
-| Row | Shows |
+| Row | What to do |
 | --- | --- |
-| **Active Security Policies** | How many Security Policies gateways enforce. |
-| **Firewall controls** | **Enforcing** when every control enforces. Otherwise a red badge counts the controls that do not, and the row names them. |
-| **Node posture** | How many Nodes are in each enforcement posture, for example enforcing or only recording. Select it to open the Nodes. |
+| Requests wait for a person | Decide them before their time is over. See [Approve or deny a request](../approvals/decide-an-approval.md). |
+| Conversations are contained | Release the ones that were a mistake. See [Contain a conversation](../inspection/contain-a-conversation.md). |
+| A gateway looks at nothing | Its Node Policy turned inspection off. Turn on **Inspect traffic**. See [Inspection](../runtime-configuration/configure-gateway-and-engine.md#inspection). |
+| A Node runs without a detection model | Attacks it has not seen before can pass. See [Detection Models](../detection-models/README.md). |
+| A policy only observes | It records what it would do and stops nothing. Set it to **Enforce** when you trust it. See [Choose the traffic](../security-policies/build-a-policy.md#choose-the-traffic). |
+| A policy has changes to publish | Nodes still use the published version. See [Publish a policy](../security-policies/publish-a-policy.md). |
 
-A control that does not enforce only records what it would have done. Check the gateway settings of its Node Policy. See [Configure the gateway and engine roles](../runtime-configuration/configure-gateway-and-engine.md#gateway-controls).
+## Check Nodes and the last decisions
 
-## Check Nodes and recent events
+<figure><picture><source srcset="../.gitbook/assets/frontier-overview-low-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-overview-low.webp" alt="The lower part of the Frontier Overview with the chart of Node health by role and the list of the last decisions"></picture><figcaption><p>Node health and the last decisions</p></figcaption></figure>
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-overview-low-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-overview-low.webp" alt="The lower part of the Frontier Overview with the chart of Node health by role and the list of recent Security Events with their decision and severity"></picture><figcaption><p>Node health and recent Security Events</p></figcaption></figure>
-
-1. **Node health by role (count)** counts the Nodes of each Frontier role by health: **Online**, **Degraded**, **Offline** and **Unknown**. Select the chart to open **Runtime Configuration**.
-2. **Recent Security Events** lists the latest decisions on inspected AI traffic.
-3. Each event shows what happened, when, the decision and its severity.
-4. **Inspection** opens the conversations behind the events. See [Inspection](../inspection/README.md).
+1. **Node health by role (count)** counts the gateways and engines that are **Online**, **Degraded**, **Offline** or **Unknown**. Select it to open **Runtime Configuration**.
+2. **Last decisions** lists what the gateways did most recently, with the app, the decision and the severity.
+3. **Inspection** opens the conversations behind the decisions. See [Inspection](../inspection/README.md).
 
 ## Who can do what
 
 | Action | Permission |
 | --- | --- |
 | Open the **Overview** | `alerts:read` |
+| See the contained conversations | `quarantines:read` |
 | See Node health | `nodes:read` |
 
 ## If something goes wrong
@@ -68,9 +68,9 @@ A control that does not enforce only records what it would have done. Check the 
 | You see | Why | What to do |
 | --- | --- | --- |
 | **Frontier analytics needs an Indexer.** | No Indexer is enrolled, so there is nowhere to read decisions from. Node health still shows. | Select **Add Indexer**. See [Enroll an Indexer](/docs/platform/infrastructure/enroll-an-indexer.md). |
-| **The Indexer estate cannot be reached.** | The Indexers do not answer. Node health stays current. | Select **Review Indexers**, then **Retry** once they answer. |
-| **No policy decided anything in 24 hours** | No gateway inspected traffic in the last day. | Check that a Node runs the gateway role and that applications send traffic to it. See [Quickstart](../quickstart.md). |
-| **No Node is reporting** | No Node runs a Frontier role yet. | See [Before you begin](../before-you-begin.md#a-node-with-the-frontier-roles). |
+| **The Indexer estate cannot be reached.** | The Indexers do not answer. Gateways go on deciding, and Node health stays current. | Select **Review Indexers**. |
+| **No policy decided anything in 24 hours** | No gateway checked traffic in the last day. | Check that an app sends its traffic to a gateway. See [Send an app's traffic through a gateway](../connected-apps/send-traffic.md). |
+| **No Node is reporting** | No Node runs a gateway or an engine yet. | See [Before you begin](../before-you-begin.md#a-node-with-the-frontier-roles). |
 
 ## Next steps
 

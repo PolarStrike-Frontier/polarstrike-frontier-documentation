@@ -1,64 +1,47 @@
 ---
-description: "Open a request a gateway holds, read why it was held, check the conversation, and approve or deny it before its time runs out."
+description: "Open a request a gateway holds, read why it is held, look at the conversation, and approve or deny it before its time runs out."
 tags: [Frontier, Approvals]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
-# Decide an approval request
+# Approve or deny a request
 
-A held request waits only as long as its gateway allows. Read it, check the conversation it belongs to if you need more context, then approve it to let it through or deny it to refuse it.
+The caller waits as long as you do, so a held request shows everything you need on one sheet.
 
 | You want to | Read |
 | --- | --- |
-| Read why the request was held | [Read the request](#read-the-request) |
-| Let the request through | [Approve it](#approve-it) |
-| Refuse the request | [Deny it](#deny-it) |
-| Check what happened after a decision | [Check the result](#check-the-result) |
+| Read why a request is held | [Read the request](#read-the-request) |
+| Let it pass or refuse it | [Decide](#decide) |
+| Check that the decision arrived | [Check the result](#check-the-result) |
 
 ## Read the request
 
-Open **AI Firewall**, then **Approvals**, and select a row on **Waiting**.
+Open **AI Firewall**, then **Approvals**, and select a row under **Waiting**.
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-approval-sheet-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-approval-sheet.webp" alt="A held gateway request open in a sheet with its state, the time left, the Approve button, the more actions menu, the risk, the policy, the model, the reasons and the link to the conversation"></picture><figcaption><p>A held request</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-approval-sheet-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-approval-sheet.webp" alt="A held question to the model with its state, the time left, the Deny and Approve buttons, why it is held and where it comes from"></picture><figcaption><p>A held question</p></figcaption></figure>
 
-1. **State** and **Time left** repeat what the list shows. The countdown keeps running while the sheet is open.
-2. **Approve** lets the request through. See [Approve it](#approve-it).
-3. The more actions menu holds **Deny**. See [Deny it](#deny-it).
-4. **Risk** is the engine's score for the request, out of 100.
-5. The rows below come from the gateway: the **Policy** that answered **Challenge**, what the engine decided, the **Reasons** it found and the **Model** the application asked for.
-6. **Open the conversation** opens the conversation the request belongs to, so you can read the turns that led to it. See [Inspect a live conversation](../inspection/inspect-a-conversation.md).
+1. **Time left** counts down while the sheet is open.
+2. **Deny** and **Approve** decide. See [Decide](#decide).
+3. **Why it is held** names the Security Policy, what the engine found and the risk. Select the policy to open it.
+4. **Where it comes from** names the app, the caller, the model, the tools and the gateway.
+5. The menu holds **Open the conversation**, with every turn that led to this one, and **See the decisions in it**, which opens them in Discover.
 
-## Approve it
+## Decide
 
-1. Select **Approve**.
-2. Read the confirmation: the request proceeds only if its Node receives your decision before the deadline.
-3. Select **Approve** in the confirmation.
+1. Select **Approve** or **Deny**.
+2. Read what happens next, and confirm.
 
-The gateway forwards the original request to the model. The decision is recorded with your name.
+| Held | **Approve** | **Deny** |
+| --- | --- | --- |
+| A question to the model | The model gets the question, and the caller its answer. The answer is checked like any other. | The model never sees the question. The caller reads the policy's reply. |
+| An answer of the model | The caller gets the answer. | The caller reads the policy's reply in its place. |
 
-## Deny it
-
-1. Open the more actions menu and select **Deny**.
-2. Select **Deny** in the confirmation.
-
-The gateway refuses the request with the challenge reply. The decision is recorded with your name.
-
-When the deadline has passed, both actions are greyed out and say **The decision deadline has passed.** The gateway has already refused the request.
+Your name is recorded with the decision. A decision counts for this one request only. To let the same thing pass next time, change the policy. See [Build a policy](../security-policies/build-a-policy.md).
 
 ## Check the result
 
-Open **Decided** and select the request. Its sheet adds a **Decision** section:
-
-| Row | Shows |
-| --- | --- |
-| **Decision** | **approved**, **denied** or **expired**. |
-| **Decided by** | The person who decided. |
-| **Decided** | When. |
-| **Reason** | The reason given, or **None given**. |
-| **Delivery** | Whether the gateway received the decision. See [Read past decisions](README.md#read-past-decisions). |
-
-**Open session** opens the conversation of a decided request.
+Open **Decided** and select the request. **What happened then** says whether the gateway got your decision in time. See [Read past decisions](README.md#read-past-decisions).
 
 ## Who can do what
 
@@ -72,14 +55,13 @@ Open **Decided** and select the request. Its sheet adds a **Decision** section:
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| **The decision deadline has passed.** | The time ran out. The gateway refused the request. | Nothing to do. The application can send the request again. |
-| **You do not have permission to decide this request.** | You lack `approvals:approve` or `approvals:deny`. | Ask an administrator for the permission. |
-| **A decision is being submitted.** | Your decision, or a colleague's, is on its way. | Wait a moment. The request moves to **Decided**. |
-| The request moved to **Decided** before you chose | Someone else decided first, or the time ran out. | Open it on **Decided** to read the result. |
-| **Delivery deadline passed without confirmed receipt.** | The gateway Node did not confirm the decision in time. | Treat the request as refused. Check the Node under **Infrastructure**, **Nodes**. |
+| **Nobody decided in time** | The time ran out, and the gateway refused the request. | Nothing to do. The app can send it again. |
+| The request moved to **Decided** before you chose | Somebody else decided first. | Open it there to read the decision. |
+| **Nobody knows yet whether your decision was recorded** | The connection was lost while it was sent. | Select **Look again**. |
+| **It came too late** | The app had given up before your decision arrived. | Give the policy a longer **Refused after**, and the app a longer time to wait. |
 
 ## Next steps
 
 - [Approvals](README.md)
-- [Inspect a live conversation](../inspection/inspect-a-conversation.md)
-- [Enforcement actions](../reference/enforcement-actions.md)
+- [Read a conversation live](../inspection/inspect-a-conversation.md)
+- [Actions, checks and conditions](../reference/enforcement-actions.md)
