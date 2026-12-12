@@ -1,6 +1,7 @@
 # How this space is presented on the documentation home. Staff reads it on every import.
 description: "Put a gateway Node in front of a model or assistant, write the policies that redact or block what it returns, and limit the tools it is allowed to call."
 tagline: "Inspection and policy for AI traffic"
-group: "Technologies"
+group: "Cybersecurity"
 order: 4
-accent: ai-firewall
+platform: "PolarStrike Security Platform"
+layer: "technology"
