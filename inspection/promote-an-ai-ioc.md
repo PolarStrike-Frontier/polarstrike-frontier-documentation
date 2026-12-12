@@ -19,12 +19,12 @@ When a gateway catches an attack, it records an AI indicator: what was seen, how
 
 Open **AI Firewall**, then **Inspection**, then **AI indicators**.
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-indicators-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-indicators.webp" alt="The AI indicators view of Inspection with the search box and the indicators with their severity, what was seen, what was found, the risk, the gateway and the time"></picture><figcaption><p>Inspection, AI indicators</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-indicators-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-indicators.webp" alt="The AI indicators view of Inspection with the search box and the indicators with their severity, what was found, the decision, the risk, the model, the gateway and the time"></picture><figcaption><p>Inspection, AI indicators</p></figcaption></figure>
 
 1. **AI indicators** holds what your gateways recorded in the last 24 hours.
 2. **Search indicators** finds one by its words.
-3. **What was seen** says what happened. The text itself is not stored, only its fingerprint.
-4. **Found** names the checks that had something to say.
+3. **Found** names the checks that had something to say. The text itself is not stored, only its fingerprint.
+4. **Decision** is what was done with the request.
 5. **Risk** is the risk of the request, from 0 to 100.
 6. Select a row to open its menu.
 

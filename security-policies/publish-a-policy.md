@@ -20,13 +20,13 @@ What you change is a draft. Gateways keep the published version until you publis
 
 Open the policy and select **Publish**.
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-policy-publish-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-policy-publish.webp" alt="The publish sheet with the changes since the published version, grouped by block, and the note"></picture><figcaption><p>Publish a policy</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-policy-publish-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-policy-publish.webp" alt="The publish sheet with the changes since the published version, grouped by part, and the note"></picture><figcaption><p>Publish a policy</p></figcaption></figure>
 
-1. The sheet lists every change since the published version, in words and grouped by block. Read it before you go on.
+1. The sheet lists every change since the published version, in words and grouped by part of the policy. Read it before you go on.
 2. **Note** is for what changed and why. It is shown in the list of versions.
 3. **Publish** puts the draft in force.
 
-Every connected gateway uses the new version within a second or two. Requests already on their way finish under the version before. A gateway that cannot reach the Control Plane keeps the last version it received, also after a restart, and takes the new one when it is back.
+Every connected gateway the policy [runs on](choose-where-a-policy-runs.md) uses the new version within a second or two. Requests already on their way finish under the version before. A gateway that cannot reach the Control Plane keeps the last version it received, also after a restart, and takes the new one when it is back.
 
 **Publish** is greyed out while the draft has a mistake, and its tooltip says how many there are. Warnings do not stop you. The sheet lists them.
 
@@ -66,9 +66,10 @@ Every change is recorded with the name of the person who made it.
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| **Fix 2 problems first.** on **Publish** | The draft has mistakes. | Open the marked blocks, or the **Code** view, and correct them. |
+| **Fix 2 problems first.** on **Publish** | The draft has mistakes. | Select the problem in the panel on the right, or open **Code**, and correct it. |
 | **There is nothing new to publish.** | The draft is the same as the published version. | Nothing to do. |
 | **Save the draft first.** | The last change is not saved, for example because the connection was lost. | Select **Retry** in the message above the policy. |
+| A gateway does not decide by the policy at all | The policy does not run on its Node Policy, or an earlier policy decides. | Open **Runs on**. See [Choose where a policy runs](choose-where-a-policy-runs.md). |
 | A gateway still decides by the old version | It cannot reach the Control Plane. | Check the Node under [Runtime Configuration](../runtime-configuration/README.md). It takes the new version when it is back. |
 
 ## Next steps

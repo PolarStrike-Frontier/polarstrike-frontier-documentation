@@ -33,7 +33,7 @@ A Node with Frontier has one or both of these roles:
 | Gateway | Stands between the application and the model. Every request and answer passes through it, and it carries out the decision. |
 | Engine | Reads what passes and says what it found and how sure it is. A gateway asks the engine on its own Node, or one on another Node. |
 
-When a request arrives, the gateway looks for the Security Policies that apply to it, by app, model, caller, network and gateway. The engine checks the question, and the policies turn what it found into one action. When several policies apply, the strictest one wins. If the request may pass, the gateway sends it to the model, checks the answer the same way, and only then gives it to the application.
+You choose which Security Policies run on the gateways of a [Node Policy](security-policies/choose-where-a-policy-runs.md). When a request arrives, the gateway reads them in order, and the first one that applies to it, by app, model, caller and network, decides. The engine checks the question, and the policy turns what it found into one action. When several of its checks ask for something, the strictest one wins. If the request may pass, the gateway sends it to the model, checks the answer the same way, and only then gives it to the application.
 
 Frontier also follows the whole conversation. Each decision adds to its risk, and a policy can slow down, limit or stop a conversation that keeps trying. See [Contain conversations](security-policies/build-a-policy.md#contain-conversations).
 

@@ -9,8 +9,38 @@
   clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr
   mocks:
+  - match: '**/api/v1/users*'
+    file: .capture/frontier-users.json
+  - match: '**/api/v1/security-policies/p*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/inspection/conversations/live*'
     file: .capture/frontier-conversations.sse
+  - match: '**/api/v1/inspection/conversations*'
+    file: .capture/frontier-conversations.json
+  - match: '**/api/v1/inspection/live*'
+    file: .capture/frontier-conversation.sse
+  - match: '**/api/v1/quarantines*'
+    file: .capture/frontier-contained.json
+  - match: '**/api/v1/inspection/sessions*'
+    file: .capture/frontier-kept.json
+  - match: '**/api/v1/inspection/iocs*'
+    file: .capture/frontier-indicators.json
+  - match: '**/api/v1/forecast/**'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
@@ -28,7 +58,7 @@
     side: top
   - target: thead :text-is('State') >> visible=true
     side: top
-  - target: thead :text-is('Risk') >> visible=true
+  - target: thead :text-is('Highest risk') >> visible=true
     side: top
   - target: thead :text-is('Found lately') >> visible=true
     side: top
@@ -41,12 +71,44 @@
   clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr >> visible=true
   mocks:
+  - match: '**/api/v1/users*'
+    file: .capture/frontier-users.json
+  - match: '**/api/v1/security-policies/p*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/inspection/conversations/live*'
+    file: .capture/frontier-conversations.sse
+  - match: '**/api/v1/inspection/conversations*'
+    file: .capture/frontier-conversations.json
+  - match: '**/api/v1/inspection/live*'
+    file: .capture/frontier-conversation.sse
   - match: '**/api/v1/quarantines*'
     file: .capture/frontier-contained.json
+  - match: '**/api/v1/inspection/sessions*'
+    file: .capture/frontier-kept.json
+  - match: '**/api/v1/inspection/iocs*'
+    file: .capture/frontier-indicators.json
+  - match: '**/api/v1/forecast/**'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
     file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
   callouts:
   - target: thead :text-is('Why') >> visible=true
     side: top
@@ -54,9 +116,9 @@
     side: top
   - target: thead :text-is('Every request') >> visible=true
     side: top
-  - target: thead :text-is('Risk') >> visible=true
+  - target: thead :text-is('Highest risk') >> visible=true
     side: top
-  - target: thead :text-is('Until') >> visible=true
+  - target: thead :text-is('Contained') >> visible=true
     side: top
   - target: table tbody tr >> visible=true >> nth=-1
     side: bottom
@@ -69,8 +131,42 @@
   clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr >> visible=true
   mocks:
+  - match: '**/api/v1/users*'
+    file: .capture/frontier-users.json
+  - match: '**/api/v1/security-policies/p*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/inspection/conversations/live*'
+    file: .capture/frontier-conversations.sse
+  - match: '**/api/v1/inspection/conversations*'
+    file: .capture/frontier-conversations.json
+  - match: '**/api/v1/inspection/live*'
+    file: .capture/frontier-conversation.sse
+  - match: '**/api/v1/quarantines*'
+    file: .capture/frontier-contained.json
   - match: '**/api/v1/inspection/sessions*'
     file: .capture/frontier-kept.json
+  - match: '**/api/v1/inspection/iocs*'
+    file: .capture/frontier-indicators.json
+  - match: '**/api/v1/forecast/**'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   callouts:
@@ -89,10 +185,42 @@
   clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr >> visible=true
   mocks:
+  - match: '**/api/v1/users*'
+    file: .capture/frontier-users.json
+  - match: '**/api/v1/security-policies/p*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/inspection/conversations/live*'
+    file: .capture/frontier-conversations.sse
+  - match: '**/api/v1/inspection/conversations*'
+    file: .capture/frontier-conversations.json
+  - match: '**/api/v1/inspection/live*'
+    file: .capture/frontier-conversation.sse
+  - match: '**/api/v1/quarantines*'
+    file: .capture/frontier-contained.json
+  - match: '**/api/v1/inspection/sessions*'
+    file: .capture/frontier-kept.json
   - match: '**/api/v1/inspection/iocs*'
     file: .capture/frontier-indicators.json
+  - match: '**/api/v1/forecast/**'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   callouts:
@@ -100,15 +228,15 @@
     side: bottom
   - target: '[placeholder=''Search indicators''] >> visible=true'
     side: top
-  - target: thead :text-is('What was seen') >> visible=true
-    side: top
   - target: thead :text-is('Found') >> visible=true
+    side: top
+  - target: thead :text-is('Decision') >> visible=true
     side: top
   - target: thead :text-is('Risk') >> visible=true
     side: top
   - target: table tbody tr >> visible=true >> nth=-1
     side: bottom
-  alt: The AI indicators view of Inspection with the search box and the indicators with their severity, what was seen, what was found, the risk, the gateway and the time
+  alt: The AI indicators view of Inspection with the search box and the indicators with their severity, what was found, the decision, the risk, the model, the gateway and the time
   caption: Inspection, AI indicators
 
 # inspection/inspect-a-conversation.md
@@ -117,10 +245,38 @@
   clock: '2026-12-05T23:32:40Z'
   wait_for: main :text-is('Question')
   mocks:
+  - match: '**/api/v1/users*'
+    file: .capture/frontier-users.json
+  - match: '**/api/v1/security-policies/p*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/inspection/conversations/live*'
+    file: .capture/frontier-conversations.sse
+  - match: '**/api/v1/inspection/conversations*'
+    file: .capture/frontier-conversations.json
   - match: '**/api/v1/inspection/live*'
     file: .capture/frontier-conversation.sse
+  - match: '**/api/v1/quarantines*'
+    file: .capture/frontier-contained.json
   - match: '**/api/v1/inspection/sessions*'
     file: .capture/frontier-kept.json
+  - match: '**/api/v1/inspection/iocs*'
+    file: .capture/frontier-indicators.json
+  - match: '**/api/v1/forecast/**'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
@@ -128,25 +284,57 @@
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   callouts:
-  - target: main dl >> nth=0
-    side: top
+  - target: main :text-is('Watched') >> nth=0
+    side: right
   - target: main >> role=button[name='Contain']
     side: bottom
-  - target: main :text-is('Risk of each exchange') >> visible=true >> nth=0
-    side: left
   - target: '[placeholder=''Search this conversation''] >> visible=true'
     side: top
-  alt: A watched conversation with its state, the Contain button, the risk of each exchange over time, and the search above the exchanges
+  - target: main >> role=button[name='Hold still']
+    side: top
+  - target: aside[aria-label='About this conversation'] >> :text-is('Risk') >> nth=0
+    side: left
+  - target: aside[aria-label='About this conversation'] >> :text-is('Who') >> nth=0
+    side: left
+  alt: A watched conversation with its state and the Contain button, the exchanges with the decision beside each, and the panel with its risk, who takes part, when, what was decided and what was found
   caption: A conversation, watched live
 - file: frontier-conversation-exchange.webp
   route: /console/frontier/security/inspection/session?node_id=7a1e0c52-3b4d-4f6a-9c21-5d8e2f1a0b01&session_key=s-7f1c
   clock: '2026-12-05T23:32:40Z'
   wait_for: main :text-is('Question')
   mocks:
+  - match: '**/api/v1/users*'
+    file: .capture/frontier-users.json
+  - match: '**/api/v1/security-policies/p*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/inspection/conversations/live*'
+    file: .capture/frontier-conversations.sse
+  - match: '**/api/v1/inspection/conversations*'
+    file: .capture/frontier-conversations.json
   - match: '**/api/v1/inspection/live*'
     file: .capture/frontier-conversation.sse
+  - match: '**/api/v1/quarantines*'
+    file: .capture/frontier-contained.json
   - match: '**/api/v1/inspection/sessions*'
     file: .capture/frontier-kept.json
+  - match: '**/api/v1/inspection/iocs*'
+    file: .capture/frontier-indicators.json
+  - match: '**/api/v1/forecast/**'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
@@ -154,27 +342,59 @@
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   steps:
-  - scroll: main :text-is('Answer') >> nth=0
+  - scroll: main article:has(:text-is('Tool call')) >> nth=-1
   callouts:
-  - target: main :text-is('Question') >> visible=true >> nth=1
+  - target: main article:has(:text-is('Tool call')) >> nth=-1 >> time
+    side: top
+  - target: main article:has(:text-is('Tool call')) >> nth=-1 >> :text-is('Hide values')
+    side: top
+  - target: main article:has(:text-is('Tool call')) >> nth=-1 >> :text-is('Question')
     side: left
-  - target: main :text-is('Gateway') >> visible=true >> nth=-1
+  - target: main article:has(:text-is('Tool call')) >> nth=-1 >> :text-is('Tool call')
     side: left
-  - target: main :text-is('Tool call') >> visible=true >> nth=-1
+  - target: main article:has(:text-is('Tool call')) >> nth=-1 >> :text-is('Answer')
     side: left
-  - target: main :text-is('Answer') >> visible=true >> nth=1
-    side: left
-  alt: One exchange of a conversation with the question, the decision of the gateway, a tool call and the answer
+  - target: main article:has(:text-is('Tool call')) >> nth=-1 >> :text-is('Decision')
+    side: right
+  alt: One exchange of a conversation with its number, time and model, the decision and its risk, the question, a tool call and the answer, and the reasons beside them
   caption: One exchange
 - file: frontier-conversation-teach.webp
   route: /console/frontier/security/inspection/session?node_id=7a1e0c52-3b4d-4f6a-9c21-5d8e2f1a0b01&session_key=s-7f1c
   clock: '2026-12-05T23:32:40Z'
   wait_for: main :text-is('Question')
   mocks:
+  - match: '**/api/v1/users*'
+    file: .capture/frontier-users.json
+  - match: '**/api/v1/security-policies/p*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/inspection/conversations/live*'
+    file: .capture/frontier-conversations.sse
+  - match: '**/api/v1/inspection/conversations*'
+    file: .capture/frontier-conversations.json
   - match: '**/api/v1/inspection/live*'
     file: .capture/frontier-conversation.sse
+  - match: '**/api/v1/quarantines*'
+    file: .capture/frontier-contained.json
   - match: '**/api/v1/inspection/sessions*'
     file: .capture/frontier-kept.json
+  - match: '**/api/v1/inspection/iocs*'
+    file: .capture/frontier-indicators.json
+  - match: '**/api/v1/forecast/**'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
@@ -199,15 +419,49 @@
   clock: '2026-12-05T23:32:40Z'
   wait_for: main :text-is('Question')
   mocks:
+  - match: '**/api/v1/users*'
+    file: .capture/frontier-users.json
+  - match: '**/api/v1/security-policies/p*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/inspection/conversations/live*'
+    file: .capture/frontier-conversations.sse
+  - match: '**/api/v1/inspection/conversations*'
+    file: .capture/frontier-conversations.json
+  - match: '**/api/v1/inspection/live*'
+    file: .capture/frontier-conversation.sse
+  - match: '**/api/v1/quarantines*'
+    file: .capture/frontier-contained.json
   - match: '**/api/v1/inspection/sessions*'
     file: .capture/frontier-kept.json
+  - match: '**/api/v1/inspection/iocs*'
+    file: .capture/frontier-indicators.json
+  - match: '**/api/v1/forecast/**'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   - match: '**/api/v1/inspection/sessions/0193a1c2-7c1e-7d5e-9f00-00000000f000*'
     file: .capture/frontier-kept-one.json
   - match: '**/api/v1/inspection/sessions/0193a1c2-7c1e-7d5e-9f00-00000000f000/turns*'
+    file: .capture/frontier-kept-turns-end.json
+  - match: '**/api/v1/inspection/sessions/0193a1c2-7c1e-7d5e-9f00-00000000f000/turns*after_seq=0*'
     file: .capture/frontier-kept-turns.json
   steps:
   - click: main >> role=button[name='Replay']

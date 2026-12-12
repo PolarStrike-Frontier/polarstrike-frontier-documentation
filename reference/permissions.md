@@ -51,11 +51,11 @@ Permission names on this page are spelled as on **Identity & Access**, **Permiss
 | Publish an AI indicator | `forecast:manage` (a Forecast permission) |
 | Mark a question as an attack | `policies:create`, `policies:update` and `policies:activate`, because it adds to the **Detection Library** |
 | Mark a question as safe | `policies:update`, because it changes the draft of a policy |
-| See Security Policies, their versions, the **Detection Library** and **Data Types** | `policies:read` |
+| See Security Policies, their versions, where they run and what they decided, the **Detection Library** and **Data Types** | `policies:read` |
 | Create or copy a policy, create an attack pattern or a threat list | `policies:create` |
 | Change a draft, the name or the order of policies, bring back an old version, create and change data types | `policies:update` |
-| Publish a policy, turn a policy, a pattern or a list on or off, change a pattern or a list that is on | `policies:activate` |
-| Use **Try it** in a policy, try a text on a data type | `policies:test` |
+| Publish a policy, choose the Node Policies it runs on, turn a policy, a pattern or a list on or off, change a pattern or a list that is on | `policies:activate` |
+| Use **Try it** in a policy, find the policy that decides a request, try a text on a data type | `policies:test` |
 | Delete a policy, a pattern, a list or a data type | `policies:manage` |
 | See **Approvals** | `approvals:read` |
 | Approve a request | `approvals:approve` |

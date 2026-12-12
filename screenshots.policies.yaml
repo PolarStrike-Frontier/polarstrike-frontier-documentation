@@ -7,31 +7,195 @@
 - file: frontier-policies.webp
   route: /console/frontier/security/policies
   clock: '2026-12-05T23:32:40Z'
-  wait_for: :text-is('Default policy')
+  wait_for: table tbody tr
   mocks:
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/security-policies/p1*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   callouts:
   - target: '[placeholder=''Search policies''] >> visible=true'
     side: top
+  - target: main >> role=button[name='Which policy decides?']
+    side: top
+  - target: main >> role=button[name='Change order']
+    side: top
   - target: main >> role=button[name='New policy']
     side: top
-  - target: main li:has-text('Customer support') >> svg.lucide-grip-vertical >> nth=0
-    side: left
-  - target: main li:has-text('Employee help') >> nth=0
-    side: bottom
-  - target: main li:has-text('Customer support') >> :text-is('Draft')
+  - target: thead :text-is('Order') >> visible=true
     side: top
-  - target: main li:has-text('Partner API') >> role=button[name=/^Commands/]
-    side: right
-  - target: main li:has-text('Default policy') >> nth=0
-    side: bottom
-  alt: The Security Policies list in order, each with its name, the traffic it applies to, whether it enforces, and its version, and the default policy last
+  - target: thead :text-is('Runs on') >> visible=true
+    side: top
+  - target: thead :text-is('State') >> visible=true
+    side: top
+  - target: thead :text-is('Last 24 h') >> visible=true
+    side: top
+  alt: The Security Policies list in order, each with what it decides for, where it runs, its state, how often it decided and stopped something, and its version
   caption: Security Policies
+- file: frontier-policies-decides.webp
+  route: /console/frontier/security/policies
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: table tbody tr
+  mocks:
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/security-policies/p1*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
+  steps:
+  - click: main >> role=button[name='Which policy decides?']
+  - wait_for: role=dialog
+  - wait_ms: 900
+  callouts:
+  - target: role=dialog >> role=combobox[name=/^Arrives at/]
+    side: left
+  - target: role=dialog >> :text-is('Decides') >> nth=0
+    side: right
+  - target: role=dialog >> role=list[name='Policies, in order']
+    side: right
+  alt: The sheet that finds the deciding policy, with the fields that describe a request and every policy in order with the reason why it decides or does not
+  caption: Which policy decides?
+- file: frontier-policies-order.webp
+  route: /console/frontier/security/policies
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: table tbody tr
+  mocks:
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/security-policies/p1*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
+  steps:
+  - click: main >> role=button[name='Change order']
+  - wait_for: role=dialog
+  callouts:
+  - target: role=dialog >> svg.lucide-grip-vertical >> nth=0
+    side: left
+  - target: role=dialog >> role=button[name=/up$/] >> nth=1
+    side: top
+  - target: role=dialog >> :text-is('Default policy') >> nth=0
+    side: left
+  - target: role=dialog >> role=button[name='Save order']
+    side: top
+  alt: The Order of the policies sheet with a handle, the place and the arrows of each policy, and the default policy last
+  caption: Order of the policies
 
 # security-policies/build-a-policy.md
+- file: frontier-policy-new.webp
+  route: /console/frontier/security/policies
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: table tbody tr
+  mocks:
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/security-policies/p1*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
+  steps:
+  - click: main >> role=button[name='New policy']
+  - wait_for: role=dialog
+  callouts:
+  - target: role=dialog >> role=radio[name=/^Recommended/]
+    side: left
+  - target: role=dialog >> role=radio[name=/^Strict/]
+    side: left
+  - target: role=dialog >> role=radio[name=/^A copy of/]
+    side: left
+  alt: The New security policy sheet with the name, the ready policies to start from, the apps, and where the policy runs
+  caption: New security policy
 - file: frontier-policy-builder.webp
   route: /console/frontier/security/policies/p1
   clock: '2026-12-05T23:32:40Z'
@@ -39,8 +203,26 @@
   mocks:
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   - match: '**/api/v1/security-policies/p1*'
     file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
@@ -58,9 +240,9 @@
     side: bottom
   - target: '[data-part=''applies_to''] >> nth=0'
     side: left
-  - target: main >> role=button[name=/^Long conversations/] >> nth=0
-    side: left
-  alt: The builder of a Security Policy with the bar that holds the views, the save state and the Try it button, and the first blocks of the pipeline
+  - target: '[data-part=''request.rules''] >> nth=0'
+    side: right
+  alt: The builder of a Security Policy with the bar that holds the views, the save state and the Try it button, the first stages of the pipeline, and the side panel with the last 24 hours and the ready rules
   caption: A Security Policy in the builder
 - file: frontier-policy-rule.webp
   route: /console/frontier/security/policies/p1
@@ -69,8 +251,26 @@
   mocks:
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   - match: '**/api/v1/security-policies/p1*'
     file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
@@ -78,21 +278,19 @@
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   steps:
-  - click: '[data-part=''request.rules''] >> nth=0'
-  - wait_ms: 600
-  - click: main >> role=button[name=/Long conversations/] >> nth=0
+  - click: main >> role=button[name=/^Long conversations/] >> nth=0
   - wait_ms: 500
-  - scroll: main :text-is('Then')
+  - scroll: main aside[data-slot=policy-panel] >> :text-is('Keep checking')
   callouts:
-  - target: main p:has-text('When turn is at least 20') >> visible=true >> nth=-1
+  - target: main aside[data-slot=policy-panel] >> p:has-text('turn is at least 20')
     side: left
-  - target: main >> role=combobox[name=/^Action/] >> nth=0
+  - target: main aside[data-slot=policy-panel] >> role=combobox[name=/^Action/] >> nth=0
     side: left
-  - target: main >> role=textbox[name=/another model/] >> nth=0
+  - target: main aside[data-slot=policy-panel] >> role=textbox[name=/another model/] >> nth=0
     side: left
-  - target: main >> role=textbox[name=/another route/] >> nth=0
+  - target: main aside[data-slot=policy-panel] >> role=textbox[name=/another route/] >> nth=0
     side: left
-  - target: main :text-is('Keep checking') >> visible=true >> nth=0
+  - target: main aside[data-slot=policy-panel] >> :text-is('Keep checking')
     side: left
   alt: A rule open in the side panel with the sentence that says what it does, its action, the model it sends a request to, and the Keep checking switch
   caption: A rule of a Security Policy
@@ -103,8 +301,26 @@
   mocks:
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   - match: '**/api/v1/security-policies/p1*'
     file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
@@ -112,14 +328,15 @@
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   steps:
-  - click: '[data-part=''request.checks''] >> nth=0'
-  - wait_ms: 600
+  - scroll: '[data-part-of=''request.checks'']'
   callouts:
   - target: main >> role=switch[name=/^Prompt injection/]
     side: top
-  - target: main >> role=combobox[name=/^High/] >> nth=0
-    side: left
-  alt: The Request checks panel with a switch for each check and an action for high, medium and low
+  - target: main >> role=button[name=/^Prompt injection, sure/]
+    side: top
+  - target: '[data-part-of=''request.checks''] >> th:text-is(''24 hours'')'
+    side: top
+  alt: The Checks table of the Request stage with a switch for each check, an action for sure, fairly sure and unsure, and how often it was found
   caption: Request checks
 - file: frontier-policy-data.webp
   route: /console/frontier/security/policies/p1
@@ -128,8 +345,26 @@
   mocks:
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   - match: '**/api/v1/security-policies/p1*'
     file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
@@ -137,19 +372,17 @@
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   steps:
-  - click: '[data-part=''request.data''] >> nth=0'
-  - wait_ms: 600
-  - scroll: main :text-is('All personal data') >> visible=true >> nth=-1
+  - scroll: '[data-part-of=''request.data'']'
   callouts:
-  - target: main >> role=combobox[name=/^Action/] >> nth=1
-    side: left
-  - target: main :text-is('Exceptions') >> visible=true >> nth=0
-    side: left
-  - target: main >> role=combobox[name=/How to hide it/] >> nth=0
-    side: left
-  - target: main >> role=textbox[name=/From this many/] >> nth=1
-    side: left
-  alt: The Data in the request panel with an action for each group and the exceptions below
+  - target: '[data-part-of=''request.data''] >> tbody tr >> nth=0 >> role=button >> nth=0'
+    side: bottom
+  - target: '[data-part-of=''request.data''] >> role=button[name=''Add exception'']'
+    side: top
+  - target: '[data-part-of=''request.data''] >> th:text-is(''Hidden'')'
+    side: top
+  - target: '[data-part-of=''request.data''] >> th:text-is(''From'')'
+    side: top
+  alt: The Sensitive data table of the Request stage with an action for each group, how values are hidden, and the exceptions below
   caption: Data in the request
 - file: frontier-policy-containment.webp
   route: /console/frontier/security/policies/p1
@@ -158,8 +391,26 @@
   mocks:
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   - match: '**/api/v1/security-policies/p1*'
     file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
@@ -170,16 +421,157 @@
   - click: '[data-part=''containment''] >> nth=0'
   - wait_ms: 600
   callouts:
-  - target: main :text-is('Steps') >> visible=true >> nth=0
+  - target: main aside[data-slot=policy-panel] >> :text-is('Steps')
     side: left
-  - target: main :text-is('Contain at the first block') >> visible=true >> nth=0
+  - target: main aside[data-slot=policy-panel] >> :text-is('Contain at the first block')
     side: left
-  - target: main :text-is('Release by itself') >> visible=true >> nth=0
+  - target: main aside[data-slot=policy-panel] >> :text-is('Release by itself')
     side: left
-  - target: main :text-is('Forget old risk') >> visible=true >> nth=0
+  - target: main aside[data-slot=policy-panel] >> :text-is('Forget old risk')
     side: left
   alt: The Containment panel with two steps, the switch to contain at the first block, and the release settings
   caption: Containment
+
+# security-policies/choose-where-a-policy-runs.md
+- file: frontier-policy-runs-on.webp
+  route: /console/frontier/security/policies/p1?view=runs-on
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: main :text-is('Gateways')
+  mocks:
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/security-policies/p1*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
+  callouts:
+  - target: main :text-is('Node Policies') >> visible=true >> nth=0
+    side: left
+  - target: thead :text-is('Read before this one') >> visible=true
+    side: top
+  - target: main >> role=button[name='Change']
+    side: top
+  - target: main :is(h2, h3):text-is('Gateways')
+    side: left
+  alt: The Runs on view of a Security Policy with the Node Policies that have it, their roles, gateways and engines, and the gateways that read it
+  caption: Where a policy runs
+- file: frontier-policy-runs-on-sheet.webp
+  route: /console/frontier/security/policies/p1?view=runs-on
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: main :text-is('Gateways')
+  mocks:
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/security-policies/p1*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
+  steps:
+  - click: main >> role=button[name='Change']
+  - wait_for: role=dialog
+  callouts:
+  - target: role=dialog >> role=radio[name=/^Every Node Policy/]
+    side: left
+  - target: role=dialog >> role=radio[name=/^Chosen ones/]
+    side: left
+  - target: role=dialog >> role=checkbox >> nth=0
+    side: left
+  - target: role=dialog >> role=button[name='Save']
+    side: top
+  alt: The sheet that chooses where a policy runs, with Every Node Policy, Chosen ones, and the Node Policies to tick
+  caption: Choose the Node Policies
+
+# security-policies/read-what-a-policy-decided.md
+- file: frontier-policy-activity.webp
+  route: /console/frontier/security/policies/p1?view=activity
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: main :text-is('Why it stepped in')
+  mocks:
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/security-policies/p1*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
+  callouts:
+  - target: section[aria-label='Decisions over time (count)']
+    side: top
+  - target: section[aria-label='What was decided']
+    side: top
+  - target: section[aria-label='Why it stepped in']
+    side: top
+  - target: section[aria-label='What was found']
+    side: top
+  - target: section[aria-label='Apps']
+    side: bottom
+  alt: The Activity view of a Security Policy with its decisions over time, what was decided, why it stepped in, what was found, and the apps and models
+  caption: The activity of a policy
 
 # security-policies/write-a-policy-as-code.md
 - file: frontier-policy-code.webp
@@ -189,12 +581,24 @@
   mocks:
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   - match: '**/api/v1/security-policies/p1*'
-    file: .capture/frontier-policy-warned.json
+    file: .capture/frontier-policy.json
   - match: '**/api/v1/security-policies/p1/versions*'
     file: .capture/frontier-policy-versions.json
   - match: '**/api/v1/security-policies/validate*'
-    file: .capture/frontier-policy-warnings.json
+    file: .capture/frontier-policy-valid.json
   - match: '**/api/v1/security-policies/try*'
     file: .capture/frontier-policy-try.json
   - match: '**/api/v1/security-policies/catalog*'
@@ -205,12 +609,9 @@
     file: .capture/frontier-nodes.json
   steps:
   - wait_ms: 1500
-  - scroll: "main :text-is('In force')"
   callouts:
-  - target: main .monaco-editor
+  - target: .monaco-editor .view-lines
     side: right
-  - target: main ul[aria-label='Problems']
-    side: top
   - target: main :text-is('Draft saved') >> visible=true >> nth=0
     side: top
   alt: The Code view of a Security Policy with the YAML text, the save state and the list of problems below
@@ -224,8 +625,26 @@
   mocks:
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   - match: '**/api/v1/security-policies/p1*'
     file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
@@ -257,8 +676,24 @@
   mocks:
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   - match: '**/api/v1/security-policies/p1*'
     file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
   - match: '**/api/v1/security-policies/try*'
     file: .capture/frontier-policy-try.json
   - match: '**/api/v1/security-policies/catalog*'
@@ -291,8 +726,26 @@
   mocks:
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   - match: '**/api/v1/security-policies/p1*'
     file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies/p1/versions*'
+    file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
@@ -309,7 +762,7 @@
     side: left
   - target: role=dialog >> role=button[name='Publish']
     side: top
-  alt: The publish sheet with the changes since the published version, grouped by block, and the note
+  alt: The publish sheet with the changes since the published version, grouped by part, and the note
   caption: Publish a policy
 - file: frontier-policy-versions.webp
   route: /console/frontier/security/policies/p1?view=versions
@@ -318,10 +771,26 @@
   mocks:
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   - match: '**/api/v1/security-policies/p1*'
     file: .capture/frontier-policy.json
   - match: '**/api/v1/security-policies/p1/versions*'
     file: .capture/frontier-policy-versions.json
+  - match: '**/api/v1/security-policies/validate*'
+    file: .capture/frontier-policy-valid.json
+  - match: '**/api/v1/security-policies/try*'
+    file: .capture/frontier-policy-try.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
@@ -344,8 +813,26 @@
   clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr
   mocks:
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
   - match: '**/api/v1/detection-library*'
     file: .capture/frontier-library.json
+  - match: '**/api/v1/detection-library/e1*'
+    file: .capture/frontier-library-entry.json
+  - match: '**/api/v1/detection-library/*/versions*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/detection-library/validate*'
+    file: .capture/frontier-library-valid.json
   callouts:
   - target: main >> css=:is([role=tab], button):text-is('Attack patterns') >> nth=0
     side: bottom
@@ -353,23 +840,43 @@
     side: top
   - target: main >> role=button[name='New attack pattern']
     side: top
-  - target: thead :text-is('Holds') >> visible=true
+  - target: thead :text-is('Counts toward') >> visible=true
     side: top
   - target: thead :text-is('State') >> visible=true
     side: top
   - target: table tbody tr >> visible=true >> nth=-1
     side: bottom
-  alt: The Detection Library on Attack patterns with the three kinds, the Upload JSON and New attack pattern buttons, and the entries with what they hold and whether they are on
+  alt: The Detection Library on Attack patterns with the three kinds, the Upload JSON and New attack pattern buttons, and the entries with the check each counts toward, where it is looked for, how many patterns and examples it has, and whether it is on
   caption: Detection Library
 - file: frontier-library-pattern.webp
   route: /console/frontier/security/detection-library
   clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr
   mocks:
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
   - match: '**/api/v1/detection-library*'
     file: .capture/frontier-library.json
+  - match: '**/api/v1/detection-library/e1*'
+    file: .capture/frontier-library-entry.json
+  - match: '**/api/v1/detection-library/*/versions*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/detection-library/validate*'
+    file: .capture/frontier-library-valid.json
   steps:
   - click: table tbody tr >> nth=0
+  - wait_for: role=dialog
+  - click: role=dialog >> role=button[name='Edit']
   - wait_for: role=dialog >> :text-is('Examples')
   callouts:
   - target: role=dialog >> role=button[name='Form']
@@ -397,14 +904,77 @@
   mocks:
   - match: '**/api/v1/data-types*'
     file: .capture/frontier-data-types.json
+  - match: '**/api/v1/data-types/try*'
+    file: .capture/frontier-data-types-tried.json
+  - match: '**/api/v1/security-policies/p*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
   callouts:
-  - target: main >> css=:is([role=tab], button):text-is('Your data types') >> nth=0
+  - target: main >> css=:is([role=tab], button):text-is('Data types') >> nth=0
     side: bottom
   - target: main >> role=button[name='New data type']
     side: top
   - target: thead :text-is('Found by') >> visible=true
     side: top
-  - target: thead :text-is('Used by') >> visible=true
+  - target: thead :text-is('In questions') >> visible=true
     side: top
-  alt: Data Types on Your data types with the three views, the New data type button and the data types with how they are found and how many policies use them
+  - target: thead :text-is('Found in 24 h') >> visible=true
+    side: top
+  alt: Data Types with the three views, the New data type button and every kind of data with how it is found, what the policies do with it and how often it was found
   caption: Data Types
+- file: frontier-data-types-try.webp
+  route: /console/frontier/security/data-types?view=try
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: main :text-is('What is found')
+  mocks:
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/data-types/try*'
+    file: .capture/frontier-data-types-tried.json
+  - match: '**/api/v1/security-policies/p*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  steps:
+  - click: main >> role=group[name='Examples'] >> role=button >> nth=0
+  - wait_ms: 900
+  callouts:
+  - target: main >> role=group[name='Examples']
+    side: top
+  - target: main >> role=textbox[name=/^Text/]
+    side: top
+  - target: main >> role=region[name='What is found']
+    side: right
+  - target: main table
+    side: bottom
+  alt: The Try a text view with the examples, the text on the left, the same text with its sensitive parts marked on the right, and a row for each value that was found
+  caption: Try a text

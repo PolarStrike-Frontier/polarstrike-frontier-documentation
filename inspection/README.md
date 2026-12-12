@@ -28,7 +28,7 @@ Open **AI Firewall**, then **Inspection**.
 3. **Live** says that you see what happens now. When the connection is lost, it says so and connects again by itself.
 4. **Hold still** stops the list from moving while you read it. **Follow again** goes on.
 5. **State** says how the conversation is treated. See the table below.
-6. **Risk** is the highest risk the conversation has reached, from 0 to 100.
+6. **Highest risk** is the risk of its riskiest exchange, from 0 to 100. **Built up**, under it, is the risk of the whole conversation, which decides when a policy contains it.
 7. **Found lately** names the checks, rules and kinds of data that had something to say.
 
 Select a row to open the conversation.

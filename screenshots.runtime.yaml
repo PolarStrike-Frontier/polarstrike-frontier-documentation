@@ -66,6 +66,42 @@
   mocks:
   - match: '**/api/v1/node-policies*'
     file: .capture/frontier-node-policies.json
+  - match: '**/api/v1/node-policies/role-compatibility*'
+    file: .capture/frontier-role-compatibility.json
+  - match: '**/api/v1/indexers*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/indexes*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
+    file: .capture/frontier-node-policy.json
+  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/runtime-pools*'
+    file: .capture/frontier-pools.json
+  - match: '**/api/v1/runtime-pools/*/members*'
+    file: .capture/frontier-pool-members.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   callouts:
   - target: main >> css=:is([role=tab], button):text-is('Node Policies') >> nth=0
     side: bottom
@@ -86,6 +122,8 @@
   clock: '2026-12-05T23:32:40Z'
   wait_for: main h2:has-text('Gateway') >> nth=0
   mocks:
+  - match: '**/api/v1/node-policies*'
+    file: .capture/frontier-node-policies.json
   - match: '**/api/v1/node-policies/role-compatibility*'
     file: .capture/frontier-role-compatibility.json
   - match: '**/api/v1/indexers*'
@@ -96,10 +134,32 @@
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
     file: .capture/frontier-node-policy.json
+  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
+    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/runtime-pools*'
     file: .capture/frontier-pools.json
+  - match: '**/api/v1/runtime-pools/*/members*'
+    file: .capture/frontier-pool-members.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   callouts:
   - target: main nav >> visible=true >> nth=-1
     side: right
@@ -110,12 +170,14 @@
   alt: A Node Policy with the Publish to nodes and Save draft buttons, the list of sections on the left, and the Gateway section
   caption: The Frontier settings of a Node Policy
 
-# runtime-configuration/route-to-models.md
-- file: frontier-nodepolicy-routes.webp
+# security-policies/choose-where-a-policy-runs.md
+- file: frontier-nodepolicy-security.webp
   route: /console/frontier/infrastructure/nodes/policy/0193a1c2-7c1e-7d5e-9f00-00000000c001
   clock: '2026-12-05T23:32:40Z'
-  wait_for: main :text-is('Routes') >> nth=0
+  wait_for: main h2:has-text('Security Policies') >> nth=0
   mocks:
+  - match: '**/api/v1/node-policies*'
+    file: .capture/frontier-node-policies.json
   - match: '**/api/v1/node-policies/role-compatibility*'
     file: .capture/frontier-role-compatibility.json
   - match: '**/api/v1/indexers*'
@@ -126,10 +188,88 @@
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
     file: .capture/frontier-node-policy.json
+  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
+    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/runtime-pools*'
     file: .capture/frontier-pools.json
+  - match: '**/api/v1/runtime-pools/*/members*'
+    file: .capture/frontier-pool-members.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  steps:
+  - scroll: main h2:text-is('Security Policies') >> nth=0
+  callouts:
+  - target: main section:has(h2:text-is('Security Policies')) >> table
+    side: top
+  - target: thead :text-is('Runs here because') >> visible=true
+    side: top
+  - target: main >> role=button[name='Choose policies']
+    side: top
+  alt: The Security Policies section of a Node Policy with its policies in order, what each decides for, its state, and the Choose policies button
+  caption: The Security Policies of a Node Policy
+
+# runtime-configuration/route-to-models.md
+- file: frontier-nodepolicy-routes.webp
+  route: /console/frontier/infrastructure/nodes/policy/0193a1c2-7c1e-7d5e-9f00-00000000c001
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: main :text-is('Routes') >> nth=0
+  mocks:
+  - match: '**/api/v1/node-policies*'
+    file: .capture/frontier-node-policies.json
+  - match: '**/api/v1/node-policies/role-compatibility*'
+    file: .capture/frontier-role-compatibility.json
+  - match: '**/api/v1/indexers*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/indexes*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
+    file: .capture/frontier-node-policy.json
+  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/runtime-pools*'
+    file: .capture/frontier-pools.json
+  - match: '**/api/v1/runtime-pools/*/members*'
+    file: .capture/frontier-pool-members.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   steps:
   - scroll: main :text-is('Routes') >> nth=0
   callouts:
@@ -154,6 +294,8 @@
   clock: '2026-12-05T23:32:40Z'
   wait_for: main :text-is('Caller keys') >> nth=0
   mocks:
+  - match: '**/api/v1/node-policies*'
+    file: .capture/frontier-node-policies.json
   - match: '**/api/v1/node-policies/role-compatibility*'
     file: .capture/frontier-role-compatibility.json
   - match: '**/api/v1/indexers*'
@@ -164,10 +306,32 @@
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
     file: .capture/frontier-node-policy.json
+  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
+    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/runtime-pools*'
     file: .capture/frontier-pools.json
+  - match: '**/api/v1/runtime-pools/*/members*'
+    file: .capture/frontier-pool-members.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   steps:
   - scroll: main :text-is('Caller keys') >> nth=0
   callouts:
@@ -186,6 +350,8 @@
   clock: '2026-12-05T23:32:40Z'
   wait_for: main :text-is('How sure each model must be') >> nth=0
   mocks:
+  - match: '**/api/v1/node-policies*'
+    file: .capture/frontier-node-policies.json
   - match: '**/api/v1/node-policies/role-compatibility*'
     file: .capture/frontier-role-compatibility.json
   - match: '**/api/v1/indexers*'
@@ -196,10 +362,32 @@
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
     file: .capture/frontier-node-policy.json
+  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
+    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/runtime-pools*'
     file: .capture/frontier-pools.json
+  - match: '**/api/v1/runtime-pools/*/members*'
+    file: .capture/frontier-pool-members.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   steps:
   - scroll: main h2:has-text('Engine') >> nth=-1
   callouts:
@@ -222,10 +410,44 @@
   clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr >> visible=true
   mocks:
+  - match: '**/api/v1/node-policies*'
+    file: .capture/frontier-node-policies.json
+  - match: '**/api/v1/node-policies/role-compatibility*'
+    file: .capture/frontier-role-compatibility.json
+  - match: '**/api/v1/indexers*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/indexes*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
+    file: .capture/frontier-node-policy.json
+  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
+    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/runtime-pools*'
     file: .capture/frontier-pools.json
+  - match: '**/api/v1/runtime-pools/*/members*'
+    file: .capture/frontier-pool-members.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   callouts:
   - target: main >> role=button[name='Create pool']
     side: top
@@ -242,10 +464,44 @@
   clock: '2026-12-05T23:32:40Z'
   wait_for: role=button[name='Create pool']
   mocks:
+  - match: '**/api/v1/node-policies*'
+    file: .capture/frontier-node-policies.json
+  - match: '**/api/v1/node-policies/role-compatibility*'
+    file: .capture/frontier-role-compatibility.json
+  - match: '**/api/v1/indexers*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/indexes*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
+    file: .capture/frontier-node-policy.json
+  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
+    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/runtime-pools*'
     file: .capture/frontier-pools.json
+  - match: '**/api/v1/runtime-pools/*/members*'
+    file: .capture/frontier-pool-members.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
   steps:
   - click: role=button[name='Create pool']
   - wait_for: role=dialog

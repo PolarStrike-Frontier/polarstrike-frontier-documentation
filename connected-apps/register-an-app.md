@@ -26,6 +26,8 @@ Open **AI Firewall**, then **Connected Apps**, and select **Connect an app**.
 2. **Short name** is what policies, gateway keys and the app itself call it, for example `support-assistant`. It is made from the name, and you can change it. Use lowercase letters, numbers and dashes.
 3. **Connect app** adds it.
 
+**Owner** and **What it is for** tell your colleagues whom to ask when a policy stops something. Both are optional.
+
 Then point the app at your gateway. See [Send an app's traffic through a gateway](send-traffic.md).
 
 ## Give it a key
@@ -35,8 +37,9 @@ A key that stands for an app settles who is calling, whatever the request says. 
 ## Give it a Security Policy
 
 1. Create a policy, or open one. See [Build a policy](../security-policies/build-a-policy.md).
-2. Select the **Traffic** block and choose the app under **Apps**.
-3. Publish the policy, and put it above the policies that apply to everything.
+2. Select **Applies to** and choose the app under **Apps**. A new policy asks for it when you create it.
+3. Make sure it [runs on](../security-policies/choose-where-a-policy-runs.md) the Node Policy of the gateway the app uses.
+4. Publish the policy, and [put it above](../security-policies/README.md#change-the-order) the policies that apply to everything.
 
 The sheet of the app then lists the policy first.
 

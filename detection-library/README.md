@@ -21,14 +21,14 @@ Open **AI Firewall**, then **Detection Library**.
 
 ## The three kinds
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-library-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-library.webp" alt="The Detection Library on Attack patterns with the three kinds, the Upload JSON and New attack pattern buttons, and the entries with what they hold and whether they are on"></picture><figcaption><p>Detection Library</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-library-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-library.webp" alt="The Detection Library on Attack patterns with the three kinds, the Upload JSON and New attack pattern buttons, and the entries with the check each counts toward, where it is looked for, how many patterns and examples it has, and whether it is on"></picture><figcaption><p>Detection Library</p></figcaption></figure>
 
 1. **Attack patterns**, **Signatures** and **Request formats** switch between the kinds.
 2. **Upload JSON** starts an entry from a file, for example one you downloaded from another realm.
 3. **New attack pattern** starts an empty entry. The button follows the kind you are on.
-4. **Holds** says what is in an entry.
+4. **Counts toward** names the check of a policy that handles what the entry finds.
 5. **State** is **On** when gateways use the entry.
-6. Select an entry to read or change it.
+6. Select an entry to open it. It shows every pattern with what it sounds like, the checks it counts toward, and how often those found something in the last 24 hours. **Edit** changes it.
 
 | Kind | Use it for | How it matches |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ Select **New attack pattern**.
 2. **Name** is how people find the entry. **Description** says what it is for.
 3. Each pattern has a name of its own, which is shown as the reason of a decision.
 4. **Counts toward the check** says which check of a policy handles it. Of these checks, only **Secret extraction** looks at answers.
-5. **Weight** is how sure a match is, from 0 to 100. From 85 on a policy treats it as **High**, from 60 as **Medium** and from 30 as **Low**. The highest one counts.
+5. **Weight** is how sure a match is, from 0 to 100. From 85 on a policy treats it as **Sure**, from 60 as **Fairly sure** and from 30 as **Unsure**. The highest one counts.
 6. **Looked for in** chooses questions, answers or both.
 7. **Examples** are whole sentences, as an attacker would write them. Five different ones find far more than one.
 

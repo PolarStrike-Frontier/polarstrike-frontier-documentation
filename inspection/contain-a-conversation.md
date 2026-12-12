@@ -34,8 +34,8 @@ Open **Inspection**, then **Contained**. It lists the conversations that a polic
 1. **Why** says what stopped it, for example a blocked request or a risk that added up.
 2. **Found** names the checks that had something to say.
 3. **Every request** is what each further request in it gets.
-4. **Risk** is the highest risk a request in it had.
-5. **Until** is when it ends by itself.
+4. **Highest risk** is the risk of its riskiest exchange, and **Built up** the risk of the whole conversation.
+5. **Contained** says since when, and when it ends by itself.
 6. Select a row for its menu: **See its decisions** opens them in Atlas Discover, and **Release** lets the conversation go on.
 
 ## Release a conversation

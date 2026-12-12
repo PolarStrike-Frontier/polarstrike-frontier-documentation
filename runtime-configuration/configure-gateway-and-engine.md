@@ -7,7 +7,7 @@ updatedAt: "2026-12-12"
 
 # Set up a gateway and its engine
 
-The Node Policy says how a gateway and an engine run: addresses, keys, limits, and which engine checks the traffic. It does not say what is stopped. That is set in [Security Policies](../security-policies/README.md).
+The Node Policy says how a gateway and an engine run: addresses, keys, limits, and which engine checks the traffic. It also has the [Security Policies](../security-policies/README.md) that say what is stopped.
 
 | You want to | Read |
 | --- | --- |
@@ -18,6 +18,7 @@ The Node Policy says how a gateway and an engine run: addresses, keys, limits, a
 | Choose the engine that checks the traffic | [Inspection](#inspection) |
 | Check images and audio | [Images and audio](#images-and-audio) |
 | Keep contained conversations after a restart | [Conversations](#conversations) |
+| Choose what is stopped on these gateways | [Security Policies](#security-policies) |
 | Say what happens when a model fails | [Resilience](#resilience) |
 | Tune the engine | [Engine](#engine) |
 | Send the changes to the Nodes | [Save and publish](#save-and-publish) |
@@ -38,7 +39,7 @@ The new policy opens. It runs a gateway and an engine. To run only one of them, 
 2. **Save draft** keeps your changes without sending them to a Node.
 3. **Publish to nodes** sends the saved policy to every Node that uses it.
 
-A policy with a gateway has the sections **Gateway**, **Conversations** and **Resilience**. One with an engine has **Engine** and **East-west TLS**. Both have **Detection models**.
+A policy with a gateway has the sections **Gateway**, **Conversations** and **Resilience**. One with an engine has **Engine** and **East-west TLS**. Both have **Detection models** and **Security Policies**.
 
 The first part of **Gateway** is **Routes**. See [Route models to their providers](route-to-models.md).
 
@@ -103,6 +104,12 @@ Each of these needs its [detection model](../detection-models/README.md) on the 
 
 **Conversation state** says where the gateway keeps the risk of each conversation, and whether it is contained. **In each node** is the fastest. **In the Control Plane** shares it between gateways, so a contained conversation stays contained on every one of them and after a restart. Choose it when several gateways serve the same apps. This is the only setting that needs a restart of the Node.
 
+## Security Policies
+
+This section lists the Security Policies the gateways of the Node Policy read, in order. **Choose policies** adds and removes them, and takes effect at once. It is the one part of the page that you do not save or publish. See [Choose where a policy runs](../security-policies/choose-where-a-policy-runs.md#start-from-the-node-policy).
+
+A Node Policy that has only engines shows the Node Policies whose gateways can ask them. The gateway that asks decides, by its own Security Policies.
+
 ## Resilience
 
 When a provider keeps failing, the gateway stops asking it for a while and uses the other routes.
@@ -148,6 +155,7 @@ Nodes apply the settings while they run. No request is refused for it, also not 
 | --- | --- |
 | Open a Node Policy | `nodes:read` |
 | Create, change, save or publish it | `nodes:manage` |
+| Choose its Security Policies | `policies:activate` |
 
 ## If something goes wrong
 

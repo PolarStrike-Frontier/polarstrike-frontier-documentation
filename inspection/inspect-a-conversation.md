@@ -31,21 +31,29 @@ You read what people say to a model. Who watched a conversation, and when, is re
 
 ## Read the conversation
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-conversation-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-conversation.webp" alt="A watched conversation with its state, the Contain button, the risk of each exchange over time, and the search above the exchanges"></picture><figcaption><p>A conversation, watched live</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-conversation-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-conversation.webp" alt="A watched conversation with its state and the Contain button, the exchanges with the decision beside each, and the panel with its risk, who takes part, when, what was decided and what was found"></picture><figcaption><p>A conversation, watched live</p></figcaption></figure>
 
-1. The badges say how the conversation is treated, and the facts below say where it runs and how risky it got.
+1. The badge says how the conversation is treated.
 2. **Contain** stops it. See [Contain or release a conversation](contain-a-conversation.md).
-3. **Risk of each exchange** shows when the conversation got risky.
-4. **Search this conversation** finds a word and steps from one place to the next.
+3. **Search this conversation** finds a word and steps from one place to the next.
+4. **Hold still** stops the page from moving while you read. **Replay** plays the exchanges again.
+5. **Risk** shows what has built up, which step of the policy that has reached, the next step, and the risk of each exchange over time.
+6. **Who** names the app, the gateway and the model. **When** says how long it goes on, and how fast the model answers.
+
+Further down, **What was decided** and **What was found** add up the exchanges. Select something that was found to go to the place in the conversation.
+
+On a small window the panel is folded above the exchanges. Select **Show details** to open it.
 
 An exchange is one question with everything that led to its answer:
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-conversation-exchange-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-conversation-exchange.webp" alt="One exchange of a conversation with the question, the decision of the gateway, a tool call and the answer"></picture><figcaption><p>One exchange</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-conversation-exchange-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-conversation-exchange.webp" alt="One exchange of a conversation with its number, time and model, the decision and its risk, the question, a tool call and the answer, and the reasons beside them"></picture><figcaption><p>One exchange</p></figcaption></figure>
 
-1. **Question** is what the person asked. Values a policy hid are marked in the text.
-2. **Gateway** says what was decided, how risky the exchange was, what was found, and which Security Policy decided. Select the policy to open it.
-3. **Tool call** names the tool the model calls and what it sends to it.
-4. **Answer** is what the caller got. **Gateway answers** stands there when a policy answered in place of the model.
+1. The first line says when it was, which model answered and how long that took.
+2. The badge says what was decided, and the meter how risky the exchange was.
+3. **Question** is what the person asked. Values a policy hid are marked in the text.
+4. **Tool call** names the tool the model calls and what it sends to it.
+5. **Answer** is what the caller got. **Gateway** stands there when a policy answered in place of the model.
+6. The notes beside the texts say what was decided, because of what, which values were hidden, and which Security Policy decided. Select the policy to open it.
 
 **System prompt**, **Document** and **Tools offered** show what the app added to the question. **Not delivered** shows an answer the model wrote and the caller did not get, because a policy stopped it.
 

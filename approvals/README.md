@@ -23,10 +23,9 @@ Open **AI Firewall**, then **Approvals**.
 <figure><picture><source srcset="../.gitbook/assets/frontier-approvals-waiting-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-approvals-waiting.webp" alt="The Waiting view of Approvals with held questions and answers, why each is held, the Security Policy, the app, the risk and the time left"></picture><figcaption><p>Approvals, Waiting</p></figcaption></figure>
 
 1. **Waiting** lists what nobody has decided yet. What runs out first is on top. **Decided** lists the rest.
-2. **Held** says whether it is a question to the model or an answer of the model.
-3. **Because of** names what the engine found.
-4. **Time left** counts down to the moment the gateway refuses it.
-5. Select a row to read the request and decide. See [Approve or deny a request](decide-an-approval.md).
+2. **Held** says whether it is a question to the model or an answer of the model, and what the engine found in it.
+3. **Time left** counts down to the moment the gateway refuses it.
+4. Select a row to read the request and decide. Every decision is made there, with the text in front of you. See [Approve or deny a request](decide-an-approval.md).
 
 The list follows the gateways by itself. How long a request may wait is set in the policy, with **Refused after** under **What callers read**. See [Write the replies](../security-policies/build-a-policy.md#write-the-replies).
 
@@ -38,8 +37,8 @@ Nothing held is ever passed on without an approval. If nobody decides in time, o
 
 <figure><picture><source srcset="../.gitbook/assets/frontier-approvals-decided-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-approvals-decided.webp" alt="The Decided view of Approvals with approved and denied requests and one that nobody decided in time, who decided, when, and what happened then"></picture><figcaption><p>Approvals, Decided</p></figcaption></figure>
 
-1. **Decision** is **Approved**, **Denied** or **Nobody decided in time**.
-2. **Decided by** is the person, or **Nobody** when the time ran out.
+1. **Decision** is **Approved** or **Denied** with the name of the person, or **Nobody decided in time**.
+2. **Decided** says when, and how long it had waited.
 3. **What happened then** says whether the gateway got the decision while it still held the request.
 
 | What happened then | Meaning |

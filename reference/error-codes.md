@@ -40,7 +40,7 @@ Sign-in codes and the remaining shared codes are in [Error messages and codes](/
 | Code | What it means | What to do |
 | --- | --- | --- |
 | `SECURITY_POLICY_NAME_TAKEN` | Another policy in this realm has this name. | Choose another name. |
-| `SECURITY_POLICY_HAS_ERRORS` | The policy has a mistake, so it cannot be published. The message names the place. | Open the policy. The block with the mistake is marked. |
+| `SECURITY_POLICY_HAS_ERRORS` | The policy has a mistake, so it cannot be published. The message names the place. | Open the policy. The part with the mistake is marked. |
 | `SECURITY_POLICY_UNREADABLE` | The stored policy was written by a newer version of the platform. | Update the Control Plane. |
 | `DETECTION_ENTRY_HAS_ERRORS` | An attack pattern or a threat list has a mistake, for example an example that is too short. | Correct the place the message names. |
 | `DATA_TYPE_KEY_TAKEN` | Another data type in this realm uses this key. | Choose another key. |

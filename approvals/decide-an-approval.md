@@ -19,13 +19,19 @@ The caller waits as long as you do, so a held request shows everything you need 
 
 Open **AI Firewall**, then **Approvals**, and select a row under **Waiting**.
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-approval-sheet-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-approval-sheet.webp" alt="A held question to the model with its state, the time left, the Deny and Approve buttons, why it is held and where it comes from"></picture><figcaption><p>A held question</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-approval-sheet-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-approval-sheet.webp" alt="A held question to the model with its state, the time left, the text that is held, the Deny and Approve buttons and why it is held"></picture><figcaption><p>A held question</p></figcaption></figure>
 
 1. **Time left** counts down while the sheet is open.
 2. **Deny** and **Approve** decide. See [Decide](#decide).
-3. **Why it is held** names the Security Policy, what the engine found and the risk. Select the policy to open it.
-4. **Where it comes from** names the app, the caller, the model, the tools and the gateway.
-5. The menu holds **Open the conversation**, with every turn that led to this one, and **See the decisions in it**, which opens them in Discover.
+3. **The question that is held**, or **The answer that is held**, is the text itself, with the tools the model may use.
+4. **Why it is held** names the Security Policy, what the engine found and the risk. Select the policy to open it.
+5. The menu holds **Open the conversation**, with every exchange that led to this one, and **See the decisions in it**, which opens them in Discover.
+
+Further down, **Where it comes from** names the app, the caller, the model, the tools and the gateway.
+
+The text stays on the gateway until you select **Read it**. That starts watching the conversation, as **Watch** does in **Inspection**, so its next texts come as well, and it is recorded. A gateway sends an answer of the model only once it is decided. Until then, the sheet shows the question it answers.
+
+**What your decision does** says what each choice leads to, and when the gateway refuses the request if nobody decides.
 
 ## Decide
 
@@ -48,6 +54,7 @@ Open **Decided** and select the request. **What happened then** says whether the
 | Action | Permission |
 | --- | --- |
 | Open a request | `approvals:read` |
+| Read the text that is held | `alerts:read`, and `alerts:manage` to ask the gateway for it |
 | Approve it | `approvals:approve` |
 | Deny it | `approvals:deny` |
 

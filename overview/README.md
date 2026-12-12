@@ -12,6 +12,7 @@ The **Overview** is the AI firewall at a glance: how much traffic was checked an
 | You want to | Read |
 | --- | --- |
 | See what the firewall decided | [Read the figures](#read-the-figures) |
+| Find out why it stepped in, and for whom | [See what is behind the decisions](#see-what-is-behind-the-decisions) |
 | Find what you have to do | [See what needs a person](#see-what-needs-a-person) |
 | Check the Nodes and the last decisions | [Check Nodes and the last decisions](#check-nodes-and-the-last-decisions) |
 
@@ -19,10 +20,10 @@ Open **AI Firewall**, then **Overview**. The page follows the gateways by itself
 
 ## Read the figures
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-overview-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-overview.webp" alt="The Frontier Overview with the six figures, the chart of the Security Policies that decided most, and the list of what needs a person"></picture><figcaption><p>Overview</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-overview-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-overview.webp" alt="The Frontier Overview with the six figures, the chart of decisions over time, and the list of what needs a person"></picture><figcaption><p>Overview</p></figcaption></figure>
 
 1. The row of figures counts what the firewall did. Select a figure to open what is behind it. See the table below.
-2. **Policies that decided most (count)** ranks the Security Policies by their decisions in the last 24 hours. Select a bar to open the policy.
+2. **Decisions over time (count)** shows the decisions on questions and answers in the last 24 hours, by what was done.
 3. **Needs a person** lists only what somebody has to do. See [See what needs a person](#see-what-needs-a-person).
 
 | Figure | Counts | Opens |
@@ -47,19 +48,30 @@ Open **AI Firewall**, then **Overview**. The page follows the gateways by itself
 | A policy only observes | It records what it would do and stops nothing. Set it to **Enforce** when you trust it. See [Choose the traffic](../security-policies/build-a-policy.md#choose-the-traffic). |
 | A policy has changes to publish | Nodes still use the published version. See [Publish a policy](../security-policies/publish-a-policy.md). |
 
+## See what is behind the decisions
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-overview-why-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-overview-why.webp" alt="The middle of the Frontier Overview with four lists: why the firewall stepped in, what was found, and the apps and the models with their decisions"></picture><figcaption><p>What is behind the decisions</p></figcaption></figure>
+
+1. **Why it stepped in** ranks the rules and checks behind the decisions.
+2. **What was found** also counts what a policy let through. A kind of data that is found often and that no policy handles is worth a look.
+3. **Apps** counts the decisions for each app, and how many of them did not go through. Select one to open it.
+4. **Models** does the same for each model.
+
 ## Check Nodes and the last decisions
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-overview-low-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-overview-low.webp" alt="The lower part of the Frontier Overview with the chart of Node health by role and the list of the last decisions"></picture><figcaption><p>Node health and the last decisions</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-overview-low-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-overview-low.webp" alt="The lower part of the Frontier Overview with the chart of the policies that decided most, the chart of Node health by role, and the table of the last decisions"></picture><figcaption><p>Policies, Node health and the last decisions</p></figcaption></figure>
 
-1. **Node health by role (count)** counts the gateways and engines that are **Online**, **Degraded**, **Offline** or **Unknown**. Select it to open **Runtime Configuration**.
-2. **Last decisions** lists what the gateways did most recently, with the app, the decision and the severity.
-3. **Inspection** opens the conversations behind the decisions. See [Inspection](../inspection/README.md).
+1. **Policies that decided most (count)** ranks the Security Policies. Select a bar to open the policy.
+2. **Node health by role (count)** counts the gateways and engines that are **Online**, **Degraded**, **Offline** or **Unknown**. Select it to open **Runtime Configuration**.
+3. **Last decisions** lists what the gateways did most recently, with the reason, the policy, the app, the model and the risk. Select a decision to open its conversation, when it is kept.
+4. **All conversations** opens **Inspection**. See [Inspection](../inspection/README.md).
 
 ## Who can do what
 
 | Action | Permission |
 | --- | --- |
 | Open the **Overview** | `alerts:read` |
+| See the decisions over time, what is behind them and the last ones | `policies:read` |
 | See the contained conversations | `quarantines:read` |
 | See Node health | `nodes:read` |
 

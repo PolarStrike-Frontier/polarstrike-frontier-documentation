@@ -18,7 +18,7 @@ This page lists what a Security Policy is made of. The builder shows the names, 
 
 ## Actions
 
-When several rules, checks or policies want something else, the strictest action wins. The table goes from the least strict to the strictest.
+When several rules or checks of a policy want something else, the strictest action wins. The table goes from the least strict to the strictest.
 
 | Action | Key | What happens | Where |
 | --- | --- | --- | --- |
@@ -39,11 +39,11 @@ What the caller reads can be written for each action. See [Write the replies](..
 
 The engine says for each check how sure it is, and the policy sets an action for each level.
 
-| Level | Meaning |
-| --- | --- |
-| **High** | The engine is sure. |
-| **Medium** | The engine is fairly sure. |
-| **Low** | The engine only suspects something. It may well be harmless. |
+| Level | Key | Meaning |
+| --- | --- | --- |
+| **Sure** | `high` | The engine is sure. |
+| **Fairly sure** | `medium` | The engine is fairly sure. |
+| **Unsure** | `low` | The engine only suspects something. It may well be harmless. |
 
 | Check | Key | Finds | Where |
 | --- | --- | --- | --- |

@@ -7,10 +7,11 @@ updatedAt: "2026-12-12"
 
 # Data Types
 
-Cards, keys, names and other common data are found without any setup. **Data Types** is where you describe what only you have, such as an employee number or the name of a project. A [Security Policy](../security-policies/build-a-policy.md#handle-sensitive-data) then decides whether it is hidden, refused or only recorded.
+**Data Types** lists the sensitive data your gateways look for, what your [Security Policies](../security-policies/build-a-policy.md#handle-sensitive-data) do with each kind, and how often it was found. Cards, keys, names and other common data are found without any setup. You add what only you have, such as an employee number or the name of a project.
 
 | You want to | Read |
 | --- | --- |
+| See what is looked for, and what happens to it | [Read the list](#read-the-list) |
 | Describe data of your own | [Add a data type](#add-a-data-type) |
 | Keep a value from being hidden | [List values that are never hidden](#list-values-that-are-never-hidden) |
 | See what is found in a text | [Try a text](#try-a-text) |
@@ -18,16 +19,21 @@ Cards, keys, names and other common data are found without any setup. **Data Typ
 
 Open **AI Firewall**, then **Data Types**.
 
+## Read the list
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-data-types-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-data-types.webp" alt="Data Types with the three views, the New data type button and every kind of data with how it is found, what the policies do with it and how often it was found"></picture><figcaption><p>Data Types</p></figcaption></figure>
+
+1. **Data types**, **Never hidden** and **Try a text** are the three views.
+2. **New data type** adds one of your own.
+3. **Found by** says how it is recognized: by an expression, by words, or by a detection model.
+4. **In questions** and **In answers** say what the policies in force do with it. Where they differ, the number of policies stands beside each way.
+5. **Found in 24 h** counts how often it turned up.
+
+Select a kind that comes with the product to see what each policy does with it. Select one of your own to change it. The filter **Policies** keeps the kinds that some policy handles, or the ones every policy lets through.
+
 ## Add a data type
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-data-types-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-data-types.webp" alt="Data Types on Your data types with the three views, the New data type button and the data types with how they are found and how many policies use them"></picture><figcaption><p>Data Types</p></figcaption></figure>
-
-1. **Your data types**, **Never hidden** and **Try a text** are the three views.
-2. **New data type** adds one.
-3. **Found by** says what it looks for.
-4. **Used by** counts the policies that handle it apart from its group.
-
-The sheet asks for:
+Select **New data type**. The sheet asks for:
 
 | Field | Holds |
 | --- | --- |
@@ -48,7 +54,16 @@ The list counts in every policy, as soon as it is saved.
 
 ## Try a text
 
-Open **Try a text** and write or paste one. Everything that is found is marked in the text and listed with its kind. It looks for your own data types and for the ones that come with the product. Names, places and organizations are found by a [detection model](../detection-models/README.md) on the Node, so this view does not mark them. Use [Try it](../security-policies/try-a-policy.md) in a policy for those.
+Open **Try a text**.
+
+<figure><picture><source srcset="../.gitbook/assets/frontier-data-types-try-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-data-types-try.webp" alt="The Try a text view with the examples, the text on the left, the same text with its sensitive parts marked on the right, and a row for each value that was found"></picture><figcaption><p>Try a text</p></figcaption></figure>
+
+1. The examples fill in a text, such as a support message or a server log.
+2. **Text** is yours to write or paste. It is checked as you type, and not kept anywhere.
+3. **What is found** shows the same text with the sensitive parts marked.
+4. The table has a row for each value: its kind, how many times it is there, and what your policies do with it in questions and in answers.
+
+It looks for your own data types and for the ones that come with the product. Names, places and organizations are found by a [detection model](../detection-models/README.md) on the Node, so this view does not mark them. Use [Try it](../security-policies/try-a-policy.md) in a policy for those.
 
 ## Data found without setup
 

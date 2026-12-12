@@ -21,19 +21,93 @@
     file: .capture/frontier-dash-health.json
   - match: '**/api/v1/quarantines*'
     file: .capture/frontier-contained.json
+  - match: '**/api/v1/approvals*'
+    file: .capture/frontier-approvals.json
+  - match: '**/api/v1/approvals*status=pending*'
+    file: .capture/frontier-approvals-waiting.json
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
     file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
   callouts:
   - target: main [data-slot=metric-row]
     side: top
-  - target: section[aria-label='Policies that decided most (count)']
+  - target: section[aria-label='Decisions over time (count)']
     side: bottom
   - target: section[aria-label='Needs a person']
     side: bottom
-  alt: The Frontier Overview with the six figures, the chart of the Security Policies that decided most, and the list of what needs a person
+  alt: The Frontier Overview with the six figures, the chart of decisions over time, and the list of what needs a person
   caption: Overview
+- file: frontier-overview-why.webp
+  route: /console/frontier
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: :text-is('Why it stepped in')
+  mocks:
+  - match: '**/api/v1/dashboard/summary*'
+    file: .capture/frontier-dash-summary.json
+  - match: '**/api/v1/dashboard/policy-activity*'
+    file: .capture/frontier-dash-activity.json
+  - match: '**/api/v1/dashboard/security-posture*'
+    file: .capture/frontier-dash-posture.json
+  - match: '**/api/v1/dashboard/recent-events*'
+    file: .capture/frontier-dash-recent.json
+  - match: '**/api/v1/dashboard/component-health*'
+    file: .capture/frontier-dash-health.json
+  - match: '**/api/v1/quarantines*'
+    file: .capture/frontier-contained.json
+  - match: '**/api/v1/approvals*'
+    file: .capture/frontier-approvals.json
+  - match: '**/api/v1/approvals*status=pending*'
+    file: .capture/frontier-approvals-waiting.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
+  steps:
+  - scroll: section[aria-label='Why it stepped in']
+  callouts:
+  - target: section[aria-label='Why it stepped in']
+    side: top
+  - target: section[aria-label='What was found']
+    side: top
+  - target: section[aria-label='Apps']
+    side: bottom
+  - target: section[aria-label='Models']
+    side: bottom
+  alt: 'The middle of the Frontier Overview with four lists: why the firewall stepped in, what was found, and the apps and the models with their decisions'
+  caption: What is behind the decisions
 - file: frontier-overview-low.webp
   route: /console/frontier
   clock: '2026-12-05T23:32:40Z'
@@ -51,21 +125,43 @@
     file: .capture/frontier-dash-health.json
   - match: '**/api/v1/quarantines*'
     file: .capture/frontier-contained.json
+  - match: '**/api/v1/approvals*'
+    file: .capture/frontier-approvals.json
+  - match: '**/api/v1/approvals*status=pending*'
+    file: .capture/frontier-approvals-waiting.json
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
     file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
   steps:
   - scroll: :text-is('Last decisions')
   callouts:
+  - target: section[aria-label='Policies that decided most (count)']
+    side: top
   - target: section[aria-label='Node health by role (count)']
     side: top
   - target: section[aria-label='Last decisions']
     side: top
-  - target: section[aria-label='Last decisions'] >> role=link[name=/Inspection/]
+  - target: section[aria-label='Last decisions'] >> role=link[name=/conversations/]
     side: top
-  alt: The lower part of the Frontier Overview with the chart of Node health by role and the list of the last decisions
-  caption: Node health and the last decisions
+  alt: The lower part of the Frontier Overview with the chart of the policies that decided most, the chart of Node health by role, and the table of the last decisions
+  caption: Policies, Node health and the last decisions
 
 # approvals/README.md
 - file: frontier-approvals-waiting.webp
@@ -73,22 +169,40 @@
   clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr
   mocks:
+  - match: '**/api/v1/users*'
+    file: .capture/frontier-users.json
+  - match: '**/api/v1/approvals*'
+    file: .capture/frontier-approvals.json
   - match: '**/api/v1/approvals*status=pending*'
     file: .capture/frontier-approvals-waiting.json
+  - match: '**/api/v1/approvals/0193a1c2-7c1e-7d5e-9f00-000000000001*'
+    file: .capture/frontier-approval.json
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
     file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/inspection/live*'
+    file: .capture/frontier-approval-live.sse
   callouts:
   - target: main >> css=:is([role=tab], button):text-is('Waiting') >> nth=0
     side: bottom
   - target: thead :text-is('Held') >> visible=true
-    side: top
-  - target: thead :text-is('Because of') >> visible=true
     side: top
   - target: thead :text-is('Time left') >> visible=true
     side: top
@@ -107,18 +221,34 @@
     file: .capture/frontier-approvals.json
   - match: '**/api/v1/approvals*status=pending*'
     file: .capture/frontier-approvals-waiting.json
+  - match: '**/api/v1/approvals/0193a1c2-7c1e-7d5e-9f00-000000000001*'
+    file: .capture/frontier-approval.json
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
     file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/inspection/live*'
+    file: .capture/frontier-approval-live.sse
   callouts:
   - target: thead :text-is('Decision') >> visible=true
     side: top
-  - target: thead :text-is('Decided by') >> visible=true
+  - target: thead :text-is('Decided') >> visible=true
     side: top
   - target: thead :text-is('What happened then') >> visible=true
     side: top
@@ -131,18 +261,36 @@
   clock: '2026-12-05T23:32:40Z'
   wait_for: table tbody tr
   mocks:
+  - match: '**/api/v1/users*'
+    file: .capture/frontier-users.json
+  - match: '**/api/v1/approvals*'
+    file: .capture/frontier-approvals.json
   - match: '**/api/v1/approvals*status=pending*'
     file: .capture/frontier-approvals-waiting.json
   - match: '**/api/v1/approvals/0193a1c2-7c1e-7d5e-9f00-000000000001*'
     file: .capture/frontier-approval.json
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
   - match: '**/api/v1/security-policies/catalog*'
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
     file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/inspection/live*'
+    file: .capture/frontier-approval-live.sse
   steps:
   - click: table tbody tr >> nth=0
   - wait_for: role=dialog >> :text-is('Why it is held')
@@ -151,13 +299,13 @@
     side: right
   - target: role=dialog >> role=button[name='Deny']
     side: top
-  - target: role=dialog >> :text-is('Why it is held') >> nth=0
+  - target: role=dialog >> :text-is('The question that is held') >> nth=0
     side: left
-  - target: role=dialog >> :text-is('Where it comes from') >> nth=0
+  - target: role=dialog >> :text-is('Why it is held') >> nth=0
     side: left
   - target: role=dialog >> role=button[name=/More actions/]
     side: top
-  alt: A held question to the model with its state, the time left, the Deny and Approve buttons, why it is held and where it comes from
+  alt: A held question to the model with its state, the time left, the text that is held, the Deny and Approve buttons and why it is held
   caption: A held question
 
 # connected-apps/README.md
@@ -170,20 +318,36 @@
     file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/data-types*'
+    file: .capture/frontier-data-types.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/node-policies*'
     file: .capture/frontier-node-policies.json
   callouts:
   - target: main >> role=button[name='Connect an app']
     side: top
-  - target: thead :text-is('Short name') >> visible=true
+  - target: thead :text-is('Name') >> visible=true
     side: top
   - target: thead :text-is('Decided by') >> visible=true
     side: top
   - target: thead :text-is('Recognized by') >> visible=true
     side: top
+  - target: thead :text-is('State') >> visible=true
+    side: top
   - target: table tbody tr >> visible=true >> nth=-1
     side: bottom
-  alt: The Connected Apps page with the search box, the Connect an app button and the apps with their short name, the policies that decide for them and how they are recognized
+  alt: The Connected Apps page with the search box, the Connect an app button and the apps with their short name, their owner, the policies that decide for them, their decisions and how they are recognized
   caption: Connected Apps
 - file: frontier-app-sheet.webp
   route: /console/frontier/apps
@@ -192,10 +356,24 @@
   mocks:
   - match: '**/api/v1/apps*'
     file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/apps/a0*'
+    file: .capture/frontier-app.json
   - match: '**/api/v1/audit/search*'
     file: .capture/frontier-app-history.json
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/node-policies*'
     file: .capture/frontier-node-policies.json
   steps:
@@ -223,6 +401,18 @@
     file: .capture/frontier-connected-apps.json
   - match: '**/api/v1/security-policies*'
     file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/node-policies*'
     file: .capture/frontier-node-policies.json
   steps:

@@ -29,7 +29,7 @@ Open a policy and select **Try it**.
 
 ## Read the result
 
-The result has one part for the question and one for the answer, and the pipeline beside the panel marks the blocks that had a say.
+The result has one part for the question and one for the answer, and the pipeline beside the panel marks the parts that had a say.
 
 <figure><picture><source srcset="../.gitbook/assets/frontier-policy-try-result-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-policy-try-result.webp" alt="The result of a sample that says the question is blocked, with its risk, the checks that asked for it and their actions"></picture><figcaption><p>The result of a sample</p></figcaption></figure>
 

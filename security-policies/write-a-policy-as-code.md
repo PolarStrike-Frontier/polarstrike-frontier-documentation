@@ -22,8 +22,9 @@ Open a policy, then select **Code**.
 <figure><picture><source srcset="../.gitbook/assets/frontier-policy-code-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-policy-code.webp" alt="The Code view of a Security Policy with the YAML text, the save state and the list of problems below"></picture><figcaption><p>A Security Policy as code</p></figcaption></figure>
 
 1. Press Ctrl+Space to see what fits at the cursor: settings, checks, actions, conditions, models and tools. Hold the pointer over a word to read what it does.
-2. A mistake is underlined where it is, and listed under the editor with its line. Select one to go there.
-3. The save state says whether the text is stored. A text with a mistake is kept on screen and is not saved until it is right.
+2. The save state says whether the text is stored.
+
+A mistake is underlined where it is, and listed under the editor with its line. Select one to go there. A text with a mistake is kept on screen and is not saved until it is right.
 
 The builder and the text are one policy. A change in the builder is written into your text as the smallest edit, so your comments, your order and your blank lines stay. While the text has a mistake, the builder shows the last version it could read.
 
