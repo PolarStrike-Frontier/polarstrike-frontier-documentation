@@ -2,7 +2,7 @@
 description: "Describe sensitive data only you have, such as employee numbers, list values that are never hidden, and try what is found in a text."
 tags: [Frontier, Data Types, Sensitive data]
 publishedAt: "2026-12-12"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-13"
 ---
 
 # Data Types
@@ -69,8 +69,12 @@ It looks for your own data types and for the ones that come with the product. Na
 
 | Group | Kinds |
 | --- | --- |
-| **Every secret** | Passwords and keys in writing, AWS access keys, Google API keys and access tokens, GitHub tokens, Slack tokens, Stripe keys, keys of model providers, Azure connection strings, signed tokens (JWT), private keys. |
-| **All personal data** | Email addresses, phone numbers, US Social Security numbers, UK National Insurance numbers, payment card numbers, bank account numbers (IBAN), IP addresses, names of people, places, organizations. |
+| **Every secret** | Passwords, PINs and keys in writing, AWS access keys, Google API keys and access tokens, GitHub tokens, Slack tokens, Stripe keys, keys of model providers, Azure connection strings, signed tokens (JWT), private keys. |
+| **All personal data** | Email addresses, phone numbers, US Social Security numbers, UK National Insurance numbers, dates of birth, patient and medical record numbers, US Medicare numbers, UK NHS numbers, payment card numbers and their security codes, bank account numbers (IBAN), IP addresses, names of people, places, organizations. |
+
+Dates of birth, patient numbers and passwords look like any other date, number or word, so they are found where the text says what they are, such as `Date of birth: 12 March 1984`, `Patient number: 00482913` or `My password is Winter-Rain-42`. A password made of plain words is found after a colon or an equals sign, not in the middle of a sentence.
+
+In [Inspection](../inspection/inspect-a-conversation.md#what-is-never-shown) and in what is kept of a conversation, every one of them and your own data types are hidden, whatever a policy does with them. IP addresses, places and organizations stay readable there unless the policy hides them.
 
 ## Who can do what
 

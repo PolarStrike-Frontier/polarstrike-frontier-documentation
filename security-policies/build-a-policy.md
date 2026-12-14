@@ -2,7 +2,7 @@
 description: "Build a Security Policy part by part: the traffic it is for, rules, checks, sensitive data, models, tools, containment and what callers read."
 tags: [Frontier, Security Policies]
 publishedAt: "2026-12-12"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-13"
 ---
 
 # Build a policy
@@ -40,14 +40,14 @@ The policy opens as a draft at the top of the list. No gateway uses it until you
 
 ## Read the pipeline
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-policy-builder-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-policy-builder.webp" alt="The builder of a Security Policy with the bar that holds the views, the save state and the Try it button, the first stages of the pipeline, and the side panel with the last 24 hours and the ready rules"></picture><figcaption><p>A Security Policy in the builder</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-policy-builder-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-policy-builder.webp" alt="The builder of a Security Policy with the bar that holds the views, the save state and the Try it button, the traffic and request blocks of the pipeline, and the side panel with the last 24 hours and the ready rules"></picture><figcaption><p>A Security Policy in the builder</p></figcaption></figure>
 
 1. **Builder** and **Code** are two views of the same policy. A change in one is a change in the other. **Activity**, **Runs on** and **Versions** show [what it decided](read-what-a-policy-decided.md), [where it runs](choose-where-a-policy-runs.md) and [what was published](publish-a-policy.md#use-the-versions).
 2. The save state says whether your draft is stored. Every change is saved by itself, and the arrows next to it undo and redo.
 3. **Try it** runs the policy on a sample. See [Try a policy](try-a-policy.md).
 4. **Publish** puts the draft in force. See [Publish a policy](publish-a-policy.md).
-5. The line on the left is the way a request takes. Each stage holds what is decided there.
-6. **Rules**, **Checks** and **Sensitive data** are tables you change in place. Every other part says what it does now, and opens at the side when you select its name.
+5. The blocks stand in the order a request meets them, and the arrows show its way. Each block says what it does now.
+6. Select **Rules**, **Checks** or **Sensitive data** to open its table under the row, and change it there. Every other block opens its settings at the side.
 
 A panel beside the pipeline lists what is wrong, what happened in the last 24 hours, and **Ready rules** to add. On a small window it stands below the pipeline.
 
@@ -56,14 +56,14 @@ The stages stand in the order a request meets them:
 | Stage | Part | What it decides |
 | --- | --- | --- |
 | **Traffic** | **Applies to** | Which traffic the policy is for, and whether it enforces or only observes. |
-| **Request** | **Rules**, **Checks**, **Sensitive data**, **Trusted text** | What happens to a question before the model reads it. |
+| **Request** | **Rules**, **Checks** with **Trusted text**, **Sensitive data** | What happens to a question before the model reads it. |
 | **Model and tools** | **Model** | Which models may be used, how long an answer may be, and how much each caller may ask for. |
 | | **Tools** | Which tools the model may use, and which need a person. |
 | **Response** | **Rules**, **Checks**, **Sensitive data** | What happens to an answer before the caller reads it. |
 | **The whole conversation** | **Containment** | When a whole conversation is stopped. |
-| **What callers read** | **Messages** | What a caller gets when the policy answers in place of the model. |
+| | **What callers read** | What a caller gets when the policy answers in place of the model. |
 
-A part opens in a panel at the side. Press Esc, or close the panel, to go back. A part with a mistake is marked, and the panel on the right names every mistake. Select one to go there.
+Select a block again to close it. Press Esc, or close the panel, to leave the settings at the side. A block with a mistake is marked, and the panel on the right names every mistake. Select one to go there.
 
 ## Choose the traffic
 
@@ -85,9 +85,9 @@ Which gateways read the policy is not part of the draft. See [Choose where a pol
 
 ## Add rules
 
-Rules are for what the checks cannot know: which app may use a model, where requests may come from, what must never be asked. Select **Add rule** in **Request** or in **Response** and start with a blank rule or a ready one. You can also drag one from **Ready rules** at the side to its place in the table.
+Rules are for what the checks cannot know: which app may use a model, where requests may come from, what must never be asked. Select **Add rule** in **Request** or in **Response** to start with a blank rule, or open **Rules** and choose a ready one there. You can also drag one from **Ready rules** at the side: hold it over **Rules** to open the table, and drop it in its place.
 
-The table says for each rule when it applies, what it does, and how often it had a say in the last 24 hours. The switch in the row keeps a rule without using it. Select a rule to open it.
+Select **Rules** to see all of them. The table says for each rule when it applies, what it does, and how often it had a say in the last 24 hours. The switch in the row keeps a rule without using it. Select a rule to open it.
 
 Give the rule a **Name**, which is shown as the reason of a decision. **Ends by itself** stops an exception at a time you set, so it does not stay for ever. Then add conditions under **When**, and choose what happens under **Then**.
 
@@ -107,7 +107,7 @@ Rules are read from the top, and the first one that applies has the last word, u
 
 ## Set the checks
 
-A check looks for one kind of attack. The engine also says how sure it is, so each check has an action for **Sure**, **Fairly sure** and **Unsure**. Change them in the table.
+A check looks for one kind of attack. The engine also says how sure it is, so each check has an action for **Sure**, **Fairly sure** and **Unsure**. Select **Checks** and change them in the table.
 
 <figure><picture><source srcset="../.gitbook/assets/frontier-policy-checks-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-policy-checks.webp" alt="The Checks table of the Request stage with a switch for each check, an action for sure, fairly sure and unsure, and how often it was found"></picture><figcaption><p>Request checks</p></figcaption></figure>
 
@@ -115,13 +115,13 @@ A check looks for one kind of attack. The engine also says how sure it is, so ea
 2. The three actions say what happens when the engine is sure, fairly sure, or only suspects something.
 3. **24 hours** counts how often the check found something, whatever the policy made of it.
 
-**Trusted text**, below **Sensitive data**, holds text your own app adds to every request, such as its system prompt. The checks skip it and look at everything else. Use at least 12 characters, so an attack cannot hide behind it.
+**Trusted text**, the last line of **Checks** in **Request**, holds text your own app adds to every request, such as its system prompt. The checks skip it and look at everything else. Use at least 12 characters, so an attack cannot hide behind it.
 
 [Checks](../reference/enforcement-actions.md#checks) explains each one. To make a check find attacks on your own apps, add to the [Detection Library](../detection-library/README.md).
 
 ## Handle sensitive data
 
-**Sensitive data** in **Request** handles questions, and in **Response** answers.
+**Sensitive data** in **Request** handles questions, and in **Response** answers. Select it to open its table.
 
 <figure><picture><source srcset="../.gitbook/assets/frontier-policy-data-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-policy-data.webp" alt="The Sensitive data table of the Request stage with an action for each group, how values are hidden, and the exceptions below"></picture><figcaption><p>Data in the request</p></figcaption></figure>
 

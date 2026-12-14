@@ -2,7 +2,7 @@
 description: "Upload a new version of a detection model, try it on a few Nodes, roll it out to all, and go back when it finds too much or too little."
 tags: [Frontier, Detection Models]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-13"
 ---
 
 # Upload and roll out a model
@@ -58,11 +58,12 @@ Keep the sheet open until the upload is done. The Control Plane compares every f
 
 Select the model. **Versions** lists everything that was uploaded for it.
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-model-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-model.webp" alt="The page of a detection model with the version that is rolled out, how many Nodes run it, and the versions with their state, channel, upload time, size and notes"></picture><figcaption><p>The versions of a model</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-model-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-model.webp" alt="The page of a detection model with the version that is rolled out, how many Nodes run it, the versions with their state, channel, upload time, size and notes, and Upload a version beside the search"></picture><figcaption><p>The versions of a model</p></figcaption></figure>
 
 1. **Rolled out** and **On the Nodes** say what Nodes should run, and how many do.
 2. **State** is **Rolled out**, **Not rolled out yet** or **Earlier version**.
 3. Select a version for its menu: **Roll out** or **Roll back to**, **Download** and **Remove**.
+4. **Upload a version**, beside the search, adds a version of this model.
 
 Nodes take the version within two minutes and change to it while they keep working. Follow them under **Nodes**. Going back works the same way, and as fast.
 

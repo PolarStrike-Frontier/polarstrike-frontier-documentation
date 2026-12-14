@@ -2,7 +2,7 @@
 description: "Follow every conversation that passes your gateways as it happens, read one word by word, stop one, keep one for replay, and search the marks of attacks."
 tags: [Frontier, Inspection]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-13"
 ---
 
 # Inspection
@@ -43,7 +43,7 @@ A conversation is called by the app it comes from, with its own name below. When
 
 ## Open a kept conversation
 
-The texts of a conversation are only there for a while. **Keep for replay** on the page of a conversation keeps it. See [Keep and replay](inspect-a-conversation.md#keep-and-replay).
+The texts of a conversation are only there for a while. **Keep** on the page of a conversation keeps it. See [Keep and replay](inspect-a-conversation.md#keep-and-replay).
 
 <figure><picture><source srcset="../.gitbook/assets/frontier-inspection-kept-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-inspection-kept.webp" alt="The Kept view of Inspection with the search box and the kept conversations, their gateway, exchanges and when they were kept"></picture><figcaption><p>Inspection, Kept</p></figcaption></figure>
 
@@ -51,7 +51,7 @@ The texts of a conversation are only there for a while. **Keep for replay** on t
 2. Select a row to open the conversation and play it again.
 3. Tick conversations to delete them. Their texts are gone for good.
 
-Kept texts are encrypted where they are stored, and stay until somebody deletes them.
+Kept texts are encrypted where they are stored, and stay until somebody deletes them. Sensitive values are not in them. See [What is never shown](inspect-a-conversation.md#what-is-never-shown).
 
 ## Who can do what
 

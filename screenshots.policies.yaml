@@ -242,7 +242,7 @@
     side: left
   - target: '[data-part=''request.rules''] >> nth=0'
     side: right
-  alt: The builder of a Security Policy with the bar that holds the views, the save state and the Try it button, the first stages of the pipeline, and the side panel with the last 24 hours and the ready rules
+  alt: The builder of a Security Policy with the bar that holds the views, the save state and the Try it button, the traffic and request blocks of the pipeline, and the side panel with the last 24 hours and the ready rules
   caption: A Security Policy in the builder
 - file: frontier-policy-rule.webp
   route: /console/frontier/security/policies/p1
@@ -328,13 +328,14 @@
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   steps:
-  - scroll: '[data-part-of=''request.checks'']'
+  - click: '[data-part=''request.checks'']'
+  - scroll: '#policy-table-request-checks'
   callouts:
   - target: main >> role=switch[name=/^Prompt injection/]
     side: top
   - target: main >> role=button[name=/^Prompt injection, sure/]
     side: top
-  - target: '[data-part-of=''request.checks''] >> th:text-is(''24 hours'')'
+  - target: '#policy-table-request-checks >> th:text-is(''24 hours'')'
     side: top
   alt: The Checks table of the Request stage with a switch for each check, an action for sure, fairly sure and unsure, and how often it was found
   caption: Request checks
@@ -372,15 +373,16 @@
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   steps:
-  - scroll: '[data-part-of=''request.data'']'
+  - click: '[data-part=''request.data'']'
+  - scroll: '#policy-table-request-data'
   callouts:
-  - target: '[data-part-of=''request.data''] >> tbody tr >> nth=0 >> role=button >> nth=0'
+  - target: '#policy-table-request-data >> tbody tr >> nth=0 >> role=button >> nth=0'
     side: bottom
-  - target: '[data-part-of=''request.data''] >> role=button[name=''Add exception'']'
+  - target: '#policy-table-request-data >> role=button[name=''Add exception'']'
     side: top
-  - target: '[data-part-of=''request.data''] >> th:text-is(''Hidden'')'
+  - target: '#policy-table-request-data >> th:text-is(''Hidden'')'
     side: top
-  - target: '[data-part-of=''request.data''] >> th:text-is(''From'')'
+  - target: '#policy-table-request-data >> th:text-is(''From'')'
     side: top
   alt: The Sensitive data table of the Request stage with an action for each group, how values are hidden, and the exceptions below
   caption: Data in the request
@@ -471,7 +473,7 @@
     side: left
   - target: thead :text-is('Read before this one') >> visible=true
     side: top
-  - target: main >> role=button[name='Change']
+  - target: main >> role=button[name='Choose Node Policies']
     side: top
   - target: main :is(h2, h3):text-is('Gateways')
     side: left
@@ -511,7 +513,7 @@
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   steps:
-  - click: main >> role=button[name='Change']
+  - click: main >> role=button[name='Choose Node Policies']
   - wait_for: role=dialog
   callouts:
   - target: role=dialog >> role=radio[name=/^Every Node Policy/]

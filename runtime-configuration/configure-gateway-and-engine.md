@@ -129,7 +129,7 @@ These settings belong to the engine of the Node, for its own gateway and for the
 1. **Where detection models run** chooses the processor or a graphics card. With **GPU required**, a Node without one refuses requests instead of checking them without its models.
 2. **When the prompt model cannot answer** goes on with the signatures alone, goes on and warns, or refuses requests.
 3. **Attack signatures** lets a strong signature decide alone, or only support what the model found. **Support the model** makes fewer mistakes with texts that talk about attacks.
-4. **Prompt injection classifier** is a second, heavier model. It is skipped for traffic that is clearly harmless.
+4. **Prompt injection classifier** is a second, heavier model. It is skipped for text that is closer to an everyday message than to an attack. It also reads the last two and the last three messages of a conversation together, so an attack that is sent in pieces is found when its last piece arrives.
 5. **How sure each model must be** is for models that find too much or too little. Leave the fields empty to use the values of the model.
 
 | Setting | What it does |

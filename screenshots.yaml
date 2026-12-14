@@ -472,7 +472,9 @@
     side: top
   - target: table tbody tr >> visible=true >> nth=-1
     side: bottom
-  alt: The page of a detection model with the version that is rolled out, how many Nodes run it, and the versions with their state, channel, upload time, size and notes
+  - target: main >> role=button[name='Upload a version']
+    side: left
+  alt: The page of a detection model with the version that is rolled out, how many Nodes run it, the versions with their state, channel, upload time, size and notes, and Upload a version beside the search
   caption: The versions of a model
 
 # detection-models/README.md

@@ -27,6 +27,8 @@
     file: .capture/frontier-kept.json
   - match: '**/api/v1/inspection/iocs*'
     file: .capture/frontier-indicators.json
+  - match: '**/api/v1/inspection/iocs/*/sightings*'
+    file: .capture/frontier-indicator-sightings.json
   - match: '**/api/v1/forecast/**'
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/security-policies*'
@@ -89,6 +91,8 @@
     file: .capture/frontier-kept.json
   - match: '**/api/v1/inspection/iocs*'
     file: .capture/frontier-indicators.json
+  - match: '**/api/v1/inspection/iocs/*/sightings*'
+    file: .capture/frontier-indicator-sightings.json
   - match: '**/api/v1/forecast/**'
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/security-policies*'
@@ -149,6 +153,8 @@
     file: .capture/frontier-kept.json
   - match: '**/api/v1/inspection/iocs*'
     file: .capture/frontier-indicators.json
+  - match: '**/api/v1/inspection/iocs/*/sightings*'
+    file: .capture/frontier-indicator-sightings.json
   - match: '**/api/v1/forecast/**'
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/security-policies*'
@@ -203,6 +209,8 @@
     file: .capture/frontier-kept.json
   - match: '**/api/v1/inspection/iocs*'
     file: .capture/frontier-indicators.json
+  - match: '**/api/v1/inspection/iocs/*/sightings*'
+    file: .capture/frontier-indicator-sightings.json
   - match: '**/api/v1/forecast/**'
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/security-policies*'
@@ -221,6 +229,8 @@
     file: .capture/frontier-policy-catalog.json
   - match: '**/api/v1/apps*'
     file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/detection-library*'
+    file: .capture/frontier-library.json
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   callouts:
@@ -234,16 +244,147 @@
     side: top
   - target: thead :text-is('Risk') >> visible=true
     side: top
+  - target: thead :text-is('Times seen') >> visible=true
+    side: top
   - target: table tbody tr >> visible=true >> nth=-1
     side: bottom
-  alt: The AI indicators view of Inspection with the search box and the indicators with their severity, what was found, the decision, the risk, the model, the gateway and the time
+  alt: The AI indicators view of Inspection with the search box and the indicators with their severity, what was found, the decision, the risk, the model, the gateway, how often it was seen and when last
   caption: Inspection, AI indicators
+
+- file: frontier-indicator.webp
+  route: /console/frontier/security/inspection?view=indicators
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: table tbody tr >> visible=true
+  mocks:
+  - match: '**/api/v1/users*'
+    file: .capture/frontier-users.json
+  - match: '**/api/v1/security-policies/p*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/inspection/conversations/live*'
+    file: .capture/frontier-conversations.sse
+  - match: '**/api/v1/inspection/conversations*'
+    file: .capture/frontier-conversations.json
+  - match: '**/api/v1/inspection/live*'
+    file: .capture/frontier-conversation.sse
+  - match: '**/api/v1/quarantines*'
+    file: .capture/frontier-contained.json
+  - match: '**/api/v1/inspection/sessions*'
+    file: .capture/frontier-kept.json
+  - match: '**/api/v1/inspection/iocs*'
+    file: .capture/frontier-indicators.json
+  - match: '**/api/v1/inspection/iocs/*/sightings*'
+    file: .capture/frontier-indicator-sightings.json
+  - match: '**/api/v1/forecast/**'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/detection-library*'
+    file: .capture/frontier-library.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
+  - match: '**/api/v1/inspection/sessions/by-key*'
+    file: .capture/frontier-indicator-session.json
+  - match: '**/api/v1/inspection/sessions/0193a1c2-7c1e-7d5e-9f00-00000000e001/turns*'
+    file: .capture/frontier-indicator-turns.json
+  steps:
+  - click: table tbody tr >> nth=0
+  - wait_for: role=dialog >> :text-is('When it was sent')
+  - wait_for: role=dialog >> :text('maintenance mode')
+  callouts:
+  - target: role=dialog >> role=heading >> nth=0
+    side: left
+  - target: role=dialog >> :text-is('The text') >> nth=0
+    side: left
+  - target: role=dialog >> :text-is('What was found') >> nth=0
+    side: left
+  alt: An AI indicator open in a sheet with its title, the question that was sent and the signs of an attack found in it, with examples of each
+  caption: An AI indicator
+
+- file: frontier-indicator-fingerprint.webp
+  route: /console/frontier/security/inspection?view=indicators
+  clock: '2026-12-05T23:32:40Z'
+  wait_for: table tbody tr >> visible=true
+  mocks:
+  - match: '**/api/v1/users*'
+    file: .capture/frontier-users.json
+  - match: '**/api/v1/security-policies/p*'
+    file: .capture/frontier-policy.json
+  - match: '**/api/v1/audit/search*'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/inspection/conversations/live*'
+    file: .capture/frontier-conversations.sse
+  - match: '**/api/v1/inspection/conversations*'
+    file: .capture/frontier-conversations.json
+  - match: '**/api/v1/inspection/live*'
+    file: .capture/frontier-conversation.sse
+  - match: '**/api/v1/quarantines*'
+    file: .capture/frontier-contained.json
+  - match: '**/api/v1/inspection/sessions*'
+    file: .capture/frontier-kept.json
+  - match: '**/api/v1/inspection/iocs*'
+    file: .capture/frontier-indicators.json
+  - match: '**/api/v1/inspection/iocs/*/sightings*'
+    file: .capture/frontier-indicator-sightings.json
+  - match: '**/api/v1/forecast/**'
+    file: .capture/frontier-empty-list.json
+  - match: '**/api/v1/security-policies*'
+    file: .capture/frontier-policies.json
+  - match: '**/api/v1/security-policies/node-policies*'
+    file: .capture/frontier-sp-node-policies.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
+  - match: '**/api/v1/security-policies/breakdown*'
+    file: .capture/frontier-sp-breakdown.json
+  - match: '**/api/v1/security-policies/breakdown*policy_id=p1*'
+    file: .capture/frontier-sp-breakdown-one.json
+  - match: '**/api/v1/security-policies/match*'
+    file: .capture/frontier-sp-match.json
+  - match: '**/api/v1/security-policies/catalog*'
+    file: .capture/frontier-policy-catalog.json
+  - match: '**/api/v1/apps*'
+    file: .capture/frontier-connected-apps.json
+  - match: '**/api/v1/detection-library*'
+    file: .capture/frontier-library.json
+  - match: '**/api/v1/nodes*'
+    file: .capture/frontier-nodes.json
+  - match: '**/api/v1/inspection/sessions/by-key*'
+    file: .capture/frontier-indicator-session.json
+  - match: '**/api/v1/inspection/sessions/0193a1c2-7c1e-7d5e-9f00-00000000e001/turns*'
+    file: .capture/frontier-indicator-turns.json
+  steps:
+  - click: table tbody tr >> nth=0
+  - wait_for: role=dialog >> :text-is('When it was sent')
+  - wait_for: role=dialog >> :text('maintenance mode')
+  - scroll: role=dialog >> :text-is('When it was sent') >> nth=0
+  callouts:
+  - target: role=dialog >> :text-is('Fingerprint (SHA-256)') >> nth=0
+    side: left
+  - target: role=dialog >> :text-is('When it was sent') >> nth=0
+    side: left
+  alt: The lower part of an AI indicator's sheet, with what a threat intelligence source receives, its fingerprint and STIX pattern, and every time the text was sent
+  caption: What a threat intelligence source receives
 
 # inspection/inspect-a-conversation.md
 - file: frontier-conversation.webp
   route: /console/frontier/security/inspection/session?node_id=7a1e0c52-3b4d-4f6a-9c21-5d8e2f1a0b01&session_key=s-7f1c
   clock: '2026-12-05T23:32:40Z'
-  wait_for: main :text-is('Question')
+  wait_for: main :text-is('User')
   mocks:
   - match: '**/api/v1/users*'
     file: .capture/frontier-users.json
@@ -263,6 +404,8 @@
     file: .capture/frontier-kept.json
   - match: '**/api/v1/inspection/iocs*'
     file: .capture/frontier-indicators.json
+  - match: '**/api/v1/inspection/iocs/*/sightings*'
+    file: .capture/frontier-indicator-sightings.json
   - match: '**/api/v1/forecast/**'
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/security-policies*'
@@ -284,24 +427,24 @@
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   callouts:
-  - target: main :text-is('Watched') >> nth=0
+  - target: aside[aria-label='About this conversation'] >> :text-is('Watched') >> nth=0
     side: right
-  - target: main >> role=button[name='Contain']
-    side: bottom
+  - target: aside[aria-label='About this conversation'] >> role=button[name='Contain']
+    side: left
+  - target: aside[aria-label='About this conversation'] >> role=button[name='Hold still']
+    side: left
   - target: '[placeholder=''Search this conversation''] >> visible=true'
-    side: top
-  - target: main >> role=button[name='Hold still']
-    side: top
+    side: right
+  - target: aside[aria-label='About this conversation'] >> role=button[name=/^Exchanges/]
+    side: right
   - target: aside[aria-label='About this conversation'] >> :text-is('Risk') >> nth=0
-    side: left
-  - target: aside[aria-label='About this conversation'] >> :text-is('Who') >> nth=0
-    side: left
-  alt: A watched conversation with its state and the Contain button, the exchanges with the decision beside each, and the panel with its risk, who takes part, when, what was decided and what was found
+    side: right
+  alt: 'A watched conversation: the panel on the left with its state, its commands, the search, the filter and its risk, and the exchanges on the right as a chat between the user, the gateway and the model'
   caption: A conversation, watched live
 - file: frontier-conversation-exchange.webp
   route: /console/frontier/security/inspection/session?node_id=7a1e0c52-3b4d-4f6a-9c21-5d8e2f1a0b01&session_key=s-7f1c
   clock: '2026-12-05T23:32:40Z'
-  wait_for: main :text-is('Question')
+  wait_for: main :text-is('User')
   mocks:
   - match: '**/api/v1/users*'
     file: .capture/frontier-users.json
@@ -321,6 +464,8 @@
     file: .capture/frontier-kept.json
   - match: '**/api/v1/inspection/iocs*'
     file: .capture/frontier-indicators.json
+  - match: '**/api/v1/inspection/iocs/*/sightings*'
+    file: .capture/frontier-indicator-sightings.json
   - match: '**/api/v1/forecast/**'
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/security-policies*'
@@ -342,26 +487,24 @@
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   steps:
-  - scroll: main article:has(:text-is('Tool call')) >> nth=-1
+  - scroll: main article:has(:text('calls a tool')) >> nth=-1
   callouts:
-  - target: main article:has(:text-is('Tool call')) >> nth=-1 >> time
-    side: top
-  - target: main article:has(:text-is('Tool call')) >> nth=-1 >> :text-is('Hide values')
-    side: top
-  - target: main article:has(:text-is('Tool call')) >> nth=-1 >> :text-is('Question')
-    side: left
-  - target: main article:has(:text-is('Tool call')) >> nth=-1 >> :text-is('Tool call')
-    side: left
-  - target: main article:has(:text-is('Tool call')) >> nth=-1 >> :text-is('Answer')
-    side: left
-  - target: main article:has(:text-is('Tool call')) >> nth=-1 >> :text-is('Decision')
+  - target: main article:has(:text('calls a tool')) >> nth=-1 >> :text-is('User')
     side: right
-  alt: One exchange of a conversation with its number, time and model, the decision and its risk, the question, a tool call and the answer, and the reasons beside them
+  - target: main article:has(:text('calls a tool')) >> nth=-1 >> [data-slot=hidden-value] >> nth=0
+    side: top
+  - target: main article:has(:text('calls a tool')) >> nth=-1 >> [role=note] >> :text-is('Hide values')
+    side: left
+  - target: main article:has(:text('calls a tool')) >> nth=-1 >> :text-matches('calls a tool$') >> nth=0
+    side: left
+  - target: main article:has(:text('calls a tool')) >> nth=-1 >> :text-matches('^Answered in') >> nth=0
+    side: left
+  alt: 'One exchange as a chat: the user''s message on the right with a hidden card number, the gateway''s decision with what it hid from the model, the model''s tool call and its answer on the left'
   caption: One exchange
 - file: frontier-conversation-teach.webp
   route: /console/frontier/security/inspection/session?node_id=7a1e0c52-3b4d-4f6a-9c21-5d8e2f1a0b01&session_key=s-7f1c
   clock: '2026-12-05T23:32:40Z'
-  wait_for: main :text-is('Question')
+  wait_for: main :text-is('User')
   mocks:
   - match: '**/api/v1/users*'
     file: .capture/frontier-users.json
@@ -381,6 +524,8 @@
     file: .capture/frontier-kept.json
   - match: '**/api/v1/inspection/iocs*'
     file: .capture/frontier-indicators.json
+  - match: '**/api/v1/inspection/iocs/*/sightings*'
+    file: .capture/frontier-indicator-sightings.json
   - match: '**/api/v1/forecast/**'
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/security-policies*'
@@ -402,8 +547,7 @@
   - match: '**/api/v1/nodes*'
     file: .capture/frontier-nodes.json
   steps:
-  - click: main >> role=button[name='What to do with this question'] >> nth=2
-  - click: role=menuitem[name='Mark as an attack']
+  - click: main >> role=button[name='Mark as an attack'] >> nth=2
   - wait_for: role=dialog
   callouts:
   - target: role=dialog >> role=textbox[name=/^What it sounds like/]
@@ -417,7 +561,7 @@
 - file: frontier-conversation-replay.webp
   route: /console/frontier/security/inspection/sessions/0193a1c2-7c1e-7d5e-9f00-00000000f000
   clock: '2026-12-05T23:32:40Z'
-  wait_for: main :text-is('Question')
+  wait_for: main :text-is('User')
   mocks:
   - match: '**/api/v1/users*'
     file: .capture/frontier-users.json
@@ -437,6 +581,8 @@
     file: .capture/frontier-kept.json
   - match: '**/api/v1/inspection/iocs*'
     file: .capture/frontier-indicators.json
+  - match: '**/api/v1/inspection/iocs/*/sightings*'
+    file: .capture/frontier-indicator-sightings.json
   - match: '**/api/v1/forecast/**'
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/security-policies*'
@@ -467,7 +613,7 @@
   - click: main >> role=button[name='Replay']
   - wait_ms: 1500
   callouts:
-  - target: main >> role=button[name=/^(Replay|Pause|Play)/] >> nth=0
+  - target: main >> role=group[name='Replay'] >> role=button >> nth=0
     side: top
   - target: main >> role=slider
     side: top

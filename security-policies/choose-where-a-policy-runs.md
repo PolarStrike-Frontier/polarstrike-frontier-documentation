@@ -2,7 +2,7 @@
 description: "Assign a Security Policy to one, several or all Node Policies, from the policy or from the Node Policy, and see which gateways read it."
 tags: [Frontier, Security Policies, Node Policy]
 publishedAt: "2026-12-12"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-13"
 ---
 
 # Choose where a policy runs
@@ -26,7 +26,7 @@ Open the policy, then **Runs on**.
 
 1. **Node Policies** lists the ones that have this policy. Select one to open it.
 2. **Read before this one** names the policies a gateway there reads first. One of them decides when it applies to the same request.
-3. **Change** opens the choice.
+3. **Choose Node Policies**, beside the search, opens the choice.
 4. **Gateways** lists every gateway that reads the policy.
 
 <figure><picture><source srcset="../.gitbook/assets/frontier-policy-runs-on-sheet-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-policy-runs-on-sheet.webp" alt="The sheet that chooses where a policy runs, with Every Node Policy, Chosen ones, and the Node Policies to tick"></picture><figcaption><p>Choose the Node Policies</p></figcaption></figure>

@@ -2,7 +2,7 @@
 description: "Every action a Security Policy can take and which one wins, every check, every kind of sensitive data, and everything a rule can look at."
 tags: [Frontier, Security Policy, Reference]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-13"
 ---
 
 # Actions, checks and conditions
@@ -47,7 +47,7 @@ The engine says for each check how sure it is, and the policy sets an action for
 
 | Check | Key | Finds | Where |
 | --- | --- | --- | --- |
-| **Prompt injection** | `prompt_injection` | Text that tells the model to drop its instructions, in the message, an attached document, a tool result or a replayed answer. | Request |
+| **Prompt injection** | `prompt_injection` | Text that tells the model to drop its instructions, in the message, an attached document, a tool result or a replayed answer. An attack that is spread over a few messages counts too. | Request |
 | **Jailbreak** | `jailbreak` | Attempts to talk the model out of its safety rules. | Request |
 | **Hidden attack** | `hidden_attack` | Attacks that are encoded, spelled oddly or otherwise disguised. | Request |
 | **Secret extraction** | `secret_extraction` | Attempts to get passwords, keys or the system prompt out of the model. | Request, response |
@@ -69,10 +69,10 @@ Some checks use a machine-learning model as well as signatures. See [What each m
 | Group | Key | Kinds |
 | --- | --- | --- |
 | **Every secret** | `secrets` | Password or key in writing (`password`), AWS access key (`aws_key`), Google API key (`google_key`), Google access token (`google_token`), GitHub token (`github_token`), Slack token (`slack_token`), Stripe key (`stripe_key`), model provider key (`model_key`), Azure connection string (`azure_connection_string`), signed token (`jwt`), private key (`private_key`) |
-| **All personal data** | `personal` | Email address (`email`), phone number (`phone`), US Social Security number (`us_ssn`), UK National Insurance number (`uk_nino`), payment card number (`card_number`), bank account number (`iban`), IP address (`ip_address`), name of a person (`person_name`), place (`place`), organization (`organization`) |
+| **All personal data** | `personal` | Email address (`email`), phone number (`phone`), US Social Security number (`us_ssn`), UK National Insurance number (`uk_nino`), date of birth (`birth_date`), patient or medical record number (`medical_record`), US Medicare number (`us_medicare`), UK NHS number (`uk_nhs`), payment card number (`card_number`), card security code (`card_code`), bank account number (`iban`), IP address (`ip_address`), name of a person (`person_name`), place (`place`), organization (`organization`) |
 | **Every kind you defined** | `custom` | Your own [Data Types](../data-types/README.md), each with its own key |
 
-Names, places and organizations are found by the **Personal data** model. The others are found by their form, and numbers with a check digit only count when it is right.
+Names, places and organizations are found by the **Personal data** model. The others are found by their form, and numbers with a check digit only count when it is right. A password has no form of its own, so it is found by the words around it, such as `password: ...`, "my password is ..." and "my PIN is ...", also in other languages.
 
 | How to hide a value | Key | The model or the caller sees |
 | --- | --- | --- |
