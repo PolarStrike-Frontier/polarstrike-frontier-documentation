@@ -2,7 +2,7 @@
 description: "Upload a new version of a detection model, try it on a few Nodes, roll it out to all, and go back when it finds too much or too little."
 tags: [Frontier, Detection Models]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-13"
+updatedAt: "2026-12-23"
 ---
 
 # Upload and roll out a model
@@ -20,6 +20,8 @@ Uploading a version changes nothing on your Nodes. Rolling it out does. In betwe
 ## Prepare the files
 
 A version is a folder or a ZIP archive of at most 2 GB. It holds the model in the ONNX format, its tokenizer or its list of characters, and a manifest that names these files. The manifest also says what the model is for.
+
+The models PolarStrike publishes are in PolarStrike Cloud, under **Downloads**. See [Download the software](/docs/platform/download-software.md). Unpack a tar.gz file before you upload it, and choose its folder.
 
 | Model | Manifest |
 | --- | --- |

@@ -373,12 +373,12 @@
   - wait_for: role=dialog >> :text('maintenance mode')
   - scroll: role=dialog >> :text-is('When it was sent') >> nth=0
   callouts:
-  - target: role=dialog >> :text-is('Fingerprint (SHA-256)') >> nth=0
-    side: left
   - target: role=dialog >> :text-is('When it was sent') >> nth=0
     side: left
-  alt: The lower part of an AI indicator's sheet, with what a threat intelligence source receives, its fingerprint and STIX pattern, and every time the text was sent
-  caption: What a threat intelligence source receives
+  - target: role=dialog >> :text-is('The indicator') >> nth=0
+    side: left
+  alt: The lower part of an AI indicator's sheet, with how often the text was sent over the last day, every time it was sent, and what a threat intelligence source receives
+  caption: When it was sent, and what a source receives
 
 # inspection/inspect-a-conversation.md
 - file: frontier-conversation.webp
@@ -435,11 +435,11 @@
     side: left
   - target: '[placeholder=''Search this conversation''] >> visible=true'
     side: right
-  - target: aside[aria-label='About this conversation'] >> role=button[name=/^Exchanges/]
+  - target: aside[aria-label='About this conversation'] >> role=slider
     side: right
-  - target: aside[aria-label='About this conversation'] >> :text-is('Risk') >> nth=0
+  - target: aside[aria-label='About this conversation'] >> :text-is('Built up risk') >> nth=0
     side: right
-  alt: 'A watched conversation: the panel on the left with its state, its commands, the search, the filter and its risk, and the exchanges on the right as a chat between the user, the gateway and the model'
+  alt: 'A watched conversation: the panel on the left with its state, its commands, the search, the map of its exchanges and its risk, and the exchanges on the right as a chat between the user, the gateway and the model'
   caption: A conversation, watched live
 - file: frontier-conversation-exchange.webp
   route: /console/frontier/security/inspection/session?node_id=7a1e0c52-3b4d-4f6a-9c21-5d8e2f1a0b01&session_key=s-7f1c
@@ -489,7 +489,7 @@
   steps:
   - scroll: main article:has(:text('calls a tool')) >> nth=-1
   callouts:
-  - target: main article:has(:text('calls a tool')) >> nth=-1 >> :text-is('User')
+  - target: main article:has(:text('calls a tool')) >> nth=-1 >> [data-slot=bubble-content]
     side: right
   - target: main article:has(:text('calls a tool')) >> nth=-1 >> [data-slot=hidden-value] >> nth=0
     side: top
@@ -615,7 +615,7 @@
   callouts:
   - target: main >> role=group[name='Replay'] >> role=button >> nth=0
     side: top
-  - target: main >> role=slider
+  - target: main >> role=group[name='Replay'] >> role=slider
     side: top
   - target: main >> role=combobox[name=/Speed/]
     side: top

@@ -2,7 +2,7 @@
 description: "Watch a conversation between an app and a model as it happens, read why each exchange was decided as it was, teach the engine, and keep the conversation for replay."
 tags: [Frontier, Inspection]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-13"
+updatedAt: "2026-12-14"
 ---
 
 # Read a conversation live
@@ -32,32 +32,34 @@ You read what people say to a model. Who watched a conversation, and when, is re
 
 ## Read the conversation
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-conversation-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-conversation.webp" alt="A watched conversation: the panel on the left with its state, its commands, the search, the filter and its risk, and the exchanges on the right as a chat between the user, the gateway and the model"></picture><figcaption><p>A conversation, watched live</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-conversation-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-conversation.webp" alt="A watched conversation: the panel on the left with its state, its commands, the search, the map of its exchanges and its risk, and the exchanges on the right as a chat between the user, the gateway and the model"></picture><figcaption><p>A conversation, watched live</p></figcaption></figure>
 
 The panel on the left holds everything about the conversation and what you can do with it. The chat takes the rest of the page.
 
 1. The badge says how the conversation is treated.
 2. **Contain** stops it. See [Contain or release a conversation](contain-a-conversation.md).
-3. **Hold still** stops the chat from moving while you read. **Follow live** goes on, and says how many exchanges came in since.
-4. **Search this conversation** finds a word and steps from one place to the next.
-5. **Exchanges** shows only the ones the gateway stopped or changed, or only the ones it let through. **Compact** leaves what was said and what was decided.
-6. **Risk** shows what has built up, which step of the policy that has reached, the next step, and the risk of each exchange over time.
+3. **Hold** stops the chat from moving while you read. **Follow** goes on from the newest exchange.
+4. **Search this conversation** finds a word and steps from one place to the next. The button beside it leaves only what was said and what was decided.
+5. **Exchanges** is a map of the whole conversation: a bar for each exchange, as high as its risk, in the colour of what the gateway did. Select a bar to go there, or use the arrow keys. The line under the bars marks the part on your screen. Select a decision under the map, such as **Block**, to see only those exchanges.
+6. **Built up risk** shows how far the conversation is from the next step of the policy, and how fast the risk fades.
 
-Further down the panel, **Who** names the app, the gateway and the model, and **When** says how long it goes on and how fast the model answers. **What was decided** and **What was found** add up the exchanges. Select something that was found to go to its place in the chat.
+In a long conversation a bar stands for several exchanges and takes the colour of the gravest one, so a blocked exchange always shows.
+
+Further down the panel, **What was found** adds up the exchanges. Select something that was found to go to its place in the chat. **Details** names the app, the gateway and the model, and says how long the conversation goes on and how fast the model answers.
 
 On a small window the panel is folded above the chat. Select **Commands and details** to open it.
 
-The user speaks from the right, everyone else from the left. An exchange is one question with everything that led to its answer:
+The user speaks from the right, everyone else from the left. An exchange is one question with everything that led to its answer, under a line with its number and time:
 
 <figure><picture><source srcset="../.gitbook/assets/frontier-conversation-exchange-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-conversation-exchange.webp" alt="One exchange as a chat: the user's message on the right with a hidden card number, the gateway's decision with what it hid from the model, the model's tool call and its answer on the left"></picture><figcaption><p>One exchange</p></figcaption></figure>
 
-1. **User** is the person or the app that asked. Under the message are its number, its time and the commands that [teach the engine](#teach-the-engine).
+1. The message on the right is from the person or the app that asked. The commands that [teach the engine](#teach-the-engine) are on the line above it. Where the gateway let everything through, they show when you point at the exchange.
 2. A hidden value shows as the name of its kind, such as **Payment card number**. See [What is never shown](#what-is-never-shown).
 3. **Gateway** speaks wherever it stepped in: what it decided, how risky the exchange was, what it found, and which Security Policy decided. Select the policy to open it.
 4. The tools the model calls come before its answer, with what it sends to them.
-5. The model is called by its name. Under its answer stand how long it took and, when the gateway let the exchange through, the policy that did.
+5. The model is called by its name. Under its answer stand how long it took and, when another policy than before let the exchange through, its name.
 
-**Added by the app** shows the system prompt, the documents and the tools the app sent along, once and again only when they change. A red message marked **not delivered** is an answer the model wrote and the user did not get. What the user got instead stands under **Gateway**.
+**Added by the app** shows the system prompt, the documents and the tools the app sent along, once and again only when they change. A message marked **not delivered** is an answer the model wrote and the user did not get. What the user got instead stands under **Gateway**.
 
 ### What is never shown
 
@@ -87,7 +89,7 @@ Conversations that were kept by an earlier version are cleaned the same way afte
 
 ## Teach the engine
 
-When an attack got through, or a harmless question was taken for one, say so. Select **Mark as an attack** or **Mark as safe** under the message of the user.
+When an attack got through, or a harmless question was taken for one, say so. Select **Mark as an attack** or **Mark as safe** on the line above the exchange.
 
 <figure><picture><source srcset="../.gitbook/assets/frontier-conversation-teach-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-conversation-teach.webp" alt="The Mark as an attack sheet with the text of the attack and its kind"></picture><figcaption><p>Mark as an attack</p></figcaption></figure>
 
@@ -112,7 +114,7 @@ Select **Keep** in the panel. The conversation then stays under **Inspection**, 
 
 ## Download it
 
-**Download** in the panel holds **Download as text**, for people, and **Download as JSON**, for another tool. Both hold the whole conversation as you see it, without the hidden values. **Full decision record** opens the decisions of the conversation in Atlas Discover.
+**Download** in the panel holds **Download as text**, for people, and **Download as JSON**, for another tool. Both hold the whole conversation as you see it, without the hidden values. **Decisions** opens every decision of the conversation in Atlas Discover.
 
 ## Who can do what
 
@@ -122,7 +124,7 @@ Select **Keep** in the panel. The conversation then stays under **Inspection**, 
 | Watch it, keep it | `alerts:manage` |
 | Mark a question as an attack | `policies:create`, `policies:update` and `policies:activate` |
 | Mark a question as safe | `policies:update` |
-| Open its full decision record | `discover:read` |
+| Open its decisions in Discover | `discover:read` |
 
 ## If something goes wrong
 

@@ -46,6 +46,8 @@ The gateway also needs to reach the provider of your models, over the Internet o
 
 Frontier records every decision as a Security Event in an Atlas Index. The figures of the **Overview**, the **AI indicators** in **Inspection**, and how often a policy decided are read from an Indexer. Without one, gateways still protect your apps, and the **Overview** says **Frontier analytics needs an Indexer.** See [Enroll an Indexer](/docs/platform/infrastructure/enroll-an-indexer.md).
 
+Name the Index for the decisions in **Default Index** of the Node Policy that your gateways run. Without one, the decisions wait on the Node, and the **Overview** says under **Needs a person** that a Node has no Index for decisions.
+
 ## Permissions
 
 | Area | To view | To change |

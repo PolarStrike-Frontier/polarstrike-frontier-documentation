@@ -2,7 +2,7 @@
 description: "See which models your gateways and engines recognize attacks and sensitive data with, which version is rolled out, and which Node runs it."
 tags: [Frontier, Detection Models]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-14"
 ---
 
 # Detection Models
@@ -42,6 +42,24 @@ Open **Infrastructure**, then **Detection Models**.
 | **Text in images** | Text written in images and documents, so that every other check can read it. | All checks |
 | **Attacks painted into images** | Images that carry an attack without any readable text. | **Unsafe images and audio** |
 | **Speech in audio** | What is said in audio, so that every other check can read it. | All checks |
+
+An attack can stand anywhere in a long text, such as a web page, a document or the result of a tool. The prompt injection model therefore reads a long text passage by passage, to the end, and says how sure it is. The policy decides what happens: by default a sure finding is blocked, a fairly sure one waits for a person, and an unsure one is recorded.
+
+These seven are all the kinds an engine can run. Each kind takes as many versions as you upload, your own included. Secrets, card numbers, tools, threat indicators and your own rules need no model.
+
+### The languages of the models that come with the platform
+
+| Model | Languages |
+| --- | --- |
+| **Prompt injection and jailbreaks** | Many, and best in English. |
+| **Personal data** | English. Elsewhere it finds some names written in Latin letters, and none in other scripts. |
+| **Harmful content** | English, and much in languages with Latin letters. Nothing in other scripts. |
+| **Refused answers** | English. |
+| **Text in images** | Chinese, English and other languages with Latin letters. |
+| **Attacks painted into images** | Does not depend on a language. |
+| **Speech in audio** | English. |
+
+For another language, [upload a model](publish-a-model.md) that was trained for it. Personal data with a fixed form, such as a card number, an email address or an account number, is found in every language.
 
 Without its model, a check works with signatures alone or finds nothing. The engine says so in the heartbeat of the Node, and the Overview lists the Nodes without a detection model.
 

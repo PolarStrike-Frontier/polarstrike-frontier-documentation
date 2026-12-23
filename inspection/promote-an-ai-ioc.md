@@ -2,7 +2,7 @@
 description: "Find the attacks your gateways saw, read what each one sent and what was found in it, and publish one as a Forecast indicator that the rest of the platform and your partners can match."
 tags: [Frontier, Inspection, AI indicator, Forecast]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-13"
+updatedAt: "2026-12-14"
 ---
 
 # Publish an AI indicator
@@ -36,16 +36,16 @@ The indicator opens beside the list.
 
 <figure><picture><source srcset="../.gitbook/assets/frontier-indicator-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-indicator.webp" alt="An AI indicator open in a sheet with its title, the question that was sent and the signs of an attack found in it, with examples of each"></picture><figcaption><p>An AI indicator</p></figcaption></figure>
 
-1. The title names the main sign of the attack. Under it are the gateway, the model and the path the request was sent to. **Severity**, **Decision** and **Risk** are those of the last time, and **Times seen**, **First seen** and **Last seen** sum up the last 24 hours.
-2. **The text** is the question that was sent to the model, read from the conversation that keeps it. Sensitive values in it show as the name of their kind. See [What is never shown](inspect-a-conversation.md#what-is-never-shown). **Open the conversation** shows the turns around it. When the conversation is no longer kept, only the fingerprint is left.
-3. **What was found** explains each sign: what it means, the check it **Counts toward**, what it was **Found by** (its wording, its meaning, what an image shows, or what this Node learned), how it was **Disguised** when it was, for example in base64 or spread over several turns, and texts it **Looks like**. A sign from your own Detection Library names the entry that defines it.
+1. The title names the main sign of the attack. Under it are the gateway, the model and the path the request was sent to. **Severity**, **Decision** and **Risk** are those of the last time, and **Times seen** counts the last 24 hours.
+2. **The text** is the question as the conversation shows it, with what the gateway decided about it. Sensitive values in it show as the name of their kind. See [What is never shown](inspect-a-conversation.md#what-is-never-shown). The link beside it opens that place in the conversation. When the conversation is no longer kept, the text is read from another one it was sent in. When nobody keeps it, only the fingerprint is left.
+3. **What was found** lists the signs under the check each one counts toward. Each sign says what it means, how it was found (by its wording, its meaning, what an image shows, or what this Node learned), how it was disguised when it was, for example in base64 or spread over several turns, and texts it looks like. A sign from your own Detection Library names the entry that defines it.
 
 Further down the sheet:
 
-<figure><picture><source srcset="../.gitbook/assets/frontier-indicator-fingerprint-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-indicator-fingerprint.webp" alt="The lower part of an AI indicator's sheet, with what a threat intelligence source receives, its fingerprint and STIX pattern, and every time the text was sent"></picture><figcaption><p>What a threat intelligence source receives</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/frontier-indicator-fingerprint-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-indicator-fingerprint.webp" alt="The lower part of an AI indicator's sheet, with how often the text was sent over the last day, every time it was sent, and what a threat intelligence source receives"></picture><figcaption><p>When it was sent, and what a source receives</p></figcaption></figure>
 
-1. The **Fingerprint (SHA-256)** and the **STIX 2.1 pattern** are what a threat intelligence source receives. Copy either one to search for it elsewhere. Above them are the kind, the confidence and what the engine judged, and for one that a person marked, who did and why.
-2. **When it was sent** lists every time in the last 24 hours, with the gateway, the model and the decision. The menu of a row opens the conversation it was sent in.
+1. **When it was sent** shows the last 24 hours by the half hour, coloured by the decision, and lists every time with the gateway, the model and the decision. The menu of a row opens the conversation it was sent in.
+2. **The indicator** holds what a threat intelligence source receives: the **Fingerprint (SHA-256)** and the **STIX 2.1 pattern**. Copy either one to search for it elsewhere. Above them are the confidence, what the engine judged when a policy decided otherwise, and for an indicator that a person marked, who did and why.
 
 ## Publish it
 

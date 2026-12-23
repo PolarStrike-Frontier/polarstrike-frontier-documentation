@@ -393,7 +393,7 @@
   callouts:
   - target: main >> role=combobox[name=/^Where detection models run/]
     side: left
-  - target: main >> role=combobox[name=/^When the prompt model cannot answer/]
+  - target: main >> role=combobox[name=/^When a detection model cannot answer/]
     side: right
   - target: main >> role=combobox[name=/^Attack signatures/]
     side: left

@@ -43,6 +43,12 @@ A policy with a gateway has the sections **Gateway**, **Conversations** and **Re
 
 The first part of **Gateway** is **Routes**. See [Route models to their providers](route-to-models.md).
 
+## Index for the decisions
+
+In **Core Runtime**, under **Telemetry**, choose in **Default Index** where the gateway writes what it decides. Create an Index for it first, see [Manage Indexes](/docs/atlas/data-management/indexes.md). Without one, the decisions wait on the Node, and the figures of the **Overview** stay as they were.
+
+One Node can use another Index: open the Node, then **Telemetry**, then **Change settings**.
+
 ## Listener and limits
 
 | Setting | What it does |
@@ -127,7 +133,7 @@ These settings belong to the engine of the Node, for its own gateway and for the
 <figure><picture><source srcset="../.gitbook/assets/frontier-nodepolicy-engine-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-nodepolicy-engine.webp" alt="The Engine section of a Node Policy with where the models run, what happens when a model cannot answer, and how sure each model must be"></picture><figcaption><p>Engine</p></figcaption></figure>
 
 1. **Where detection models run** chooses the processor or a graphics card. With **GPU required**, a Node without one refuses requests instead of checking them without its models.
-2. **When the prompt model cannot answer** goes on with the signatures alone, goes on and warns, or refuses requests.
+2. **When a detection model cannot answer** goes on without it, goes on and warns, or refuses requests. The record of the request names the model that did not read it.
 3. **Attack signatures** lets a strong signature decide alone, or only support what the model found. **Support the model** makes fewer mistakes with texts that talk about attacks.
 4. **Prompt injection classifier** is a second, heavier model. It is skipped for text that is closer to an everyday message than to an attack. It also reads the last two and the last three messages of a conversation together, so an attack that is sent in pieces is found when its last piece arrives.
 5. **How sure each model must be** is for models that find too much or too little. Leave the fields empty to use the values of the model.
@@ -164,6 +170,7 @@ Nodes apply the settings while they run. No request is refused for it, also not 
 | **Fix the highlighted fields before saving.** | A value is missing or out of range. | Correct the marked field. |
 | **Save or discard your changes first.** | Something is not saved yet. | Select **Save draft** or **Discard changes**. |
 | **A newer revision exists. Discard changes to load it first.** | Somebody saved the policy after you opened it. | Select **Discard changes**, then make your change again. |
+| The **Overview** says that a Node has no Index for decisions | The policy of the Node names no **Default Index**. | Choose one under **Telemetry**, then publish. What waited is written then. |
 | Apps read that a request could not be checked | No engine answers, and **Stop requests when no engine answers** is on. | Check the engines under **Fabric**, then the pool. |
 
 ## Next steps
