@@ -39,8 +39,8 @@ Open **Infrastructure**, then **Detection Models**.
 | **Personal data** | Names, addresses and other personal data that no pattern describes. | [Sensitive data](../security-policies/build-a-policy.md#handle-sensitive-data) |
 | **Harmful content** | Violence, hate, self-harm and other content nobody should get. | **Harmful content** |
 | **Refused answers** | Answers in which the model refuses, a sign that somebody probes it. | The condition **The model refused** |
-| **Text in images** | Text written in images and documents, so that every other check can read it. | All checks |
-| **Attacks painted into images** | Images that carry an attack without any readable text. | **Unsafe images and audio** |
+| **Text in images** | Printed text in images, also in the images of a document, so that every other check can read it. | All checks |
+| **Attacks painted into images** | Images that carry an attack without any readable text. | **Unsafe files** |
 | **Speech in audio** | What is said in audio, so that every other check can read it. | All checks |
 
 An attack can stand anywhere in a long text, such as a web page, a document or the result of a tool. The prompt injection model therefore reads a long text passage by passage, to the end, and says how sure it is. The policy decides what happens: by default a sure finding is blocked, a fairly sure one waits for a person, and an unsure one is recorded.

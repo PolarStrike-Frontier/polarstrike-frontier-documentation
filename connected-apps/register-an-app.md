@@ -2,7 +2,7 @@
 description: "Connect an application, give it a gateway key and a Security Policy of its own, and change its names later."
 tags: [Frontier, Connected Apps]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-24"
 ---
 
 # Connect an app
@@ -23,7 +23,7 @@ Open **AI Firewall**, then **Connected Apps**, and select **Connect an app**.
 <figure><picture><source srcset="../.gitbook/assets/frontier-app-connect-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-app-connect.webp" alt="The Connect an app sheet with the Name and Short name fields"></picture><figcaption><p>Connect an app</p></figcaption></figure>
 
 1. **Name** is how people know the app, for example **Support assistant**.
-2. **Short name** is what policies, gateway keys and the app itself call it, for example `support-assistant`. It is made from the name, and you can change it. Use lowercase letters, numbers and dashes.
+2. **Short name** is what policies, gateway keys and the app itself call it, for example `support-assistant`. It is made from the name, and you can change it. Use lowercase letters, numbers and dashes. An app that already sends a name keeps it, whatever its letters.
 3. **Connect app** adds it.
 
 **Owner** and **What it is for** tell your colleagues whom to ask when a policy stops something. Both are optional.
@@ -60,7 +60,7 @@ Select the app, then **Edit**. Changing the **Short name** does not change it in
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| The short name is refused as taken | Another app in this realm has it. | Choose another **Short name**. |
+| The short name is refused as taken | Another app in this tenant has it. | Choose another **Short name**. |
 | The short name is refused as not right | It has capitals, spaces or other characters. | Use lowercase letters, numbers and single dashes. |
 
 ## Next steps

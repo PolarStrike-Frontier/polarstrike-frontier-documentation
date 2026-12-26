@@ -29,7 +29,7 @@ Open **AI Firewall**, then **Data Types**.
 4. **In questions** and **In answers** say what the policies in force do with it. Where they differ, the number of policies stands beside each way.
 5. **Found in 24 h** counts how often it turned up.
 
-Select a kind that comes with the product to see what each policy does with it. Select one of your own to change it. The filter **Policies** keeps the kinds that some policy handles, or the ones every policy lets through.
+Select a kind that comes with Frontier to see what each policy does with it. Select one of your own to change it. The filter **Policies** keeps the kinds that some policy handles, or the ones every policy lets through.
 
 ## Add a data type
 
@@ -63,7 +63,7 @@ Open **Try a text**.
 3. **What is found** shows the same text with the sensitive parts marked.
 4. The table has a row for each value: its kind, how many times it is there, and what your policies do with it in questions and in answers.
 
-It looks for your own data types and for the ones that come with the product. Names, places and organizations are found by a [detection model](../detection-models/README.md) on the Node, so this view does not mark them. Use [Try it](../security-policies/try-a-policy.md) in a policy for those.
+It looks for your own data types and for the ones that come with Frontier. Names, places and organizations are found by a [detection model](../detection-models/README.md) on the Node, so this view does not mark them. Use [Try it](../security-policies/try-a-policy.md) in a policy for those.
 
 ## Data found without setup
 
@@ -81,7 +81,8 @@ In [Inspection](../inspection/inspect-a-conversation.md#what-is-never-shown) and
 | Action | Permission |
 | --- | --- |
 | See the data types | `policies:read` |
-| Add, change or delete one, change the values that are never hidden | `policies:update` |
+| Add or change one, change the values that are never hidden | `policies:activate`, because it counts as soon as it is saved |
+| Delete one | `policies:manage` |
 | Try a text | `policies:test` |
 
 ## If something goes wrong

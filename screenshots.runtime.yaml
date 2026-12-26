@@ -1,5 +1,5 @@
 # Screenshots for the Frontier documentation space: Runtime Configuration.
-# Captured from the local stack by scripts/docs/capture_docs_screenshots.py. An entry answers the Console's reads in the
+# Captured from the local stack by polarstrike-tests/scripts/docs/capture_docs_screenshots.py. An entry answers the Console's reads in the
 # capture browser only (mocks under .capture/, written for the entry's clock). Each entry also captures the dark variant
 # (<file stem>-dark.webp).
 
@@ -22,7 +22,7 @@
     side: top
   - target: role=button[name='Export']
     side: bottom
-  alt: The Fabric tab of Runtime Configuration with the Nodes healthy, Need attention and Offline counters, the topology from applications to Nodes to the Control Plane, and the Nodes table
+  alt: The Fabric tab of Runtime Configuration with the Nodes healthy, Need attention and Offline counters, the topology from applications to Nodes to the Control Plane, and the Export button
   caption: Runtime Configuration, Fabric
 
 # runtime-configuration/README.md
@@ -76,8 +76,6 @@
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
     file: .capture/frontier-node-policy.json
-  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
-    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/runtime-pools*'
     file: .capture/frontier-pools.json
   - match: '**/api/v1/runtime-pools/*/members*'
@@ -134,8 +132,6 @@
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
     file: .capture/frontier-node-policy.json
-  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
-    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/runtime-pools*'
     file: .capture/frontier-pools.json
   - match: '**/api/v1/runtime-pools/*/members*'
@@ -188,8 +184,6 @@
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
     file: .capture/frontier-node-policy.json
-  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
-    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/runtime-pools*'
     file: .capture/frontier-pools.json
   - match: '**/api/v1/runtime-pools/*/members*'
@@ -244,8 +238,6 @@
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
     file: .capture/frontier-node-policy.json
-  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
-    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/runtime-pools*'
     file: .capture/frontier-pools.json
   - match: '**/api/v1/runtime-pools/*/members*'
@@ -306,8 +298,6 @@
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
     file: .capture/frontier-node-policy.json
-  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
-    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/runtime-pools*'
     file: .capture/frontier-pools.json
   - match: '**/api/v1/runtime-pools/*/members*'
@@ -362,8 +352,6 @@
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
     file: .capture/frontier-node-policy.json
-  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
-    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/runtime-pools*'
     file: .capture/frontier-pools.json
   - match: '**/api/v1/runtime-pools/*/members*'
@@ -422,8 +410,6 @@
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
     file: .capture/frontier-node-policy.json
-  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
-    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/runtime-pools*'
     file: .capture/frontier-pools.json
   - match: '**/api/v1/runtime-pools/*/members*'
@@ -476,8 +462,6 @@
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001'
     file: .capture/frontier-node-policy.json
-  - match: '**/api/v1/node-policies/0193a1c2-7c1e-7d5e-9f00-00000000c001/assignments*'
-    file: .capture/frontier-empty-list.json
   - match: '**/api/v1/runtime-pools*'
     file: .capture/frontier-pools.json
   - match: '**/api/v1/runtime-pools/*/members*'

@@ -2,12 +2,12 @@
 description: "Find the permission every Frontier page and action needs, and which built-in roles hold it."
 tags: [Frontier, Permissions, Reference]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-24"
 ---
 
 # Permissions
 
-Every Frontier page and action needs a named permission, for example `policies:activate`. You get permissions through the roles assigned to you in a realm. This page lists the permission for each navigation item and action, and the built-in roles that hold them.
+Every Frontier page and action needs a named permission, for example `policies:activate`. You get permissions through the roles assigned to you in a tenant. This page lists the permission for each navigation item and action, and the built-in roles that hold them.
 
 | You want to | Read |
 | --- | --- |
@@ -38,7 +38,6 @@ Permission names on this page are spelled as on **Identity & Access**, **Permiss
 | **Connected Apps** | AI Firewall | `apps:read` |
 | **Runtime Configuration** | Infrastructure | `nodes:read` |
 | **Detection Models** | Infrastructure | `nodes:read` |
-| **Settings** | Settings | `nodes:read` |
 
 ## Actions
 
@@ -53,8 +52,8 @@ Permission names on this page are spelled as on **Identity & Access**, **Permiss
 | Mark a question as safe | `policies:update`, because it changes the draft of a policy |
 | See Security Policies, their versions, where they run and what they decided, the **Detection Library** and **Data Types** | `policies:read` |
 | Create or copy a policy, create an attack pattern or a threat list | `policies:create` |
-| Change a draft, the name or the order of policies, bring back an old version, create and change data types | `policies:update` |
-| Publish a policy, choose the Node Policies it runs on, turn a policy, a pattern or a list on or off, change a pattern or a list that is on | `policies:activate` |
+| Change a draft or the name of a policy, bring back an old version | `policies:update` |
+| Publish a policy, change the order of policies, choose the Node Policies they run on, turn a policy, a pattern or a list on or off, change a pattern or a list that is on, add or change a data type, change the values that are never hidden | `policies:activate` |
 | Use **Try it** in a policy, find the policy that decides a request, try a text on a data type | `policies:test` |
 | Delete a policy, a pattern, a list or a data type | `policies:manage` |
 | See **Approvals** | `approvals:read` |
@@ -64,8 +63,8 @@ Permission names on this page are spelled as on **Identity & Access**, **Permiss
 | Connect an app | `apps:create` |
 | Change an app | `apps:update` |
 | Delete an app | `apps:delete` |
-| See **Runtime Configuration**, **Detection Models** and **Settings**, download a model | `nodes:read` |
-| Change and publish Node Policies with their routes and keys, change runtime pools and Node settings | `nodes:manage` |
+| See **Runtime Configuration** and **Detection Models**, download a model | `nodes:read` |
+| Change and publish Node Policies with their routes and keys, change runtime pools | `nodes:manage` |
 | Upload, roll out or remove a detection model | `releases:manage` |
 | Open decisions in Discover | `discover:read` (an Atlas permission) |
 
@@ -75,8 +74,8 @@ Role names are spelled as on **Identity & Access**, **Roles**.
 
 | Role | Frontier permissions it holds |
 | --- | --- |
-| **Platform administrator**, **Realm administrator** | Every Frontier permission |
-| **Security engineer** | Every permission of alerts, quarantines, approvals, Security Policies, Connected Apps (`apps`) and Nodes: Runtime Configuration, Detection Models and Settings |
+| **Platform administrator**, **Tenant administrator** | Every Frontier permission |
+| **Security engineer** | Every permission of alerts, quarantines, approvals, Security Policies, Connected Apps (`apps`) and Nodes: Runtime Configuration and Detection Models |
 | **Security analyst** | `alerts:read`, `quarantines:read`, `approvals:read`, `policies:read` |
 
 ## Next steps

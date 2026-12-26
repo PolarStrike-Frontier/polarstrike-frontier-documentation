@@ -2,7 +2,7 @@
 description: "See the questions and answers a gateway holds for a person, how much time is left for each, and what was decided before."
 tags: [Frontier, Approvals]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-24"
 ---
 
 # Approvals
@@ -48,6 +48,8 @@ Nothing held is ever passed on without an approval. If nobody decides in time, o
 | **It came too late** | Nothing waited any more. The app had given up, or the time had run out on the gateway. |
 | **It was refused** | Somebody denied it, or nobody decided in time. |
 | **It did not arrive in time** | The gateway never confirmed the decision. It refused the request when the time was over. |
+
+A request leaves the list 90 days after somebody decided it or its time ran out. The audit trail keeps the request and the decision.
 
 ## Who can do what
 

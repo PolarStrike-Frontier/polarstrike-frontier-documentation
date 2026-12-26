@@ -2,7 +2,7 @@
 description: "Teach the engine attacks on your own apps: attack patterns matched by meaning, signatures matched exactly, and formats for model APIs it does not know."
 tags: [Frontier, Detection Library]
 publishedAt: "2026-12-12"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-24"
 ---
 
 # Detection Library
@@ -24,7 +24,7 @@ Open **AI Firewall**, then **Detection Library**.
 <figure><picture><source srcset="../.gitbook/assets/frontier-library-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-library.webp" alt="The Detection Library on Attack patterns with the three kinds, the Upload JSON and New attack pattern buttons, and the entries with the check each counts toward, where it is looked for, how many patterns and examples it has, and whether it is on"></picture><figcaption><p>Detection Library</p></figcaption></figure>
 
 1. **Attack patterns**, **Signatures** and **Request formats** switch between the kinds.
-2. **Upload JSON** starts an entry from a file, for example one you downloaded from another realm.
+2. **Upload JSON** starts an entry from a file, for example one you downloaded from another tenant.
 3. **New attack pattern** starts an empty entry. The button follows the kind you are on.
 4. **Counts toward** names the check of a policy that handles what the entry finds.
 5. **State** is **On** when gateways use the entry.
@@ -60,7 +60,7 @@ Open **Signatures** and select **New signature set**. Each signature looks for w
 
 You need this only when your apps call a model API with a shape of its own. The engine already reads the common ones.
 
-Open **Request formats** and select **New request format**. Say how to recognize a request, which role names stand for the app, the model and its tools, and where the request and the answer keep their texts. Without such a format, the gateway still reads every text in the request, but it cannot tell a question from the instructions of the app.
+Open **Request formats** and select **New request format**. Say how to recognize a request, which role names stand for the app, the model and its tools, and where the request and the answer keep their texts. Without such a format, the gateway still reads every text in the request, but it cannot tell a question from the instructions of the app. A text in a field that your format does not name is inspected like an attached document.
 
 A format with the name of a built-in one takes its place. When two formats fit, the one with the higher **Priority** reads the request.
 

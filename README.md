@@ -22,7 +22,6 @@ Frontier is the AI firewall of PolarStrike. Your AI applications send their requ
 | Name your applications and connect them | [Connected Apps](connected-apps/README.md) |
 | Route models, set up gateways and engines | [Runtime Configuration](runtime-configuration/README.md) |
 | Roll out new detection models | [Detection Models](detection-models/README.md) |
-| Set what every Node is told | [Settings](settings/README.md) |
 
 ## How Frontier works
 
@@ -41,17 +40,16 @@ Everything is checked on your own Nodes. Every decision is recorded as a Securit
 
 ## Where Frontier is in the platform
 
-Open **Frontier** from the product switcher. The navigation has three groups.
+Open **Frontier** from the switcher in the navigation menu. The navigation has two groups.
 
 | Group | Items |
 | --- | --- |
 | **AI Firewall** | **Overview**, **Inspection**, **Security Policies**, **Detection Library**, **Data Types**, **Approvals**, **Connected Apps** |
 | **Infrastructure** | **Runtime Configuration**, **Detection Models** |
-| **Settings** | **Settings** |
 
 ## Next steps
 
 - [Before you begin](before-you-begin.md)
 - [Quickstart](quickstart.md)
 - [Actions, checks and conditions](reference/enforcement-actions.md)
-- [Working with other products](working-with-other-products.md)
+- [Working with other technologies](working-with-other-products.md)

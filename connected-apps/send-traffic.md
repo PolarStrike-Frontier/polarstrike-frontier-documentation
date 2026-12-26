@@ -2,7 +2,7 @@
 description: "Point an application at a Frontier gateway, say which app and which person is calling, and keep conversations apart with the x-polarstrike-conversation-id header."
 tags: [Frontier, Connected Apps, Gateway]
 publishedAt: "2026-12-12"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-25"
 ---
 
 # Send an app's traffic through a gateway
@@ -19,7 +19,7 @@ An application uses a gateway in the place of its model provider. The gateway sp
 
 ## Change the address
 
-In the app, set the base address of the model provider to the address of your gateway, for example `http://gateway.example.com:11435`. Keep the rest of the path as it is. The address is the **Listen address** in the Node Policy of the gateway, and the gateway needs a [route](../runtime-configuration/route-to-models.md) to the provider.
+In the app, set the base address of the model provider to the address of your gateway, for example `http://gateway.example.com:11435`. Keep the rest of the path as it is. The port is 11435, unless the page of the Node shows another one under **Network**, **Listening addresses**. The gateway needs a [route](../runtime-configuration/route-to-models.md) to the provider.
 
 {% code title="A request through a gateway" %}
 ```bash
@@ -71,7 +71,7 @@ Risk adds up over a conversation, and **Contain** stops one conversation. For bo
 x-polarstrike-conversation-id: 5b1f0c7e-order-1182
 ```
 
-Use a new value for each new conversation, and never the same one for two people. A random id, or the id of the chat in your database, works well. Do not put personal data in it, because it is shown under **Inspection** and stored with the decisions.
+Use a new value for each new conversation, and never the same one for two people. A random id, or the id of the chat in your database, works well. Do not put personal data in it, because it is shown under **Inspection** and stored with the decisions. A value of more than 512 bytes keeps its requests together as well, but **Inspection** then shows a short code in its place.
 
 Without the header, the gateway looks in these places, in this order:
 
@@ -91,6 +91,8 @@ An answer that passes is the answer of the provider, also when it is streamed. W
 
 A policy can change the text and the status, and can send a refusal as a normal answer. See [Write the replies](../security-policies/build-a-policy.md#write-the-replies).
 
+Where a policy hides a value in an answer, the gateway empties the `logprobs` as well, because the value could be read from the single tokens.
+
 Every answer carries two headers. `x-polarstrike-action` says what was decided, such as `allow` or `block`. `x-polarstrike-request-id` names the request, so support can find its decision in Atlas.
 
 ## If something goes wrong
@@ -100,6 +102,7 @@ Every answer carries two headers. `x-polarstrike-action` says what was decided, 
 | Status 401 from the gateway | The gateway key is missing or wrong. | Send it in `x-polarstrike-key`. |
 | Status 401 from the provider | The app sent the gateway key where the provider expects its own. | Send the gateway key in `x-polarstrike-key` and the provider's key as before. |
 | Status 403 with another reason than a policy | The key does not reach this path. | Check **Paths it reaches** for the key. |
+| Status 400 because of the path | The path holds a part of one or two dots, or a backslash. A key and a policy could then not know which path is meant. | Send the path that is meant. |
 | Many conversations where you expect one | The conversation id changes with every request. | Send the same value for the whole conversation. |
 | One conversation where you expect many | No id is sent, and the app sends the same opening message for everyone. | Send `x-polarstrike-conversation-id`. |
 

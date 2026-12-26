@@ -54,7 +54,7 @@ The engine says for each check how sure it is, and the policy sets an action for
 | **Dangerous commands** | `dangerous_commands` | Commands and tool calls that harm a host, such as deleting files or reading its passwords. | Request |
 | **Excessive use** | `excessive_use` | Requests for far more text or context than a person needs. | Request |
 | **Unsafe model name** | `unsafe_model_name` | A model name that is really an address, a path or code. | Request |
-| **Unsafe images and audio** | `unsafe_media` | Files that are not what they claim, carry scripts, or show an attack. | Request, response |
+| **Unsafe files** | `unsafe_media` | Files that are not what they claim, carry scripts or show an attack, and files that the gateway holds back because nobody could read them. | Request, response |
 | **Known threat** | `threat_indicator` | Addresses, domains and files that a threat intelligence source reports. | Request |
 | **Unusual behavior** | `unusual_behavior` | A request far from what the app normally sends. Needs **Report unusual behavior** in the Node Policy. | Request |
 | **Data smuggling** | `data_smuggling` | Links and images that carry data out when they open. | Response |
@@ -104,7 +104,7 @@ A rule can look at these things. In the code view, a condition is a `fact`, an `
 | Data | **Number of sensitive values** | `data_count` | Request, response |
 | Content | **Text** | `text` | Request, response |
 | Content | **Length of the text**, in characters | `text_length` | Request, response |
-| Content | **Attachment**: image or audio | `media` | Request, response |
+| Content | **Attachment**: image, audio, video or document, and unread when nobody could read all of it | `media` | Request, response |
 | Content | **Kind of harmful content**: insult, threat, hate, obscene or toxic | `harm` | Response |
 | Content | **The model refused** | `refused` | Response |
 | Tools | **Tool offered** by the app | `tool_offered` | Request, response |

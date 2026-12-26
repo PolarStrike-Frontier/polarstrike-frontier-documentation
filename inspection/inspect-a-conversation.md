@@ -2,7 +2,7 @@
 description: "Watch a conversation between an app and a model as it happens, read why each exchange was decided as it was, teach the engine, and keep the conversation for replay."
 tags: [Frontier, Inspection]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-25"
 ---
 
 # Read a conversation live
@@ -27,7 +27,7 @@ The texts of a conversation stay on the gateway until a person watches it. Selec
 **Stop watching** is in the panel on the left. The conversation goes on either way, and the user notices nothing.
 
 {% hint style="info" %}
-You read what people say to a model. Who watched a conversation, and when, is recorded.
+You read what people say to a model. Each time somebody opens a conversation or reads on in it, the audit trail records who it was and when. The same holds for a kept one.
 {% endhint %}
 
 ## Read the conversation
@@ -53,13 +53,14 @@ The user speaks from the right, everyone else from the left. An exchange is one 
 
 <figure><picture><source srcset="../.gitbook/assets/frontier-conversation-exchange-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-conversation-exchange.webp" alt="One exchange as a chat: the user's message on the right with a hidden card number, the gateway's decision with what it hid from the model, the model's tool call and its answer on the left"></picture><figcaption><p>One exchange</p></figcaption></figure>
 
-1. The message on the right is from the person or the app that asked. The commands that [teach the engine](#teach-the-engine) are on the line above it. Where the gateway let everything through, they show when you point at the exchange.
+1. The message on the right is from the person or the app that asked. Most apps send all earlier questions again with every new one, and only the new one shows. The commands that [teach the engine](#teach-the-engine) are on the line above it. Where the gateway let everything through, they show when you point at the exchange.
 2. A hidden value shows as the name of its kind, such as **Payment card number**. See [What is never shown](#what-is-never-shown).
 3. **Gateway** speaks wherever it stepped in: what it decided, how risky the exchange was, what it found, and which Security Policy decided. Select the policy to open it.
 4. The tools the model calls come before its answer, with what it sends to them.
 5. The model is called by its name. Under its answer stand how long it took and, when another policy than before let the exchange through, its name.
+6. **Not inspected** names what nobody checked, with the reason: a file the gateway could not read, or a check whose detection model the Node lacks. See [What the gateway can read](../runtime-configuration/configure-gateway-and-engine.md#what-the-gateway-can-read).
 
-**Added by the app** shows the system prompt, the documents and the tools the app sent along, once and again only when they change. A message marked **not delivered** is an answer the model wrote and the user did not get. What the user got instead stands under **Gateway**.
+**Added by the app** shows the system prompt, the documents, what tools returned, and the tools the model may use, once and again only when they change. A message marked **not delivered** is an answer the model wrote and the user did not get. What the user got instead stands under **Gateway**. A text that ends in **[clipped]** was longer than the page shows. The gateway checked all of it.
 
 ### What is never shown
 
@@ -71,6 +72,8 @@ Sensitive values are not shown in a conversation, and not kept with it. This hol
 | Card and bank account numbers, patient and Medicare numbers, dates of birth, email addresses, phone numbers and the other [personal data](../data-types/README.md#data-found-without-setup) | Places and organizations |
 | Names of people, when the Node has the [detection model](../detection-models/README.md) for them | |
 | Your own [Data Types](../data-types/README.md) | |
+
+When nobody looked for names, **Not inspected** says so, because they can then stand in the texts. Files themselves are not shown and not kept.
 
 IP addresses, places and organizations are hidden too when the policy hides them. The same value has the same name in one exchange, so **Payment card number** and **Payment card number 2** are two different cards. A value you list under [Never hidden](../data-types/README.md#list-values-that-are-never-hidden) stays readable.
 

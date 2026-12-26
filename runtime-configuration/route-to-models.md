@@ -2,7 +2,7 @@
 description: "Tell a gateway which provider serves which model, share traffic between several, and let another one step in when a provider fails."
 tags: [Frontier, Gateway, Routes, Models]
 publishedAt: "2026-12-12"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-24"
 ---
 
 # Route models to their providers
@@ -24,12 +24,12 @@ Select **Gateway**. **Routes** is the first part. **Add route**, below the last 
 
 <figure><picture><source srcset="../.gitbook/assets/frontier-nodepolicy-routes-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-nodepolicy-routes.webp" alt="The Routes part of a Node Policy with a route that names the models of a provider, its priority, its share of traffic and the probe"></picture><figcaption><p>Routes of a gateway</p></figcaption></figure>
 
-1. **Upstream URL** is the address of the provider, for example `https://api.openai.com`. The gateway adds the path of the request to it, so leave out `/v1` when the app already sends it.
+1. **Upstream URL** is the address of the provider, for example `https://api.openai.com`. The gateway adds the path of the request to it, so leave out `/v1` when the app already sends it. A provider inside your network works too. For a model on the Node itself enter `127.0.0.1`. The metadata address of a cloud, such as `169.254.169.254`, is always refused.
 2. **Models** names the models this provider serves. Use `*` for any text, such as `gpt-*`. Leave it empty for every model.
 3. **HTTP Host** and **Path prefix** limit the route to requests that use this name or start with this path. Leave them empty for all.
 4. **Priority** decides which route is tried first. Lower numbers come first.
 5. **Share of traffic** divides requests between routes of the same priority. With 3 and 1, the first gets about three of four requests.
-6. **Probe path**, **Probe interval (s)** and **Probe timeout (ms)** say how the gateway checks that the provider answers.
+6. **Probe path**, **Probe interval (s)** and **Probe timeout (ms)** say how, how often and how long the gateway asks whether the provider answers.
 
 Select **Save draft**, then **Publish to nodes**. The gateways use the new routes at once.
 
@@ -68,7 +68,8 @@ How long a failing provider is left alone is set under **Resilience**. See [Set 
 | **No routes** on a gateway | The Node Policy has none, so the gateway refuses AI traffic. | Add a route and publish. |
 | The app reads **No route of this gateway matches the request.** | No route that is on names this model, host or path. | Add the model to a route, or add a route without **Models**. |
 | The app reads **The model could not be reached.** | No provider that fits answers. | Open the gateway to see the last error of each route. |
-| **Last checked** stays empty | The gateway did not check the provider yet, or has no probe path. | Set a **Probe path** the provider answers without a key. |
+| **Last checked** stays empty | The route is off, or the gateway does not reach the Control Plane. | Turn the route on, or look at the state of the Node. |
+| A route is unhealthy although requests are answered | The provider asks for a key on the probe path, or has no such page. | Set a **Probe path** that the provider answers without a key. |
 | A route is unhealthy on one Node only | That Node cannot reach the provider. | Check the network of the Node. Open the gateway to see the last error. |
 
 ## Next steps

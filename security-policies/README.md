@@ -103,8 +103,8 @@ The order is the same on every Node Policy.
 | --- | --- |
 | See the policies and their versions | `policies:read` |
 | Create or copy a policy | `policies:create` |
-| Change a draft, the name or the order | `policies:update` |
-| Publish a draft, turn a policy on or off, choose where it runs | `policies:activate` |
+| Change a draft or the name | `policies:update` |
+| Publish a draft, change the order, turn a policy on or off, choose where it runs | `policies:activate` |
 | Try a policy on a sample, find the policy that decides | `policies:test` |
 | Delete a policy | `policies:manage` |
 

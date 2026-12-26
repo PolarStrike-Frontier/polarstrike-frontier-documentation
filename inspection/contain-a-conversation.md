@@ -2,7 +2,7 @@
 description: "Stop a conversation yourself, see the ones a Security Policy stopped, and let one go on again."
 tags: [Frontier, Inspection, Containment]
 publishedAt: "2026-12-12"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-25"
 ---
 
 # Contain or release a conversation
@@ -40,7 +40,11 @@ Open **Inspection**, then **Contained**. It lists the conversations that a polic
 
 ## Release a conversation
 
-Select the row under **Contained**, then **Release**, and confirm. Or open the conversation and select **Release** there. The conversation goes on at once, on every gateway. Its risk starts again from zero, and the policy can contain it again.
+Select the row under **Contained**, then **Release**, and confirm. Or open the conversation and select **Release** there. The conversation goes on at once, on every gateway, and also on one that was not running at that moment. Its risk starts again from zero, and the policy can contain it again.
+
+When two people decide about the same conversation, the later decision counts.
+
+A conversation without a message for 30 days is forgotten, with its risk. One that is still contained or blocked stays until it ends or a person releases it.
 
 Release a conversation when the questions in it were harmless. If a check was wrong about them, mark them as safe first, or it happens again. See [Teach the engine](inspect-a-conversation.md#teach-the-engine).
 
@@ -60,7 +64,7 @@ Who contained or released a conversation, and when, is recorded.
 | --- | --- | --- |
 | There is no **Contained** view | You may not see the contained conversations. | Ask an administrator for **Quarantines Read**. |
 | A conversation is contained again right after you released it | Its next request was stopped for the same reason. | Change the check, or the steps under **Containment**, in the policy. |
-| Contained conversations go on after a gateway restarts | The gateway keeps the state of conversations in its own memory. | Set **Conversation state** to **In the Control Plane** in the Node Policy. See [Set up a gateway and its engine](../runtime-configuration/configure-gateway-and-engine.md#conversations). |
+| A conversation that is contained on one gateway goes on at another | Each gateway keeps the state of its own conversations, and the other one knew this conversation already. | Set **Conversation state** to **In the Control Plane** in the Node Policy. See [Set up a gateway and its engine](../runtime-configuration/configure-gateway-and-engine.md#conversations). |
 
 ## Next steps
 

@@ -2,7 +2,7 @@
 description: "Put engines on several Nodes into one pool, so that many gateways share them and the work goes on when one fails."
 tags: [Frontier, Runtime pool, Engine]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-24"
 ---
 
 # Share engines in a pool
@@ -33,13 +33,13 @@ Open **Infrastructure**, then **Runtime Configuration**, then **Runtime Pools**.
 
 <figure><picture><source srcset="../.gitbook/assets/frontier-runtime-pool-create-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/frontier-runtime-pool-create.webp" alt="The Create runtime pool sheet with the name, the description and the number of requests one engine checks at once"></picture><figcaption><p>Create runtime pool</p></figcaption></figure>
 
-1. **Name** must be unique in the realm.
+1. **Name** must be unique in the tenant.
 2. **Requests one engine checks at once** keeps a single engine from taking on too much. Further requests go to another engine of the pool. 0 sets no limit.
 3. **Create pool** creates it without engines.
 
 ## Add engines
 
-Select the pool. Under **Members**, choose a Node, set its **Priority** and select **Add**. Only Nodes that run an engine can join. With **By priority** in the Node Policy, the engine with the lowest number is asked first.
+Select the pool. Under **Members**, search a Node by its name, set its **Priority** and select **Add**. Only Nodes that run an engine can join. **Priority** in the row of a member changes it later. With **By priority** in the Node Policy, the engine with the lowest number is asked first.
 
 You can turn off a member and keep it in the pool, or remove it. The gateways notice within half a minute, and requests on their way finish.
 

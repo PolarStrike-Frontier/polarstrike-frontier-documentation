@@ -47,7 +47,7 @@ Open **Infrastructure**, then **Detection Models**, and select **Upload a model*
 4. **Notes** says what is better than before. It is shown in the list of versions.
 5. **Roll it out at once** gives it to the Nodes as soon as it is uploaded. Leave it off to wait.
 
-Keep the sheet open until the upload is done. The Control Plane compares every file with its checksum before it keeps the version.
+Keep the sheet open until the upload is done. If the connection breaks for longer than two minutes, upload the same files again: only the missing part is sent. The Control Plane compares every file with its checksum before it keeps the version.
 
 ## Try it on a few Nodes
 

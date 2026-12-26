@@ -28,7 +28,7 @@ Open **AI Firewall**, then **Inspection**, then **AI indicators**.
 4. **Decision** is what was done with the request.
 5. **Risk** is the risk of the request, from 0 to 100.
 6. **Times seen** counts how often the text was sent, on every gateway. The other columns say how it was the last time.
-7. Select a row to open the indicator. Its menu offers **Open the conversation** and **Publish as an indicator**.
+7. Select a row to open the indicator.
 
 ## Open the indicator
 
@@ -49,7 +49,7 @@ Further down the sheet:
 
 ## Publish it
 
-Open the indicator, or the menu of its row, select **Publish as an indicator**, and confirm. Forecast receives the fingerprint of the text, with its severity and a confidence from its risk. The text is never sent.
+Open the indicator, select **Publish as an indicator**, and confirm. Forecast receives the fingerprint of the text, with its severity and a confidence from its risk. The text is never sent.
 
 The indicator is tagged as one from the AI firewall, so you can find it in Forecast. See [Frontier and Polaris in Forecast](/docs/forecast/other-products/frontier-and-polaris.md).
 
@@ -78,5 +78,5 @@ Publishing also needs a License that covers Forecast.
 
 ## Next steps
 
-- [Working with other products](../working-with-other-products.md)
+- [Working with other technologies](../working-with-other-products.md)
 - [Detection Library](../detection-library/README.md)

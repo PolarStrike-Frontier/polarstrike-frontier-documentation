@@ -1,5 +1,5 @@
 # Screenshots for the Frontier documentation space: Inspection.
-# Captured from the local stack by scripts/docs/capture_docs_screenshots.py. An entry answers the Console's reads in the
+# Captured from the local stack by polarstrike-tests/scripts/docs/capture_docs_screenshots.py. An entry answers the Console's reads in the
 # capture browser only (mocks under .capture/, written for the entry's clock). Each entry also captures the dark variant
 # (<file stem>-dark.webp).
 

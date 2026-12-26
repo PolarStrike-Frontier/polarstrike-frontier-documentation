@@ -2,12 +2,12 @@
 description: "Put one AI application behind Frontier: give a Node the gateway and engine roles, route your models, connect the app, send its traffic through the gateway, and watch the decisions."
 tags: [Frontier, Quickstart]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-24"
 ---
 
 # Quickstart
 
-This quickstart puts one AI application behind Frontier. The realm starts with a recommended Security Policy that already catches common attacks such as prompt injection, jailbreaks and leaked secrets, so you do not write a policy yet.
+This quickstart puts one AI application behind Frontier. The tenant starts with a recommended Security Policy that already catches common attacks such as prompt injection, jailbreaks and leaked secrets, so you do not write a policy yet.
 
 | You want to | Read |
 | --- | --- |
@@ -24,7 +24,7 @@ First check everything in [Before you begin](before-you-begin.md): a License tha
 
 1. Open **Infrastructure**, then **Runtime Configuration**, then **Node Policies**.
 2. Select **Create node policy**, enter a name such as **AI gateways**, and select **Create policy**.
-3. The policy opens with a gateway and an engine. The gateway listens on port 11435 unless you change **Listen address** under **Gateway**.
+3. The policy opens with a gateway and an engine. The gateway takes requests on port 11435 of the Node.
 
 Keep the policy open for the next step. Every setting is explained in [Set up a gateway and its engine](runtime-configuration/configure-gateway-and-engine.md).
 

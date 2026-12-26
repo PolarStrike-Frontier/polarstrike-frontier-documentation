@@ -37,16 +37,12 @@
 * [Detection Models](detection-models/README.md)
   * [Upload and roll out a model](detection-models/publish-a-model.md)
 
-## Settings
-
-* [Settings](settings/README.md)
-
 ## Reference
 
 * [Permissions](reference/permissions.md)
 * [Error codes](reference/error-codes.md)
 * [Actions, checks and conditions](reference/enforcement-actions.md)
 
-## Working with other products
+## Working with other technologies
 
-* [Working with other products](working-with-other-products.md)
+* [Working with other technologies](working-with-other-products.md)

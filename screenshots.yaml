@@ -1,5 +1,5 @@
-# Screenshots for the Frontier documentation space: Overview, Approvals, Connected Apps, Detection Models and Settings.
-# Captured from the local stack by scripts/docs/capture_docs_screenshots.py. An entry answers the Console's reads in the
+# Screenshots for the Frontier documentation space: Overview, Approvals, Connected Apps and Detection Models.
+# Captured from the local stack by polarstrike-tests/scripts/docs/capture_docs_screenshots.py. An entry answers the Console's reads in the
 # capture browser only (mocks under .capture/, written for the entry's clock). Each entry also captures the dark variant
 # (<file stem>-dark.webp).
 
@@ -11,12 +11,10 @@
   mocks:
   - match: '**/api/v1/dashboard/summary*'
     file: .capture/frontier-dash-summary.json
-  - match: '**/api/v1/dashboard/policy-activity*'
-    file: .capture/frontier-dash-activity.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
   - match: '**/api/v1/dashboard/security-posture*'
     file: .capture/frontier-dash-posture.json
-  - match: '**/api/v1/dashboard/recent-events*'
-    file: .capture/frontier-dash-recent.json
   - match: '**/api/v1/dashboard/component-health*'
     file: .capture/frontier-dash-health.json
   - match: '**/api/v1/quarantines*'
@@ -61,12 +59,10 @@
   mocks:
   - match: '**/api/v1/dashboard/summary*'
     file: .capture/frontier-dash-summary.json
-  - match: '**/api/v1/dashboard/policy-activity*'
-    file: .capture/frontier-dash-activity.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
   - match: '**/api/v1/dashboard/security-posture*'
     file: .capture/frontier-dash-posture.json
-  - match: '**/api/v1/dashboard/recent-events*'
-    file: .capture/frontier-dash-recent.json
   - match: '**/api/v1/dashboard/component-health*'
     file: .capture/frontier-dash-health.json
   - match: '**/api/v1/quarantines*'
@@ -115,12 +111,10 @@
   mocks:
   - match: '**/api/v1/dashboard/summary*'
     file: .capture/frontier-dash-summary.json
-  - match: '**/api/v1/dashboard/policy-activity*'
-    file: .capture/frontier-dash-activity.json
+  - match: '**/api/v1/security-policies/activity*'
+    file: .capture/frontier-sp-activity.json
   - match: '**/api/v1/dashboard/security-posture*'
     file: .capture/frontier-dash-posture.json
-  - match: '**/api/v1/dashboard/recent-events*'
-    file: .capture/frontier-dash-recent.json
   - match: '**/api/v1/dashboard/component-health*'
     file: .capture/frontier-dash-health.json
   - match: '**/api/v1/quarantines*'
@@ -535,25 +529,3 @@
     side: left
   alt: The Upload a detection model sheet with the chosen archive, the list of checks that passed, the version, the channel, the notes and the Roll it out at once switch
   caption: Upload a detection model
-
-# settings/README.md
-- file: frontier-settings.webp
-  route: /console/frontier/settings
-  wait_for: main h1
-  callouts:
-  - target: main :text-is('Nodes') >> nth=0
-    side: right
-  - target: role=textbox[name=/^Control Plane URL/]
-    side: right
-  - target: role=textbox[name=/^Node download URL/]
-    side: right
-  - target: main :text-is('Logs') >> nth=0
-    side: right
-  - target: main :text-is('Allow new Nodes') >> nth=0
-    side: right
-  - target: role=spinbutton[name=/^Maximum Nodes/]
-    side: right
-  - target: role=button[name='Save settings']
-    side: top
-  alt: Frontier Settings on the Nodes section with the Connection, Monitoring and Enrollment groups and the save bar
-  caption: Frontier Settings, Nodes

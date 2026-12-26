@@ -2,7 +2,7 @@
 description: "Look up a Frontier error code you copied with Copy error details: what it means in plain words and what to do."
 tags: [Frontier, Error codes, Reference]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-24"
 ---
 
 # Error codes
@@ -27,7 +27,7 @@ Most refusals use a few shared codes. The sentence that follows the code tells y
 | --- | --- | --- |
 | `VALIDATION_001` | A value is missing or outside what Frontier accepts. The message names the value, for example the name. | Correct the value and try again. |
 | `CONFLICT` | The record changed after you opened it, or its state does not allow the action. | Reload the page, check the record, then repeat the action. |
-| `NOT_FOUND` | The record does not exist in this realm, or you may not know that it exists. | Check the realm you are working in, then reload the list. |
+| `NOT_FOUND` | The record does not exist in this tenant, or you may not know that it exists. | Check the tenant you are working in, then reload the list. |
 | `FORBIDDEN` | Your roles do not hold the permission. | Ask an administrator for the permission named on the [Permissions](permissions.md) page. |
 | `FEATURE_NOT_LICENSED` | The License does not cover Frontier, or does not cover inline detection models. | See [Import a License](/docs/platform/administration/import-a-license.md). |
 | `LICENSE_READ_ONLY` | The License is in a state that keeps Frontier readable but refuses changes. Nodes keep enforcing. | Correct the License. |
@@ -39,35 +39,34 @@ Sign-in codes and the remaining shared codes are in [Error messages and codes](/
 
 | Code | What it means | What to do |
 | --- | --- | --- |
-| `SECURITY_POLICY_NAME_TAKEN` | Another policy in this realm has this name. | Choose another name. |
+| `SECURITY_POLICY_NAME_TAKEN` | Another policy in this tenant has this name. | Choose another name. |
 | `SECURITY_POLICY_HAS_ERRORS` | The policy has a mistake, so it cannot be published. The message names the place. | Open the policy. The part with the mistake is marked. |
 | `SECURITY_POLICY_UNREADABLE` | The stored policy was written by a newer version of the platform. | Update the Control Plane. |
 | `DETECTION_ENTRY_HAS_ERRORS` | An attack pattern or a threat list has a mistake, for example an example that is too short. | Correct the place the message names. |
-| `DATA_TYPE_KEY_TAKEN` | Another data type in this realm uses this key. | Choose another key. |
+| `DATA_TYPE_KEY_TAKEN` | Another data type in this tenant uses this key. | Choose another key. |
 | `DATA_TYPE_HAS_ERRORS` | The pattern of a data type is not valid, or a value in it is. | Correct the place the message names. |
 
 ## Connected Apps
 
 | Code | What it means | What to do |
 | --- | --- | --- |
-| `APP_SLUG_TAKEN` | Another app in this realm already uses this short name. | Choose a different **Short name**. |
+| `APP_SLUG_TAKEN` | Another app in this tenant already uses this short name. | Choose a different **Short name**. |
 
 ## Inspection
 
 | Code | What it means | What to do |
 | --- | --- | --- |
-| `VALIDATION_001` with **this node does not serve the required Frontier role** | The Node no longer runs a gateway. | Open the conversation again. If its Node changed, the live view is gone, but its decisions stay in Discover. |
-| `CAPABILITY_NOT_COMPILED` | This Control Plane runs without Indexer support, so AI indicators cannot be searched. | Run a Control Plane with Indexer support. |
+| `VALIDATION_001` with **This Node no longer runs a gateway** | The Node no longer runs a gateway. | Open the conversation again. If its Node changed, the live view is gone, but its decisions stay in Discover. |
+| `INDEXER_UNAVAILABLE` | No Indexer can be asked, so AI indicators cannot be searched. | Check under **Infrastructure**, **Indexers** that an Indexer of Atlas is online, then try again. |
 | `INDEXER_QUERY_001` | The Indexer did not answer, or its answer could not be read. | Check the Indexer under **Infrastructure**, **Indexers**, then try again. |
 
 ## Approvals
 
 | Code | What it means | What to do |
 | --- | --- | --- |
-| `CONFLICT` with **approval is already decided or expired** | Someone else decided first, or the time ran out. | Open the **Decided** tab to read the result. |
-| `CONFLICT` with **approval has expired; no decision or delivery was committed** | The time ran out while you decided. Nothing was sent to the gateway. | Nothing to do: the gateway already refused the request. |
-| `CONFLICT` with **approval target is missing, disabled or revoked** | The gateway Node that holds the request is no longer active. | Check the Node under **Infrastructure**, **Nodes**. |
-| `VALIDATION_001` with **invalid approval verdict** | The decision could not be read. | Reload the page and decide again. |
+| `CONFLICT` with **This request was decided before, or it ran out** | Someone else decided first, or the time ran out. | Open the **Decided** tab to read the result. |
+| `CONFLICT` with **This request ran out before it was decided** | The time ran out while you decided. Nothing was sent to the gateway. | Nothing to do: the gateway already refused the request. |
+| `CONFLICT` with **The Node that asked is gone or was disabled** | The gateway Node that holds the request is no longer active. | Check the Node under **Infrastructure**, **Nodes**. |
 
 ## Detection Models
 
@@ -87,6 +86,7 @@ These answers reach the application that sent the request, not the platform. The
 | 401 | `invalid_api_key` | The gateway asks for a key, and the request has none or a wrong one. | See [Send the keys](../connected-apps/send-traffic.md#send-the-keys). |
 | 403 | `key_out_of_scope` | The key does not reach this path. | Change **Paths it reaches** under [Caller keys](../runtime-configuration/configure-gateway-and-engine.md#caller-keys). |
 | 413 | `invalid_request` | The request is larger than the gateway accepts. | Raise **Largest request (bytes)** in the Node Policy. |
+| 422 | `file_not_inspected` | Nobody could read a file in the question or the answer, and the gateway refuses what nobody checked. Sending it again does not help. | Send the content as text or in another format, or leave the file out. See [What happens to a file nobody could read](../runtime-configuration/configure-gateway-and-engine.md#what-happens-to-a-file-nobody-could-read). |
 | 429 | `rate_limit_exceeded` | A limit of a Security Policy or of the gateway is reached. | Wait as long as `Retry-After` says. See [Limit models and tools](../security-policies/build-a-policy.md#limit-models-and-tools). |
 | 501 | `not_supported` | The app opened a WebSocket connection. | Use the HTTP interface of the provider. |
 | 502 | `upstream_error` | No route fits the request, or no provider could be reached. | See [Route models to their providers](../runtime-configuration/route-to-models.md). |

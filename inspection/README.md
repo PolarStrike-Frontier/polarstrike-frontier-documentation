@@ -31,7 +31,7 @@ Open **AI Firewall**, then **Inspection**.
 6. **Highest risk** is the risk of its riskiest exchange, from 0 to 100. **Built up**, under it, is the risk of the whole conversation, which decides when a policy contains it.
 7. **Found lately** names the checks, rules and kinds of data that had something to say.
 
-Select a row to open the conversation.
+Select a row to open the conversation. A conversation leaves **Live** when nothing happened in it for a quarter of an hour, and comes back with its next message. One that is contained or watched stays.
 
 | State | Meaning |
 | --- | --- |

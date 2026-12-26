@@ -1,5 +1,5 @@
 # Screenshots for the Frontier documentation space: Security Policies, Detection Library and Data Types.
-# Captured from the local stack by scripts/docs/capture_docs_screenshots.py. An entry answers the Console's reads in the
+# Captured from the local stack by polarstrike-tests/scripts/docs/capture_docs_screenshots.py. An entry answers the Console's reads in the
 # capture browser only (mocks under .capture/, written for the entry's clock). Each entry also captures the dark variant
 # (<file stem>-dark.webp).
 
@@ -829,8 +829,6 @@
     file: .capture/frontier-sp-match.json
   - match: '**/api/v1/detection-library*'
     file: .capture/frontier-library.json
-  - match: '**/api/v1/detection-library/e1*'
-    file: .capture/frontier-library-entry.json
   - match: '**/api/v1/detection-library/*/versions*'
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/detection-library/validate*'
@@ -869,8 +867,6 @@
     file: .capture/frontier-sp-match.json
   - match: '**/api/v1/detection-library*'
     file: .capture/frontier-library.json
-  - match: '**/api/v1/detection-library/e1*'
-    file: .capture/frontier-library-entry.json
   - match: '**/api/v1/detection-library/*/versions*'
     file: .capture/frontier-empty-list.json
   - match: '**/api/v1/detection-library/validate*'
